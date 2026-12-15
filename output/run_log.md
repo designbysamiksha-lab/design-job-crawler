@@ -1,5 +1,6 @@
 # Run log
 
+- 2026-12-15T09:43:33Z: 330/348 boards ok, 18 failed, 0 new roles, 0 Workday boards left for the next run; in window: 45 US, 13 international, 8 India (scanned 25427 jobs: 448 design and 69 adjacent titles at any date, 474 older than the lookback, 0 undated)
 - 2026-12-15T09:38:55Z: 328/348 boards ok, 20 failed, 1 new roles, 0 Workday boards left for the next run; in window: 45 US, 13 international, 8 India (scanned 25433 jobs: 451 design and 69 adjacent titles at any date, 477 older than the lookback, 0 undated)
 - 2026-12-15T09:34:35Z: 331/348 boards ok, 17 failed, 2 new roles, 0 Workday boards left for the next run; in window: 45 US, 12 international, 8 India (scanned 25465 jobs: 482 design and 69 adjacent titles at any date, 504 older than the lookback, 0 undated)
 - 2026-12-15T08:54:15Z: 335/348 boards ok, 13 failed, 32 new roles; in window: 43 US, 12 international, 8 India (scanned 26234 jobs: 483 design and 74 adjacent titles at any date, 495 older than the lookback, 0 undated)
