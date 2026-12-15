@@ -1,8 +1,8 @@
 {
- "boards_checked": 335,
- "boards_failed": 13,
+ "boards_checked": 331,
+ "boards_failed": 17,
  "boards_tracked": 348,
- "generated_at": "2026-12-15T08:54:15Z",
+ "generated_at": "2026-12-15T09:34:35Z",
  "roles": [
   {
    "ats": "workday",
@@ -65,7 +65,7 @@
    "posted": "2026-12-14T00:00:00Z",
    "sponsorship": "Indian citizen, no visa needed",
    "title": "User Experience Engineer",
-   "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/User-Experience-Engineer_ATCI-5312920-S1976667-1",
+   "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/User-Experience-Engineer_ATCI-5312917-S1976670-1",
    "us": false,
    "years_min": 5
   },
@@ -95,7 +95,7 @@
    "posted": "2026-12-14T00:00:00Z",
    "sponsorship": "Indian citizen, no visa needed",
    "title": "User Experience Engineer",
-   "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/User-Experience-Engineer_ATCI-5312917-S1976670-1",
+   "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/User-Experience-Engineer_ATCI-5312920-S1976667-1",
    "us": false,
    "years_min": 5
   },
