@@ -5,7 +5,9 @@ New = first seen in the last 14 days.
 | Title | Times seen | New? | Example company | Why it matched | Example |
 |---|---|---|---|---|---|
 | senior product engineer | 2 | new | FleetWorks Technology, Inc. | adjacent title (product engineer) | https://jobs.ashbyhq.com/FleetWorks/724fea66-7a85-4e60-8313-041d33966ec2 |
-| social media content strategist | 1 | new | Replit | adjacent title (content strategist) | https://jobs.ashbyhq.com/replit/28a86e74-7c8e-48e5-971f-2aaac6a2e420 |
-| creative technologist | 1 | new | Whop Inc. | adjacent title (creative technologist) | https://jobs.ashbyhq.com/whop/c1981843-a081-470c-b2c7-d03a8bdd6eee |
-| copywriter | 1 | new | Anthropic, PBC | description mentions design system, figma, prototyp, usability, wireframe | https://job-boards.greenhouse.io/anthropic/jobs/5503175008 |
+| user experience engineer | 2 | new | Accenture | description mentions figma, prototyp, usability, user research | https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/User-Experience-Engineer_ATCI-5312920-S1976667-1 |
 | content strategist | 1 | new | Figma | adjacent title (content strategist) | https://boards.greenhouse.io/figma/jobs/6282461004?gh_jid=6282461004 |
+| copywriter | 1 | new | Anthropic, PBC | description mentions design system, figma, prototyp, usability, wireframe | https://job-boards.greenhouse.io/anthropic/jobs/5503175008 |
+| creative technologist | 1 | new | Whop Inc. | adjacent title (creative technologist) | https://jobs.ashbyhq.com/whop/c1981843-a081-470c-b2c7-d03a8bdd6eee |
+| social media content strategist | 1 | new | Replit | adjacent title (content strategist) | https://jobs.ashbyhq.com/replit/28a86e74-7c8e-48e5-971f-2aaac6a2e420 |
+| senior security engineer | 1 | new | Microsoft | adjacent title (ai experience) | https://apply.careers.microsoft.com/careers/job/1970393557045475 |

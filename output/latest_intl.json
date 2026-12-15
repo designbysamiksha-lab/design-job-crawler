@@ -1,116 +1,111 @@
 {
- "boards_checked": 264,
- "boards_failed": 0,
- "boards_tracked": 264,
- "generated_at": "2026-12-15T08:10:23Z",
+ "boards_checked": 335,
+ "boards_failed": 13,
+ "boards_tracked": 348,
+ "generated_at": "2026-12-15T08:54:15Z",
  "roles": [
   {
-   "ats": "greenhouse",
-   "company": "Mercury",
+   "ats": "lever",
+   "big_tech": false,
+   "company": "Woven by Toyota",
    "countries": [
-    "Canada"
+    "Japan"
    ],
-   "date_source": "first_published",
-   "first_seen": "2026-12-15T08:08:07Z",
-   "h1b_design_filings": 1,
-   "h1b_filings": 8,
-   "location": "San Francisco, CA, New York, NY, Portland, OR, or Remote within Canada or United States",
+   "date_source": "createdAt",
+   "first_seen": "2026-12-15T08:54:15Z",
+   "fit": 77,
+   "h1b_design_filings": 0,
+   "h1b_filings": 24,
+   "india": false,
+   "keyword_hits": [
+    "health",
+    "ai",
+    "generative",
+    "design system",
+    "prototyp",
+    "figma",
+    "mobile",
+    "information architecture",
+    "physical"
+   ],
+   "location": "Tokyo",
    "match": "core",
-   "posted": "2026-12-11T16:21:52Z",
+   "posted": "2026-12-14T04:48:17Z",
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Senior Product Designer - Personal Banking",
-   "url": "https://job-boards.greenhouse.io/mercury/jobs/6273729004",
+   "title": "UX/UI Designer, Mobility City Development",
+   "url": "https://jobs.lever.co/woven-by-toyota/15f963cc-01ef-4d41-921d-588050456599",
+   "us": false
+  },
+  {
+   "ats": "smartrecruiters",
+   "big_tech": false,
+   "company": "Grab",
+   "countries": [
+    "Singapore"
+   ],
+   "date_source": "releasedDate",
+   "first_seen": "2026-12-15T08:54:15Z",
+   "fit": 53,
+   "h1b_design_filings": 0,
+   "h1b_filings": 1,
+   "india": false,
+   "keyword_hits": [],
+   "location": "Singapore, sg",
+   "match": "core",
+   "posted": "2026-12-15T03:14:52Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Senior Product Designer, Business & Transaction Platform",
+   "url": "https://jobs.smartrecruiters.com/grab/744000167081369",
+   "us": false
+  },
+  {
+   "ats": "eightfold",
+   "big_tech": true,
+   "company": "Microsoft",
+   "countries": [
+    "Japan"
+   ],
+   "date_source": "postedTs",
+   "first_seen": "2026-12-15T08:54:15Z",
+   "fit": 45,
+   "h1b_design_filings": 232,
+   "h1b_filings": 3222,
+   "india": false,
+   "keyword_hits": [],
+   "location": "Japan, Tokyo-to, Tokyo",
+   "match": "core",
+   "posted": "2026-12-14T15:00:00Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Product Designer, AI Experience",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557138161",
    "us": false
   },
   {
    "ats": "greenhouse",
-   "company": "Riot Games, Inc.",
+   "big_tech": false,
+   "citizen_or_clearance": true,
+   "company": "Rocket Lab",
    "countries": [
-    "Australia"
+    "New Zealand"
    ],
    "date_source": "first_published",
-   "first_seen": "2026-12-15T08:10:23Z",
-   "h1b_design_filings": 1,
-   "h1b_filings": 27,
-   "location": "Sydney, Australia",
-   "match": "core",
-   "posted": "2026-12-10T08:34:25Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Visual Design Artist - Unpublished R&D Product",
-   "url": "https://www.riotgames.com/en/work-with-us/job/8438885?gh_jid=8438885",
-   "us": false
-  },
-  {
-   "ats": "greenhouse",
-   "company": "Stripe",
-   "countries": [
-    "Canada"
+   "first_seen": "2026-12-15T08:54:15Z",
+   "fit": 26,
+   "h1b_design_filings": 0,
+   "h1b_filings": 2,
+   "india": false,
+   "keyword_hits": [
+    "prototyp",
+    "hardware"
    ],
-   "date_source": "first_published",
-   "first_seen": "2026-12-15T08:10:23Z",
-   "h1b_design_filings": 1,
-   "h1b_filings": 99,
-   "location": "US / Canada",
+   "location": "Auckland, NZ",
    "match": "core",
-   "posted": "2026-12-08T20:16:47Z",
+   "posted": "2026-12-08T22:21:52Z",
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Design Engineer, Design AI",
-   "url": "https://stripe.com/jobs/search?gh_jid=8464634",
-   "us": true
-  },
-  {
-   "ats": "greenhouse",
-   "company": "Stripe",
-   "countries": [
-    "Canada"
-   ],
-   "date_source": "first_published",
-   "first_seen": "2026-12-15T08:10:23Z",
-   "h1b_design_filings": 1,
-   "h1b_filings": 99,
-   "location": "US / Canada",
-   "match": "core",
-   "posted": "2026-12-08T20:11:12Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Product Designer, Design AI",
-   "url": "https://stripe.com/jobs/search?gh_jid=8464591",
-   "us": true
-  },
-  {
-   "ats": "greenhouse",
-   "company": "Stripe",
-   "countries": [
-    "Canada"
-   ],
-   "date_source": "first_published",
-   "first_seen": "2026-12-15T08:10:23Z",
-   "h1b_design_filings": 1,
-   "h1b_filings": 99,
-   "location": "US / Canada",
-   "match": "core",
-   "posted": "2026-12-08T19:43:53Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Product Designer, Revenue",
-   "url": "https://stripe.com/jobs/search?gh_jid=8448104",
-   "us": true
-  },
-  {
-   "ats": "greenhouse",
-   "company": "Mercury",
-   "countries": [
-    "Canada"
-   ],
-   "date_source": "first_published",
-   "first_seen": "2026-12-15T08:10:23Z",
-   "h1b_design_filings": 1,
-   "h1b_filings": 8,
-   "location": "San Francisco, CA, New York, NY, Portland, OR, or Remote within Canada or United States",
-   "match": "core",
-   "posted": "2026-12-08T19:20:59Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Senior Product Designer - Invoicing",
-   "url": "https://job-boards.greenhouse.io/mercury/jobs/6283895004",
-   "us": true
+   "title": "Vehicle Design Engineer",
+   "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8201811003",
+   "us": false,
+   "years_min": 3
   },
   {
    "ats": "ashby",
@@ -146,6 +141,114 @@
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
    "title": "Senior Product Engineer - Growth",
    "url": "https://boards.greenhouse.io/faire/jobs/8976175002?gh_jid=8976175002",
+   "us": false
+  },
+  {
+   "ats": "greenhouse",
+   "company": "Mercury",
+   "countries": [
+    "Canada"
+   ],
+   "date_source": "first_published",
+   "first_seen": "2026-12-15T08:10:23Z",
+   "h1b_design_filings": 1,
+   "h1b_filings": 8,
+   "location": "San Francisco, CA, New York, NY, Portland, OR, or Remote within Canada or United States",
+   "match": "core",
+   "posted": "2026-12-08T19:20:59Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Senior Product Designer - Invoicing",
+   "url": "https://job-boards.greenhouse.io/mercury/jobs/6283895004",
+   "us": true
+  },
+  {
+   "ats": "greenhouse",
+   "company": "Stripe",
+   "countries": [
+    "Canada"
+   ],
+   "date_source": "first_published",
+   "first_seen": "2026-12-15T08:10:23Z",
+   "h1b_design_filings": 1,
+   "h1b_filings": 99,
+   "location": "US / Canada",
+   "match": "core",
+   "posted": "2026-12-08T19:43:53Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Product Designer, Revenue",
+   "url": "https://stripe.com/jobs/search?gh_jid=8448104",
+   "us": true
+  },
+  {
+   "ats": "greenhouse",
+   "company": "Stripe",
+   "countries": [
+    "Canada"
+   ],
+   "date_source": "first_published",
+   "first_seen": "2026-12-15T08:10:23Z",
+   "h1b_design_filings": 1,
+   "h1b_filings": 99,
+   "location": "US / Canada",
+   "match": "core",
+   "posted": "2026-12-08T20:11:12Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Product Designer, Design AI",
+   "url": "https://stripe.com/jobs/search?gh_jid=8464591",
+   "us": true
+  },
+  {
+   "ats": "greenhouse",
+   "company": "Stripe",
+   "countries": [
+    "Canada"
+   ],
+   "date_source": "first_published",
+   "first_seen": "2026-12-15T08:10:23Z",
+   "h1b_design_filings": 1,
+   "h1b_filings": 99,
+   "location": "US / Canada",
+   "match": "core",
+   "posted": "2026-12-08T20:16:47Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Design Engineer, Design AI",
+   "url": "https://stripe.com/jobs/search?gh_jid=8464634",
+   "us": true
+  },
+  {
+   "ats": "greenhouse",
+   "company": "Riot Games, Inc.",
+   "countries": [
+    "Australia"
+   ],
+   "date_source": "first_published",
+   "first_seen": "2026-12-15T08:10:23Z",
+   "h1b_design_filings": 1,
+   "h1b_filings": 27,
+   "location": "Sydney, Australia",
+   "match": "core",
+   "posted": "2026-12-10T08:34:25Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Visual Design Artist - Unpublished R&D Product",
+   "url": "https://www.riotgames.com/en/work-with-us/job/8438885?gh_jid=8438885",
+   "us": false
+  },
+  {
+   "ats": "greenhouse",
+   "company": "Mercury",
+   "countries": [
+    "Canada"
+   ],
+   "date_source": "first_published",
+   "first_seen": "2026-12-15T08:08:07Z",
+   "h1b_design_filings": 1,
+   "h1b_filings": 8,
+   "location": "San Francisco, CA, New York, NY, Portland, OR, or Remote within Canada or United States",
+   "match": "core",
+   "posted": "2026-12-11T16:21:52Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Senior Product Designer - Personal Banking",
+   "url": "https://job-boards.greenhouse.io/mercury/jobs/6273729004",
    "us": false
   }
  ],
