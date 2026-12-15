@@ -32,6 +32,11 @@ def sponsor_lookup(employers):
 def main():
     cfg = load_config()
     companies = load_json(os.path.join(STATE, "companies.json"), {})
+    from discover import read_seeds  # pinned boards in seed_companies.txt count right away
+    for sd in read_seeds():
+        if "ats" in sd:
+            companies.setdefault(f"{sd['ats']}:{sd['slug']}",
+                                 {"name": sd["name"], "ats": sd["ats"], "slug": sd["slug"], "source": "seed"})
     employers = load_json(os.path.join(STATE, "sponsors.json"), {}).get("employers", {})
     seen = load_json(os.path.join(STATE, "seen.json"), {})
     find_sponsor = sponsor_lookup(employers)

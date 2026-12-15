@@ -59,7 +59,8 @@ tmp = tempfile.mkdtemp()
 try:
     state, out = os.path.join(tmp, "state"), os.path.join(tmp, "output")
     os.makedirs(state); os.makedirs(out)
-    import crawl
+    import crawl, discover
+    discover.read_seeds = lambda: []
     crawl.STATE, crawl.OUTPUT = state, out
     now = now_utc()
     fresh, stale = now - timedelta(hours=5), now - timedelta(days=20)
