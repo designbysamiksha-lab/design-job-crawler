@@ -1,5 +1,5 @@
 # New international design roles (first seen in the last 30 hours)
-Updated 2026-12-15T09:48:48Z. 330 of 348 boards checked. 13 roles.
+Updated 2026-12-15T13:46:53Z. 331 of 351 boards checked. 13 roles.
 
 | Fit | Company | Title | Match | Countries | Location | Posted | Sponsorship | Link |
 |---|---|---|---|---|---|---|---|---|
