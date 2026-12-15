@@ -306,7 +306,10 @@ def main():
     with open(log_path, "w") as f:
         f.write("\n".join(log[:400]) + "\n")
     if failures:
-        print("Boards that did not answer: " + ", ".join(sorted(failures)[:60]))
+        from common import WORKDAY_STATUS
+        print("Boards that did not answer: " + ", ".join(
+            f"{k} ({WORKDAY_STATUS.get(k.split(':', 1)[1], '?')})" if k.startswith("workday:") else k
+            for k in sorted(failures)[:60]))
     print(f"Checked {checked} boards, {len(failures)} failed, {new_count} new roles "
           f"({len(us_rows)} US / {len(intl_rows)} international in window)")
 

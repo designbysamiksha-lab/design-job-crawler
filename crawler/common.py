@@ -529,6 +529,7 @@ WORKDAY_PAGES = 2
 WORKDAY_TITLE_RE = re.compile(r"design|\bux\b|\bui\b|user experience|user research|researcher|creative technolog|prototyp"
                               r"|experience architect|human factors|interaction", re.I)
 WORKDAY_PAUSE = 2.0
+WORKDAY_STATUS = {}  # spec -> last HTTP status when a board fails, for the run log
 
 
 def workday_posted(text):
@@ -560,8 +561,10 @@ def fetch_workday(spec, timeout=15, max_age_days=10):
                                                      "searchText": term}, timeout, retries=1)
             if status == 429:  # this data centre wants us to slow down: stop here, try again next run
                 throttled = True
+                WORKDAY_STATUS[spec] = 429
                 break
             if not isinstance(data, dict) or "jobPostings" not in data:
+                WORKDAY_STATUS[spec] = status
                 break
             ok = True
             posts = data["jobPostings"]
