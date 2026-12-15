@@ -121,3 +121,39 @@ Airwallex
 Employment Hero
 Rokt
 Immutable
+# Robotics, physical AI, XR and devices (Sam asked Dec 15, 2026 for human-robot interaction and physical tech roles)
+Figure AI
+Agility Robotics
+1X Technologies
+Apptronik
+Boston Dynamics
+Diligent Robotics
+Labrador Systems
+Sanctuary AI
+Physical Intelligence
+Skild AI
+Dexterity
+Formic
+Zipline
+Waymo
+Zoox
+Nuro
+Aurora Innovation
+Anduril
+Rivian
+Oura
+Whoop
+Niantic
+Magic Leap
+Neuralink
+Formlabs
+Glowforge
+Peloton
+Sonos
+Brilliant Labs
+Sunday Robotics
+Matic Robots
+Bear Robotics
+Electric Sheep Robotics
+Hello Robot
+Collaborative Robotics

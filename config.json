@@ -29,7 +29,6 @@
     "\\bstaff\\b",
     "\\bmanager\\b",
     "mechanical",
-    "hardware",
     "electrical",
     "\\bpcb\\b",
     "\\basic\\b",
@@ -76,7 +75,11 @@
     "policy design",
     "experiment design",
     "\\bassay",
-    "biolog"
+    "biolog",
+    "hardware (design )?engineer",
+    "hardware designer",
+    "asic",
+    "board design"
   ],
   "engineer_title_must_include": [
     "design engineer",
@@ -122,7 +125,9 @@
     "service designer",
     "design strategist",
     "innovation (designer|strategist)",
-    "research scientist.*(hci|human)"
+    "research scientist.*(hci|human)",
+    "(robot|\\bhri\\b|human[- ]robot|\\bhmi\\b|spatial|\\bxr\\b|\\bar/vr\\b|\\bvr/ar\\b|mixed reality|augmented reality|virtual reality|haptic|wearable|multimodal|in-vehicle|cockpit|embodied|physical ai|smart home|connected device).*(design|\\bux\\b|interaction|user research|researcher|human factors|prototyp|experience)",
+    "(design|\\bux\\b|interaction|user research|researcher|human factors|prototyp|experience).*(robot|\\bhri\\b|human[- ]robot|\\bhmi\\b|spatial|\\bxr\\b|\\bar/vr\\b|\\bvr/ar\\b|mixed reality|augmented reality|virtual reality|haptic|wearable|multimodal|in-vehicle|cockpit|embodied|physical ai|smart home|connected device)"
   ],
   "jd_signal_patterns": [
     "figma",
