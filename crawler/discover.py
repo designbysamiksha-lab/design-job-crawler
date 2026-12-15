@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
 
 from common import (ROOT, STATE, SESSION, load_config, load_json, save_json, now_utc, iso,
-                    parse_date, normalize_name, slug_candidates, FETCHERS, greenhouse_board_name)
+                    parse_date, normalize_name, slug_candidates, board_exists)
 
 DOL_BASE = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"
 DOL_FOLDER = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY{yy}Q{q}/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"
@@ -126,28 +126,32 @@ def read_seeds():
 
 
 def probe(name, cfg):
-    """Find a job board for this company. Returns (ats, slug) or None."""
+    """Find a job board for this company.
+    Returns (ats, slug), "miss" if no board was found, or "error" if a site did not answer."""
     timeout = cfg["request_timeout"]
     norm = normalize_name(name)
+    unsure = False
     for i, slug in enumerate(slug_candidates(name)):
         short = i > 0 and "-" not in slug and slug != norm.replace(" ", "")
-        if cfg.get("probe_greenhouse", True):
-            jobs = FETCHERS["greenhouse"](slug, timeout)
-            if jobs is not None:
-                board = normalize_name(greenhouse_board_name(slug, timeout) or "")
+        order = ["greenhouse"] if short else ["greenhouse", "ashby", "lever"]
+        for ats in order:
+            if not cfg.get(f"probe_{ats}", True):
+                continue
+            got = board_exists(ats, slug, timeout)
+            if got is None:
+                unsure = True
+                continue
+            if got is False:
+                continue
+            if ats == "greenhouse":
+                board = normalize_name(got)
                 same = bool(board) and (board in norm or norm in board
                                         or board.split()[0] == norm.split()[0])
                 if same or (not board and not short):
                     return "greenhouse", slug
-        if short:
-            continue  # first-word guesses are too collision-prone for Lever and Ashby
-        if cfg.get("probe_ashby", True) and FETCHERS["ashby"](slug, timeout) is not None:
-            return "ashby", slug
-        if cfg.get("probe_lever", True):
-            jobs = FETCHERS["lever"](slug, timeout)
-            if jobs:  # Lever returns [] for unknown slugs, so require at least one posting
-                return "lever", slug
-    return None
+                continue
+            return ats, slug
+    return "error" if unsure else "miss"
 
 
 def main():
@@ -156,13 +160,20 @@ def main():
     companies_path = os.path.join(STATE, "companies.json")
     misses_path = os.path.join(STATE, "probe_misses.json")
 
-    counts, used = build_sponsors(cfg)
+    existing = load_json(sponsors_path, {})
+    fresh = parse_date(existing.get("generated_at"))
+    if fresh and fresh > now_utc() - timedelta(days=6) and existing.get("employers"):
+        print("Sponsor list is under 6 days old; skipping the DOL download.")
+        counts, used = {}, []
+    else:
+        counts, used = build_sponsors(cfg)
     if counts:
         save_json(sponsors_path, {"generated_at": iso(now_utc()), "sources": used, "employers": counts})
         print(f"Saved {len(counts)} sponsoring employers from {len(used)} file(s)")
     else:
-        print("Could not download DOL data this run; keeping the previous sponsor list.")
-        counts = load_json(sponsors_path, {}).get("employers", {})
+        if not existing.get("employers"):
+            print("Could not download DOL data this run and there is no earlier list.")
+        counts = existing.get("employers", {})
 
     companies = load_json(companies_path, {})
     misses = load_json(misses_path, {})
@@ -190,7 +201,7 @@ def main():
         todo.append(name)
     print(f"Probing {len(todo)} companies for job boards", flush=True)
 
-    found = 0
+    found, errors = 0, 0
     with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool:
         futures = {pool.submit(probe, name, cfg): name for name in todo}
         for fut in as_completed(futures):
@@ -200,17 +211,19 @@ def main():
             except Exception:
                 hit = None
             norm = normalize_name(name)
-            if hit:
+            if isinstance(hit, tuple):
                 ats, slug = hit
                 companies[f"{ats}:{slug}"] = {"name": name, "ats": ats, "slug": slug, "source": "auto"}
                 misses.pop(norm, None)
                 found += 1
-            else:
+            elif hit == "miss":
                 misses[norm] = iso(now_utc())
+            else:
+                errors += 1
 
     save_json(companies_path, companies)
     save_json(misses_path, misses)
-    print(f"Found {found} new boards; tracking {len(companies)} boards in total")
+    print(f"Found {found} new boards ({errors} could not be checked, will retry); tracking {len(companies)} boards in total")
 
 
 if __name__ == "__main__":

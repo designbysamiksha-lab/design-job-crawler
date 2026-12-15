@@ -130,7 +130,13 @@ try:
     common.get_json = fake_get_json
     check(discover.probe("Palo Alto Networks, Inc.", cfg) == ("greenhouse", "paloaltonetworks"), "probe greenhouse")
     check(discover.probe("Bolt Labs, Inc.", cfg) == ("ashby", "boltlabs"), "probe ashby")
-    check(discover.probe("Nobody Here LLC", cfg) is None, "probe miss")
+    check(discover.probe("Nobody Here LLC", cfg) == "miss", "probe miss")
+    def flaky(url, timeout=15, retries=2):
+        return None, None
+    common.get_json = flaky
+    check(discover.probe("Robinhood Markets, Inc.", cfg) == "error", "probe error is not a miss")
+    check(ok("Compensation Design & Analytics Lead") is False, "comp design excluded")
+    check(normalize_name("Anthropic, PBC") == "anthropic", "pbc suffix")
 finally:
     shutil.rmtree(tmp)
 

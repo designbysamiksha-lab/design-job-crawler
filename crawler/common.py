@@ -67,7 +67,7 @@ def parse_date(value):
 SUFFIXES = {
     "inc", "incorporated", "llc", "l", "c", "ltd", "limited", "corp", "corporation",
     "co", "company", "plc", "lp", "llp", "pllc", "pc", "na", "usa", "us", "group",
-    "holdings", "technologies", "technology", "the", "dba",
+    "holdings", "technologies", "technology", "the", "dba", "pbc", "spc", "gmbh",
 }
 
 
@@ -186,6 +186,25 @@ def fetch_ashby(slug, timeout=15):
 
 
 FETCHERS = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby}
+
+
+def board_exists(ats, slug, timeout=15):
+    """True if the board exists, False if it clearly does not, None if we could not tell."""
+    if ats == "greenhouse":
+        status, data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{slug}", timeout, retries=3)
+        if status == 200 and isinstance(data, dict):
+            return data.get("name") or ""
+    elif ats == "ashby":
+        status, data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{slug}", timeout, retries=3)
+        if status == 200 and isinstance(data, dict) and "jobs" in data:
+            return ""
+    elif ats == "lever":
+        status, data = get_json(f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=1", timeout, retries=3)
+        if status == 200 and isinstance(data, list):
+            return "" if data else False  # Lever answers [] for unknown slugs
+    if status in (404, 400, 410):
+        return False
+    return None
 
 
 def greenhouse_board_name(slug, timeout=15):

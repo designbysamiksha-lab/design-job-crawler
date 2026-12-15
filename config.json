@@ -2,7 +2,7 @@
   "lookback_days": 3,
   "report_window_hours": 30,
   "seen_retention_days": 60,
-  "max_workers": 16,
+  "max_workers": 8,
   "request_timeout": 15,
 
   "include_title_patterns": [
@@ -15,6 +15,13 @@
   ],
   "exclude_title_patterns": [
     "\\bintern(ship)?\\b",
+    "compensation",
+    "benefits",
+    "total rewards",
+    "organizational design",
+    "org design",
+    "program design",
+    "analytics lead",
     "\\bdirector\\b",
     "\\bvp\\b",
     "vice president",
