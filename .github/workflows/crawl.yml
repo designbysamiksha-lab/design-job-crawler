@@ -2,13 +2,14 @@ name: Crawl job boards
 
 on:
   schedule:
-    # About 30 minutes before each Claude US scan (7:37, 11:37, 3:37, 7:37 Pacific).
-    # GitHub cron is UTC; these are set for Pacific Standard Time.
-    - cron: "5 15,19,23,3 * * *"
+    # Every 2 hours (free for public repos). Lands about 30 minutes before every Claude scan
+    # (US 7:37/11:37/3:37/7:37, India 9:43/9:43, international 7:07/2:07/9:07 Pacific).
+    - cron: "5 */2 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: crawler-state
@@ -34,3 +35,12 @@ jobs:
           git diff --cached --quiet || git commit -m "Crawl $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash
           git push
+      - name: Post alert for strong new roles
+        if: hashFiles('output/alert.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create alert --color FBCA04 --description "Strong new design roles" --force || true
+          for n in $(gh issue list --label alert --state open --json number -q '.[].number'); do gh issue close "$n"; done
+          gh issue create --label alert --body-file output/alert.md \
+            --title "New design roles, $(TZ=America/Los_Angeles date '+%b %-d %-I:%M %p') PT"

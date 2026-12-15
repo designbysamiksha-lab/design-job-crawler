@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "crawler"))
 
 import common  # noqa: E402
-from common import normalize_name, slug_candidates, is_us_location, make_title_filter, load_config, now_utc, iso  # noqa: E402
+from common import normalize_name, slug_candidates, is_us_location, make_title_filter, load_config, now_utc, iso, is_india, intl_countries  # noqa: E402
 
 cfg = load_config()
 fails = []
@@ -152,6 +152,109 @@ try:
     check(discover.probe("Robinhood Markets, Inc.", cfg) == "error", "probe error is not a miss")
     check(ok("Compensation Design & Analytics Lead") is False, "comp design excluded")
     check(normalize_name("Anthropic, PBC") == "anthropic", "pbc suffix")
+
+    # ---- new sources (fake HTTP)
+    from common import (fetch_workday, fetch_smartrecruiters, fetch_eightfold, fetch_amazon, detect_boards,
+                        screen, india_city, workday_posted, board_exists_more)
+    def wd_post(url, body, timeout=15, retries=2):
+        if body["searchText"] == "designer" and body["offset"] == 0:
+            return 200, {"total": 2, "jobPostings": [
+                {"title": "Senior Experience Designer", "externalPath": "/job/Bangalore/Senior-Experience-Designer_R1",
+                 "locationsText": "2 Locations", "postedOn": "Posted Yesterday"},
+                {"title": "Product Designer", "externalPath": "/job/SF/Product-Designer_R2",
+                 "locationsText": "San Francisco", "postedOn": "Posted 30+ Days Ago"}]}
+        return 200, {"total": 0, "jobPostings": []}
+    def wd_get(url, timeout=15, retries=2):
+        if url.endswith("_R1"):
+            return 200, {"jobPostingInfo": {"location": "Bangalore", "additionalLocations": ["Pune"],
+                         "country": {"descriptor": "India"}, "startDate": "2026-12-14",
+                         "jobDescription": "<p>5+ years of experience in UX. Figma, design systems.</p>"}}
+        return 404, None
+    common.post_json, common.get_json = wd_post, wd_get
+    wj = fetch_workday("adobe.wd5/external_experienced")
+    check(len(wj) == 2, f"workday jobs {len(wj)}")
+    r1 = [j for j in wj if j["url"].endswith("_R1")][0]
+    check(r1["location"] == "Bangalore / Pune" and r1["date_source"] == "startDate" and is_india(r1), f"workday detail {r1}")
+    check(r1["url"] == "https://adobe.wd5.myworkdayjobs.com/en-US/external_experienced/job/Bangalore/Senior-Experience-Designer_R1", "workday url")
+    r2 = [j for j in wj if j["url"].endswith("_R2")][0]
+    check(r2["desc"] == "" and r2["posted"] < now - timedelta(days=29), "old workday posting skips detail")
+    check(workday_posted("Posted 3 Days Ago") is not None and workday_posted("Posted Today") is not None, "workday dates")
+
+    def sr_get(url, timeout=15, retries=2):
+        if "companies/Visa/postings" in url and "q=design" in url and "offset=0" in url:
+            return 200, {"totalFound": 1, "content": [{"id": "744", "name": "Senior UX Designer", "releasedDate": "2026-12-14T10:00:00Z",
+                         "location": {"city": "Bangalore", "country": "in", "remote": False}}]}
+        if "companies/Visa/postings" in url:
+            return 200, {"totalFound": 0, "content": []}
+        if "companies/nobody/postings" in url:
+            return 200, {"totalFound": 0, "content": []}
+        return 404, None
+    common.get_json = sr_get
+    sj = fetch_smartrecruiters("Visa")
+    check(len(sj) == 1 and sj[0]["url"] == "https://jobs.smartrecruiters.com/Visa/744" and is_india(sj[0]), f"smartrecruiters {sj}")
+    check(board_exists_more("smartrecruiters", "nobody") is False, "smartrecruiters miss")
+
+    def ef_get(url, timeout=15, retries=2):
+        if "/api/pcsx/search" in url and "query=designer" in url and "start=0" in url:
+            return 200, {"data": {"positions": [{"id": 99, "name": "Product Designer II", "locations": ["Hyderabad, Telangana, India"],
+                         "postedTs": 1765700000, "positionUrl": "/careers/job/99"}]}}
+        if "/api/pcsx/search" in url:
+            return 200, {"data": {"positions": []}}
+        return 404, None
+    common.get_json = ef_get
+    ej = fetch_eightfold("apply.careers.microsoft.com@microsoft.com")
+    check(len(ej) == 1 and ej[0]["url"] == "https://apply.careers.microsoft.com/careers/job/99" and is_india(ej[0]), f"eightfold {ej}")
+
+    def amz_get(url, timeout=15, retries=2):
+        if "base_query=ux%20designer" in url and "offset=0" in url:
+            return 200, {"jobs": [{"id_icims": "1", "title": "UX Designer, Prime", "normalized_location": "Bengaluru, Karnataka, IND",
+                         "country_code": "IND", "posted_date": "December 12, 2026", "job_path": "/en/jobs/1/ux-designer",
+                         "description": "Design for Prime.", "basic_qualifications": "4+ years of experience"}]}
+        return 200, {"jobs": []}
+    common.get_json = amz_get
+    aj = fetch_amazon("amazon")
+    check(len(aj) == 1 and aj[0]["posted"].day == 12 and is_india(aj[0]), f"amazon {aj}")
+
+    html_page = ('<a href="https://boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/1">x</a>'
+                 '<script src="https://boards.greenhouse.io/embed/job_board/js?for=acme"></script>'
+                 '<a href="https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/x">y</a>'
+                 '<a href="https://jobs.smartrecruiters.com/BoschGroup/123">z</a><a href="https://apply.workable.com/kitopi/">k</a>')
+    got = detect_boards(html_page)
+    check(("greenhouse", "razorpaysoftwareprivatelimited") in got and ("greenhouse", "acme") in got, f"detect gh {got}")
+    check(("workday", "salesforce.wd12/External_Career_Site") in got, f"detect workday {got}")
+    check(("smartrecruiters", "BoschGroup") in got and ("workable", "kitopi") in got, f"detect others {got}")
+
+    # pre-screening
+    good = screen({"title": "Senior Product Designer", "desc": "we need 4+ years of product design experience. "
+                   "figma, design systems, healthcare, ai, user research. salary $150,000 - $190,000"}, "Acme")
+    check(good["years_min"] == 4 and good["salary_usd"] == "150,000-190,000" and good["fit"] >= 75, f"screen good {good}")
+    bad = screen({"title": "UX Designer", "desc": "must be a u.s. citizen with an active secret clearance. 10+ years of experience"}, "Acme")
+    check(bad.get("citizen_or_clearance") and bad["fit"] < 30, f"screen bad {bad}")
+    nos = screen({"title": "Product Designer", "desc": "we are unable to sponsor visas for this role"}, "Acme")
+    check(nos.get("no_sponsorship_text"), "no sponsorship text")
+    lpa = screen({"title": "Product Designer", "desc": "ctc: 18 - 28 lpa. 3-5 years of experience"}, "Swiggy")
+    check(lpa["salary_lpa"] == [18.0, 28.0] and lpa["big_tech"], f"lpa {lpa}")
+    inr = screen({"title": "Product Designer", "desc": "inr 12,00,000 - inr 14,00,000 per year"}, "Small Co")
+    check(inr["salary_lpa"] == [12.0, 14.0], f"inr {inr}")
+    check(india_city("Bengaluru, Karnataka, India")[1] == "Bangalore", "city bangalore")
+    check(india_city("Gurugram, Haryana")[1] == "Delhi NCR" and india_city("Gurugram")[0] == 5, "city delhi last")
+    check(india_city("Pune / Hyderabad")[1] == "Pune", "best city wins")
+    check(india_city("Chennai, India")[1] == "Other India", "other india")
+    check(intl_countries({"location": "Tokyo, Japan"}) == ["Japan"] and intl_countries({"location": "Auckland"}) == ["New Zealand"], "japan nz")
+
+    # alert file
+    crawl.OUTPUT = out
+    crawl.write_alert(dict(cfg, alert_mention=""), [
+        {"url": "a1", "company": "Acme", "title": "Senior Product Designer", "location": "Seattle, WA", "us": True,
+         "fit": 80, "h1b_filings": 3, "years_min": 4},
+        {"url": "a2", "company": "Swiggy", "title": "Product Designer", "location": "Bengaluru", "india": True,
+         "india_city": "Bangalore", "fit": 55, "big_tech": True},
+        {"url": "a3", "company": "Tiny", "title": "Product Designer", "location": "Pune", "india": True,
+         "india_city": "Pune", "fit": 70, "salary_lpa": [8, 12]},
+        {"url": "a4", "company": "Gov", "title": "UX Designer", "location": "DC", "us": True, "fit": 90, "citizen_or_clearance": True}],
+        None, None)
+    alert = open(os.path.join(out, "alert.md")).read()
+    check("Acme" in alert and "Swiggy" in alert and "Tiny" not in alert and "Gov" not in alert, f"alert picks {alert}")
 finally:
     shutil.rmtree(tmp)
 

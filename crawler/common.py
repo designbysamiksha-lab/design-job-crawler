@@ -365,13 +365,16 @@ INTL_COUNTRIES = {
     "Australia": ["australia", "sydney", "melbourne", "brisbane", "perth", "adelaide"],
     "United Arab Emirates": ["united arab emirates", "\\buae\\b", "dubai", "abu dhabi", "sharjah"],
     "Singapore": ["singapore"],
+    "Japan": ["japan", "tokyo", "osaka", "kyoto", "fukuoka", "yokohama", "nagoya"],
+    "New Zealand": ["new zealand", "auckland", "wellington", "christchurch"],
     "Europe (region)": ["europe", "\\bemea\\b", "\\beu\\b"],
 }
 ISO_TO_COUNTRY = {"CA": "Canada", "GB": "United Kingdom", "UK": "United Kingdom", "IE": "Ireland",
                   "NL": "Netherlands", "FI": "Finland", "DE": "Germany", "FR": "France", "ES": "Spain",
                   "PT": "Portugal", "SE": "Sweden", "DK": "Denmark", "NO": "Norway", "CH": "Switzerland",
                   "BE": "Belgium", "AT": "Austria", "IT": "Italy", "PL": "Poland", "CZ": "Czechia",
-                  "EE": "Estonia", "AU": "Australia", "AE": "United Arab Emirates", "SG": "Singapore"}
+                  "EE": "Estonia", "AU": "Australia", "AE": "United Arab Emirates", "SG": "Singapore", "JP": "Japan", "NZ": "New Zealand",
+                  "JPN": "Japan", "NZL": "New Zealand", "SGP": "Singapore", "ARE": "United Arab Emirates"}
 _INTL_RE = {c: [re.compile(r"(?<![a-z])" + k + r"(?![a-z])") if "\\" not in k else re.compile(k)
                 for k in keys] for c, keys in INTL_COUNTRIES.items()}
 
@@ -405,3 +408,401 @@ def is_india(job):
         return True
     loc = (job.get("location") or "").lower()
     return any(p.search(loc) for p in _INDIA_RE)
+
+
+# ---------------------------------------------------------------- more ATS sources
+# These read the same public JSON the companies' own career pages use. Boards with
+# thousands of jobs (Workday, Eightfold, Amazon) are searched by design keywords
+# instead of downloaded whole, which keeps every run small and polite.
+SEARCH_TERMS = ["designer", "user experience", "ux", "user research", "design technologist"]
+
+
+def _ago(days):
+    from datetime import timedelta
+    return now_utc() - timedelta(days=days)
+
+
+def _epoch(v):
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    if v > 1e12:
+        v /= 1000
+    return datetime.fromtimestamp(v, tz=timezone.utc)
+
+
+def fetch_lever_eu(slug, timeout=15):
+    status, data = get_json(f"https://api.eu.lever.co/v0/postings/{slug}?mode=json", timeout)
+    if not isinstance(data, list):
+        return None
+    out = []
+    for j in data:
+        cats = j.get("categories") or {}
+        locs = cats.get("allLocations") or [cats.get("location", "")]
+        out.append({"title": j.get("text", ""), "location": " / ".join([l for l in locs if l]),
+                    "url": j.get("hostedUrl", ""), "posted": parse_date(j.get("createdAt")),
+                    "date_source": "createdAt", "country": j.get("country", ""),
+                    "desc": plain_text(j.get("descriptionPlain") or j.get("description") or "")})
+    return out
+
+
+def fetch_smartrecruiters(slug, timeout=15):
+    """Searched by keyword, so big employers (Visa, Bosch) stay cheap. No description in the list."""
+    jobs, seen_ids, ok = [], set(), False
+    for term in ["design", "ux", "user experience", "user research"]:
+        for offset in range(0, 300, 100):
+            status, data = get_json(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings"
+                                    f"?limit=100&offset={offset}&q={requests.utils.quote(term)}", timeout)
+            if not isinstance(data, dict) or "content" not in data:
+                break
+            ok = True
+            for j in data["content"]:
+                if j.get("id") in seen_ids:
+                    continue
+                seen_ids.add(j.get("id"))
+                loc = j.get("location") or {}
+                jobs.append({"title": j.get("name", ""),
+                             "location": ", ".join([x for x in [loc.get("city"), loc.get("region"), loc.get("country")] if x])
+                                         + (" (Remote)" if loc.get("remote") else ""),
+                             "url": f"https://jobs.smartrecruiters.com/{slug}/{j.get('id')}",
+                             "posted": parse_date(j.get("releasedDate")), "date_source": "releasedDate",
+                             "country": (loc.get("country") or "").upper(), "desc": ""})
+            if len(data["content"]) < 100:
+                break
+    return jobs if ok else None
+
+
+def fetch_workable(slug, timeout=15):
+    status, data = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}?details=true", timeout)
+    if not isinstance(data, dict) or "jobs" not in data:
+        return None
+    out = []
+    for j in data["jobs"]:
+        loc = ", ".join([x for x in [j.get("city"), j.get("state"), j.get("country")] if x])
+        out.append({"title": j.get("title", ""), "location": loc + (" (Remote)" if j.get("telecommuting") else ""),
+                    "url": j.get("url") or j.get("shortlink") or "",
+                    "posted": parse_date(j.get("published_on") or j.get("created_at")), "date_source": "published_on",
+                    "country": j.get("country", ""), "desc": plain_text(j.get("description", ""))})
+    return out
+
+
+def fetch_recruitee(slug, timeout=15):
+    status, data = get_json(f"https://{slug}.recruitee.com/api/offers/", timeout)
+    if not isinstance(data, dict) or "offers" not in data:
+        return None
+    out = []
+    for j in data["offers"]:
+        out.append({"title": j.get("title", ""), "location": j.get("location", "") or "",
+                    "url": j.get("careers_url", ""), "posted": parse_date(j.get("published_at") or j.get("created_at")),
+                    "date_source": "published_at", "country": j.get("country_code", "") or "",
+                    "remote": bool(j.get("remote")),
+                    "desc": plain_text((j.get("description") or "") + " " + (j.get("requirements") or ""))})
+    return out
+
+
+def post_json(url, body, timeout=15, retries=2):
+    for attempt in range(retries + 1):
+        try:
+            r = SESSION.post(url, json=body, timeout=timeout, headers={"Content-Type": "application/json"})
+        except requests.RequestException:
+            if attempt == retries:
+                return None, None
+            time.sleep(1.5 * (attempt + 1))
+            continue
+        if r.status_code == 429 and attempt < retries:
+            time.sleep(5 * (attempt + 1))
+            continue
+        if r.status_code != 200:
+            return r.status_code, None
+        try:
+            return 200, r.json()
+        except ValueError:
+            return 200, None
+    return None, None
+
+
+def workday_posted(text):
+    """'Posted Today', 'Posted Yesterday', 'Posted 3 Days Ago', 'Posted 30+ Days Ago'."""
+    t = (text or "").lower()
+    if "today" in t:
+        return _ago(0)
+    if "yesterday" in t:
+        return _ago(1)
+    m = re.search(r"(\d+)\+?\s*days?", t)
+    if m:
+        return _ago(int(m.group(1)) + (1 if "+" in t else 0))
+    return None
+
+
+def fetch_workday(spec, timeout=15, max_age_days=10):
+    """spec = 'tenant.wd5/SiteName' (from tenant.wd5.myworkdayjobs.com/SiteName)."""
+    host_part, site = spec.split("/", 1)
+    tenant = host_part.split(".")[0]
+    base = f"https://{host_part}.myworkdayjobs.com"
+    api = f"{base}/wday/cxs/{tenant}/{site}"
+    found, ok = {}, False
+    for term in SEARCH_TERMS:
+        for offset in range(0, 200, 20):
+            status, data = post_json(f"{api}/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset,
+                                                     "searchText": term}, timeout)
+            if not isinstance(data, dict) or "jobPostings" not in data:
+                break
+            ok = True
+            posts = data["jobPostings"]
+            for p in posts:
+                path = p.get("externalPath")
+                if path and path not in found:
+                    found[path] = p
+            if len(posts) < 20:
+                break
+    if not ok:
+        return None
+    jobs = []
+    for path, p in found.items():
+        posted = workday_posted(p.get("postedOn"))
+        loc = p.get("locationsText", "") or ""
+        job = {"title": p.get("title", ""), "location": loc, "url": f"{base}/en-US/{site}{path}",
+               "posted": posted, "date_source": "postedOn (relative)", "desc": ""}
+        # Only open details for recent postings: gives exact date, all locations and the description.
+        if posted is None or posted >= _ago(max_age_days):
+            status, d = get_json(f"{api}{path}", timeout)
+            info = (d or {}).get("jobPostingInfo") or {}
+            if info:
+                locs = [info.get("location")] + list(info.get("additionalLocations") or [])
+                job["location"] = " / ".join([l for l in locs if l]) or loc
+                job["country"] = ((info.get("country") or {}).get("descriptor") or "")
+                job["desc"] = plain_text(info.get("jobDescription", ""))
+                start = parse_date(info.get("startDate"))
+                if start:
+                    job["posted"], job["date_source"] = start, "startDate"
+        jobs.append(job)
+    return jobs
+
+
+def fetch_eightfold(spec, timeout=15):
+    """spec = 'host@domain', e.g. 'apply.careers.microsoft.com@microsoft.com'."""
+    host, domain = spec.split("@", 1)
+    found, ok = {}, False
+    for term in SEARCH_TERMS[:4]:
+        q = requests.utils.quote(term)
+        for start in range(0, 100, 10):
+            status, data = get_json(f"https://{host}/api/pcsx/search?domain={domain}&query={q}&location=&start={start}&sort_by=timestamp", timeout)
+            positions = ((data or {}).get("data") or {}).get("positions") if isinstance(data, dict) else None
+            if positions is None:
+                status, data = get_json(f"https://{host}/api/apply/v2/jobs?domain={domain}&query={q}&start={start}&num=10&sort_by=relevance", timeout)
+                positions = (data or {}).get("positions") if isinstance(data, dict) else None
+            if positions is None:
+                break
+            ok = True
+            for p in positions:
+                found.setdefault(str(p.get("id")), p)
+            if len(positions) < 10:
+                break
+    if not ok:
+        return None
+    jobs = []
+    for pid, p in found.items():
+        locs = p.get("locations") or p.get("standardizedLocations") or [p.get("location", "")]
+        url = p.get("canonicalPositionUrl") or p.get("positionUrl") or f"/careers/job/{pid}"
+        if url.startswith("/"):
+            url = f"https://{host}{url}"
+        jobs.append({"title": p.get("name", ""), "location": " / ".join([str(l) for l in locs if l]),
+                     "url": url, "posted": _epoch(p.get("postedTs") or p.get("t_create") or p.get("t_update")),
+                     "date_source": "postedTs", "desc": plain_text(p.get("job_description", ""))})
+    return jobs
+
+
+def fetch_amazon(_slug, timeout=15):
+    found, ok = {}, False
+    for term in ["ux designer", "product designer", "user experience", "ux researcher", "interaction designer",
+                 "design technologist"]:
+        for offset in range(0, 300, 100):
+            status, data = get_json("https://www.amazon.jobs/en/search.json?base_query="
+                                    f"{requests.utils.quote(term)}&result_limit=100&offset={offset}&sort=recent", timeout)
+            if not isinstance(data, dict) or "jobs" not in data:
+                break
+            ok = True
+            for j in data["jobs"]:
+                found.setdefault(j.get("id_icims") or j.get("job_path"), j)
+            if len(data["jobs"]) < 100:
+                break
+    if not ok:
+        return None
+    jobs = []
+    for j in found.values():
+        posted = None
+        try:
+            posted = datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").replace(tzinfo=timezone.utc)
+        except ValueError:
+            pass
+        jobs.append({"title": j.get("title", ""), "location": j.get("normalized_location") or j.get("location", ""),
+                     "url": "https://www.amazon.jobs" + (j.get("job_path") or ""), "posted": posted,
+                     "date_source": "posted_date", "country": j.get("country_code", ""),
+                     "desc": plain_text(" ".join([j.get("description") or "", j.get("basic_qualifications") or "",
+                                                  j.get("preferred_qualifications") or ""]))})
+    return jobs
+
+
+FETCHERS.update({"lever_eu": fetch_lever_eu, "smartrecruiters": fetch_smartrecruiters, "workable": fetch_workable,
+                 "recruitee": fetch_recruitee, "workday": fetch_workday, "eightfold": fetch_eightfold,
+                 "amazon": fetch_amazon})
+
+
+def board_exists_more(ats, slug, timeout=15):
+    """Existence checks for the extra slug-based platforms (same return values as board_exists)."""
+    if ats == "smartrecruiters":
+        status, data = get_json(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1", timeout, retries=2)
+        if status == 200 and isinstance(data, dict):
+            return "" if data.get("totalFound", 0) > 0 else False
+    elif ats == "workable":
+        status, data = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}", timeout, retries=2)
+        if status == 200 and isinstance(data, dict):
+            return data.get("name") or ""
+    elif ats == "lever_eu":
+        status, data = get_json(f"https://api.eu.lever.co/v0/postings/{slug}?mode=json&limit=1", timeout, retries=2)
+        if status == 200 and isinstance(data, list):
+            return "" if data else False
+    elif ats == "recruitee":
+        try:
+            r = SESSION.get(f"https://{slug}.recruitee.com/api/offers/", timeout=timeout)
+        except requests.RequestException:
+            return False  # unknown subdomains fail DNS; treat as "no board"
+        if r.status_code == 200 and "offers" in r.text[:200]:
+            return ""
+        return False
+    elif ats == "workday":
+        jobs = fetch_workday(slug, timeout, max_age_days=-1)
+        return "" if jobs is not None else None
+    else:
+        return None
+    return False if status in (404, 400, 410) else None
+
+
+# Links to job boards that show up in a company's careers page HTML.
+ATS_LINK_PATTERNS = [
+    ("greenhouse", re.compile(r"(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io/(?:embed/job_board(?:/js)?\?for=)?([A-Za-z0-9_-]+)")),
+    ("greenhouse", re.compile(r"boards-api\.greenhouse\.io/v1/boards/([A-Za-z0-9_-]+)")),
+    ("lever_eu", re.compile(r"jobs\.eu\.lever\.co/([A-Za-z0-9._-]+)")),
+    ("lever", re.compile(r"jobs\.lever\.co/([A-Za-z0-9._-]+)")),
+    ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9._%-]+)")),
+    ("workday", re.compile(r"([a-z0-9-]+\.wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)")),
+    ("smartrecruiters", re.compile(r"(?:jobs|careers)\.smartrecruiters\.com/([A-Za-z0-9_-]+)")),
+    ("workable", re.compile(r"apply\.workable\.com/([A-Za-z0-9_-]+)")),
+    ("recruitee", re.compile(r"([a-z0-9-]+)\.recruitee\.com")),
+]
+_SKIP_SLUGS = {"embed", "api", "v1", "jobs", "careers", "job", "en-us", "search", "static", "assets", "wday", "www"}
+
+
+def detect_boards(html_text):
+    """All (ats, slug) pairs linked from a page, most specific first."""
+    out = []
+    for ats, pat in ATS_LINK_PATTERNS:
+        for m in pat.finditer(html_text or ""):
+            slug = "/".join(m.groups()) if ats == "workday" else m.group(1)
+            slug = slug.strip("/.")
+            if not slug or slug.lower() in _SKIP_SLUGS or (ats, slug) in out:
+                continue
+            if ats == "workday" and slug.split("/")[1].lower() in _SKIP_SLUGS:
+                continue
+            out.append((ats, slug))
+    return out
+
+
+# ---------------------------------------------------------------- pre-screening
+# Plain-code checks so the Claude scans only open the promising roles.
+YEARS_RE = re.compile(r"(\d{1,2})\s*\+?\s*(?:-|–|to)?\s*(\d{1,2})?\s*\+?\s*years?(?:'|’)?\s*(?:of\s+)?(?:\w+\s+){0,4}?(?:experience|exp\b)")
+NO_SPONSOR_RE = re.compile(r"(not|unable to|cannot|can't|won't|will not|does not|do not)\s+(?:\w+\s+){0,3}sponsor"
+                           r"|without (?:the need for )?(?:current or future )?(?:visa )?sponsorship"
+                           r"|no (?:visa )?sponsorship")
+CLEARANCE_RE = re.compile(r"security clearance|u\.?s\.? citizen(?:ship)? (?:is )?required|must be a u\.?s\.? citizen"
+                          r"|green card holders? only|gc or usc|usc or gc|ts/sci|active secret clearance")
+USD_RE = re.compile(r"\$\s?(\d{2,3})(?:,(\d{3})|k)\s*(?:-|–|to)\s*\$?\s?(\d{2,3})(?:,(\d{3})|k)")
+LPA_RE = re.compile(r"(?:inr|₹|rs\.?)?\s*(\d{1,3}(?:\.\d)?)\s*(?:-|–|to)\s*(\d{1,3}(?:\.\d)?)\s*(?:lpa|lakhs?|l\b)")
+INR_RE = re.compile(r"(?:inr|₹)\s?(\d{1,2}),?(\d{2}),?(\d{3}),?(\d{3})?\s*(?:-|–|to)\s*(?:inr|₹)?\s?(\d{1,2}),?(\d{2}),?(\d{3})")
+
+FIT_KEYWORDS = ["healthcare", "health", "clinical", "medical", "patient", "ai", "artificial intelligence", "llm",
+                "machine learning", "generative", "gen ai", "conversational", "chatbot", "design system",
+                "user research", "usability", "prototyp", "figma", "front-end", "frontend", "html", "css",
+                "javascript", "react", "fintech", "payments", "banking", "b2b", "saas", "enterprise", "data visualization",
+                "dashboard", "accessibility", "wcag", "0 to 1", "0-1", "zero to one", "startup", "founding", "mobile",
+                "interaction design", "information architecture", "hipaa", "automotive", "workplace", "physical", "hardware",
+                "robot", "spatial", "multimodal", "voice"]
+
+BIG_TECH = ["google", "microsoft", "amazon", "apple", "meta", "netflix", "adobe", "salesforce", "atlassian", "uber",
+            "intuit", "paypal", "walmart", "nvidia", "oracle", "linkedin", "airbnb", "stripe", "figma", "spotify",
+            "booking", "expedia", "visa", "mastercard", "intel", "cisco", "qualcomm", "samsung", "autodesk", "workday",
+            "servicenow", "snowflake", "databricks", "openai", "anthropic", "flipkart", "goldman sachs", "jpmorgan",
+            "american express", "thoughtworks", "zoho", "freshworks", "phonepe", "razorpay", "swiggy", "zomato", "cred"]
+
+INDIA_TIERS = [  # (tier, label, patterns) lower tier = higher preference
+    (1, "Bangalore", ["bangalore", "bengaluru"]),
+    (2, "Pune", ["pune"]),
+    (2, "Mumbai", ["mumbai", "navi mumbai", "thane"]),
+    (3, "Hyderabad", ["hyderabad"]),
+    (5, "Delhi NCR", ["delhi", "new delhi", "gurgaon", "gurugram", "noida", "ncr", "faridabad", "ghaziabad"]),
+    (4, "Other India", ["chennai", "kolkata", "ahmedabad", "kochi", "jaipur", "chandigarh", "indore", "coimbatore",
+                        "india", "remote"]),
+]
+
+
+def india_city(location):
+    loc = (location or "").lower()
+    best = None
+    for tier, label, pats in INDIA_TIERS:
+        if any(re.search(r"(?<![a-z])" + p + r"(?![a-z])", loc) for p in pats):
+            if label == "Other India" and best:
+                continue
+            if best is None or tier < best[0]:
+                best = (tier, label)
+    return best or (4, "Other India")
+
+
+def screen(job, company):
+    """Facts pulled from the posting with plain code. Returns a dict added to each role."""
+    desc = job.get("desc") or ""
+    title = (job.get("title") or "").lower()
+    s = {}
+    yrs = [int(m.group(1)) for m in YEARS_RE.finditer(desc) if 0 < int(m.group(1)) <= 20]
+    if yrs:
+        s["years_min"] = min(yrs)
+    if NO_SPONSOR_RE.search(desc):
+        s["no_sponsorship_text"] = True
+    if CLEARANCE_RE.search(desc):
+        s["citizen_or_clearance"] = True
+    m = USD_RE.search(desc)
+    if m:
+        lo = int(m.group(1)) * 1000 if not m.group(2) else int(m.group(1) + m.group(2))
+        hi = int(m.group(3)) * 1000 if not m.group(4) else int(m.group(3) + m.group(4))
+        s["salary_usd"] = f"{lo:,}-{hi:,}"
+    m = LPA_RE.search(desc)
+    if m:
+        s["salary_lpa"] = [float(m.group(1)), float(m.group(2))]
+    else:
+        m = INR_RE.search(desc)
+        if m:
+            lo = int("".join(x for x in m.groups()[:4] if x))
+            hi = int("".join(x for x in m.groups()[4:] if x))
+            if lo > 100000:
+                s["salary_lpa"] = [round(lo / 1e5, 1), round(hi / 1e5, 1)]
+    hits = [k for k in FIT_KEYWORDS if re.search(r"(?<![a-z])" + re.escape(k), desc)]
+    s["keyword_hits"] = hits[:12]
+    cname = normalize_name(company)
+    s["big_tech"] = any(cname == b or cname.startswith(b + " ") for b in BIG_TECH)
+
+    score = 50 + min(len(hits), 10) * 3
+    if any(w in title for w in ["senior", "sr.", "sr ", "lead", "founding", " iii", " ii"]):
+        score += 8
+    if any(w in title for w in ["junior", "jr", "associate", "entry"]):
+        score -= 10
+    if s.get("years_min") is not None:
+        y = s["years_min"]
+        score += 10 if 3 <= y <= 6 else (0 if y in (2, 7) else -20)
+    if s.get("citizen_or_clearance"):
+        score -= 40
+    if s.get("no_sponsorship_text"):
+        score -= 25
+    if not desc:
+        score -= 5
+    s["fit"] = max(0, min(100, score))
+    return s

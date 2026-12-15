@@ -14,7 +14,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
 
 from common import (STATE, OUTPUT, FETCHERS, load_config, load_json, save_json, now_utc, iso,
-                    parse_date, normalize_name, is_us_location, make_classifier, intl_countries, is_india)
+                    parse_date, normalize_name, is_us_location, make_classifier, intl_countries, is_india,
+                    screen, india_city)
 
 
 def name_lookup(employers):
@@ -54,16 +55,70 @@ def intl_sponsorship(countries, uk_find, nl_find, name):
 
 
 def write_table(path, title, rows, checked, total, extra_col=None):
-    head = ["Company", "Title", "Match", "Location", "Posted", "Sponsorship", "Link"]
+    head = ["Fit", "Company", "Title", "Match", "Location", "Posted", "Sponsorship", "Link"]
     if extra_col:
-        head.insert(3, extra_col)
+        head.insert(4, extra_col)
     lines = [f"# {title}", f"Updated {iso(now_utc())}. {checked} of {total} boards checked. {len(rows)} roles.", "",
              "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
-        cells = [r["company"], r["title"], r["match"], r["location"], (r["posted"] or "")[:10], r["sponsorship"], r["url"]]
+        cells = [r.get("fit", ""), r["company"], r["title"], r["match"], r["location"], (r["posted"] or "")[:10],
+                 r["sponsorship"], r["url"]]
         if extra_col:
-            cells.insert(3, ", ".join(r.get("countries", [])))
+            cells.insert(4, ", ".join(r.get("countries", [])))
         lines.append("| " + " | ".join(str(x).replace("|", "/") for x in cells) + " |")
+    with open(path, "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def write_alert(cfg, new_roles, find_uk, find_nl):
+    """A short list of strong new roles; the workflow posts it as a GitHub issue so Sam gets a free alert."""
+    path = os.path.join(OUTPUT, "alert.md")
+    if os.path.exists(path):
+        os.remove(path)
+    if not cfg.get("alerts", True):
+        return
+    floor = cfg.get("alert_min_fit", 65)
+    picks = []
+    for r in new_roles:
+        if r.get("citizen_or_clearance"):
+            continue
+        low_pay_india = r.get("india") and r.get("salary_lpa") and r["salary_lpa"][1] < cfg.get("india_min_lpa", 15)
+        strong = (r.get("fit") or 0) >= floor
+        india_pick = r.get("india") and (r.get("big_tech") or (r.get("fit") or 0) >= floor - 5)
+        if (strong or india_pick) and not (low_pay_india and not r.get("us") and not r.get("countries")):
+            picks.append(r)
+    if not picks:
+        return
+    groups = [("US", [r for r in picks if r.get("us")]),
+              ("India", [r for r in picks if r.get("india")]),
+              ("International", [r for r in picks if r.get("countries")])]
+    lines = ["Strong new design roles from the crawler (first seen in the last couple of hours). "
+             "Your Claude scans will give full verdicts; this is the early heads-up.", ""]
+    for label, rows in groups:
+        if not rows:
+            continue
+        lines.append(f"### {label}")
+        for r in sorted(rows, key=lambda r: -(r.get("fit") or 0))[:15]:
+            bits = [f"fit {r.get('fit')}"]
+            if r.get("years_min") is not None:
+                bits.append(f"{r['years_min']}+ yrs")
+            if r.get("salary_usd"):
+                bits.append(f"${r['salary_usd']}")
+            if r.get("salary_lpa"):
+                bits.append(f"{r['salary_lpa'][0]}-{r['salary_lpa'][1]} LPA")
+            if label == "India":
+                bits.append(r.get("india_city", ""))
+            if label == "US":
+                bits.append("H-1B sponsor" if r.get("h1b_filings") else "no H-1B record found")
+            if r.get("no_sponsorship_text"):
+                bits.append("posting says no sponsorship")
+            if r.get("big_tech"):
+                bits.append("big tech")
+            where = ", ".join(r.get("countries", [])) if label == "International" else r.get("location", "")
+            lines.append(f"- **{r['company']}**, {r['title']} ({where}): {'; '.join(b for b in bits if b)}. [Open]({r['url']})")
+        lines.append("")
+    if cfg.get("alert_mention"):
+        lines.append(f"cc @{cfg['alert_mention']}")
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -127,7 +182,7 @@ def main():
                     continue
                 matched.append((c, j, kind, reason, us, countries, india))
 
-    new_count = 0
+    new_count, new_urls = 0, []
     for c, j, kind, reason, us, countries, india in matched:
         if kind == "adjacent":
             t = re.sub(r"\s+", " ", re.sub(r"[\(\[].*?[\)\]]|,.*$| - .*$", "", j["title"])).strip().lower()
@@ -154,6 +209,11 @@ def main():
             "h1b_filings": sp["total"] if sp else 0,
             "h1b_design_filings": sp["design"] if sp else 0,
         }
+        seen[j["url"]].update(screen(j, c["name"]))
+        if india:
+            tier, city = india_city(j["location"])
+            seen[j["url"]].update({"india_city": city, "india_tier": tier})
+        new_urls.append(j["url"])
         new_count += 1
 
     keep_after = now - timedelta(days=cfg["seen_retention_days"])
@@ -174,9 +234,21 @@ def main():
             us_rows.append(dict(r, sponsorship=us_sponsorship(
                 {"total": r["h1b_filings"], "design": r["h1b_design_filings"]})))
         if r.get("india"):
-            india_rows.append(dict(r, sponsorship="Indian citizen, no visa needed"))
+            row = dict(r, sponsorship="Indian citizen, no visa needed")
+            lpa = r.get("salary_lpa")
+            if lpa:
+                row["below_min_lpa"] = lpa[1] < cfg.get("india_min_lpa", 15)
+            india_rows.append(row)
         if r.get("countries"):
             intl_rows.append(dict(r, sponsorship=intl_sponsorship(r["countries"], find_uk, find_nl, r["company"])))
+
+    def fit_key(r):
+        return (-(r.get("fit") or 0), r.get("posted") or r["first_seen"])
+    us_rows.sort(key=fit_key)
+    intl_rows.sort(key=fit_key)
+    india_rows.sort(key=lambda r: (not r.get("big_tech"), r.get("india_tier", 4), -(r.get("fit") or 0)))
+
+    write_alert(cfg, [seen[u] | {"url": u} for u in new_urls], find_uk, find_nl)
 
     meta = {"generated_at": iso(now), "window_hours": cfg["report_window_hours"],
             "boards_tracked": len(companies), "boards_checked": checked, "boards_failed": len(failures)}

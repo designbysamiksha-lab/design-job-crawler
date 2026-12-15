@@ -1,8 +1,9 @@
 # Companies to always check, one per line.
 # Write just the name and the weekly discovery job finds the board,
 # or pin a board yourself with:  Name | greenhouse:slug   (or lever:slug, ashby:slug)
-# Workday-only companies (Microsoft, Amazon, Expedia, Zillow) have no simple feed,
-# so the Claude scan keeps checking those through search.
+# or pin a board yourself with:  Name | greenhouse:slug   (also lever, ashby, lever_eu, smartrecruiters, workable, recruitee,
+#   workday:tenant.wd5/SiteName, eightfold:host@domain.com, amazon:amazon)
+# Big boards (Workday, Microsoft/Netflix's Eightfold, Amazon) are searched by design keywords, so they stay cheap.
 Verkada
 Stripe
 Medium
@@ -14,11 +15,10 @@ Anthropic
 Linear
 Ramp
 Airtable
-Canva
+Canva | domain:canva.com
 Duolingo
 Smartsheet
-Remitly
-Walmart Connect
+Remitly | domain:remitly.com
 Thumbtack
 Discord
 Dropbox
@@ -28,29 +28,29 @@ Airbnb
 Lyft
 Instacart
 DoorDash | greenhouse:doordashusa
-Robinhood
+Robinhood | domain:robinhood.com
 Coinbase
 Plaid
 Brex
 Mercury
-Rippling
+Rippling | domain:rippling.com
 Gusto
 Asana
 Vercel
-Retool
+Retool | domain:retool.com
 Webflow
-Framer
+Framer | domain:framer.com
 Loom
 Miro
-Intercom
-Grammarly
+Intercom | domain:intercom.com
+Grammarly | domain:grammarly.com
 Calendly
 Headway
 Hinge Health
 Oscar Health
 Ro | lever:ro
-Cerebral
-Spring Health
+Cerebral | domain:cerebral.com
+Spring Health | domain:springhealth.com
 Lyra Health
 Omada Health
 Zocdoc
@@ -60,7 +60,7 @@ Abridge
 Ambience Healthcare
 OpenAI
 Perplexity
-Cursor
+Cursor | domain:cursor.com
 Replit
 Runway
 ElevenLabs
@@ -68,158 +68,216 @@ Harvey
 Glean | greenhouse:gleanwork
 Sierra
 Decagon
-Hebbia
+Hebbia | domain:hebbia.ai
 # International watchlist (from the international scan)
-Booking.com
+Booking.com | domain:booking.com
 Adyen
 Mollie
-Picnic
-bunq
+Picnic | domain:picnic.app
+bunq | domain:bunq.com
 Elastic
 Catawiki
-WeTransfer
-Backbase
-Mews
+WeTransfer | domain:wetransfer.com
+Backbase | domain:backbase.com
+Mews | domain:mews.com
 Bird
 Supercell
 Wolt
 Reaktor
-Futurice
+Futurice | domain:futurice.com
 Smartly.io
 Oura
-Aiven
+Aiven | domain:aiven.io
 RELEX Solutions
 Wise
 Monzo
-Revolut
+Revolut | domain:revolut.com
 Deliveroo
 Typeform
-Klarna
-Personio
+Klarna | domain:klarna.com
+Personio | domain:personio.com
 Contentful
 N26
-Zalando
-Delivery Hero
+Zalando | domain:zalando.com
+Delivery Hero | domain:deliveryhero.com
 GetYourGuide
 Doctolib
 Alan
-Glovo
-Pitch
-Shopify
+Glovo | domain:glovoapp.com
+Pitch | domain:pitch.com
+Shopify | domain:shopify.com
 Wealthsimple
-Clio
+Clio | domain:clio.com
 1Password
 Faire
 Cohere
-Ada
+Ada | domain:ada.cx
 Lightspeed
-Atlassian
+Atlassian | domain:atlassian.com
 Culture Amp
-SafetyCulture
-Linktree
+SafetyCulture | domain:safetyculture.com
+Linktree | domain:linktr.ee
 Airwallex
-Employment Hero
-Rokt
+Employment Hero | domain:employmenthero.com
+Rokt | domain:rokt.com
 Immutable
 # Robotics, physical AI, XR and devices (Sam asked Dec 15, 2026 for human-robot interaction and physical tech roles)
 Figure AI
 Agility Robotics
-1X Technologies
+1X Technologies | domain:1x.tech
 Apptronik
-Boston Dynamics
+Boston Dynamics | domain:bostondynamics.com
 Diligent Robotics
-Labrador Systems
-Sanctuary AI
+Labrador Systems | domain:labradorsystems.com
+Sanctuary AI | domain:sanctuary.ai
 Physical Intelligence
-Skild AI
+Skild AI | domain:skild.ai
 Dexterity
 Formic
-Zipline
+Zipline | domain:flyzipline.com
 Waymo
 Zoox
 Nuro
-Aurora Innovation
-Anduril
-Rivian
+Aurora Innovation | domain:aurora.tech
+Anduril | domain:anduril.com
+Rivian | domain:rivian.com
 Oura
 Whoop
 Niantic
 Magic Leap
 Neuralink
 Formlabs
-Glowforge
+Glowforge | domain:glowforge.com
 Peloton
-Sonos
-Brilliant Labs
+Sonos | domain:sonos.com
+Brilliant Labs | domain:brilliant.xyz
 Sunday Robotics
 Matic Robots
-Bear Robotics
-Electric Sheep Robotics
-Hello Robot
-Collaborative Robotics
+Bear Robotics | domain:bearrobotics.ai
+Electric Sheep Robotics | domain:electricsheep.com
+Hello Robot | domain:hello-robot.com
+Collaborative Robotics | domain:co.bot
 # India (Sam asked Dec 15, 2026 for an India tracker; she is an Indian citizen)
-Razorpay
+Razorpay | domain:razorpay.com
 CRED
-Swiggy
-Zomato
-Zepto
+Swiggy | domain:swiggy.com
+Zomato | domain:zomato.com
+Zepto | domain:zeptonow.com
 Meesho
-PhonePe
+PhonePe | domain:phonepe.com
 Groww
-Zerodha
-Flipkart
-Myntra
-Urban Company
-Dream11
-ShareChat
-Postman
-Freshworks
-BrowserStack
+Zerodha | domain:zerodha.com
+Flipkart | domain:flipkartcareers.com
+Myntra | domain:myntra.com
+Urban Company | domain:urbancompany.com
+Dream11 | domain:dream11.com
+ShareChat | domain:sharechat.com
+Postman | domain:postman.com
+Freshworks | domain:freshworks.com
+BrowserStack | domain:browserstack.com
 Atlan
-Sprinklr
+Sprinklr | domain:sprinklr.com
 InMobi
-Cars24
-Nykaa
-Lenskart
+Cars24 | domain:cars24.com
+Nykaa | domain:nykaa.com
+Lenskart | domain:lenskart.com
 Paytm
-Jupiter
-Rapido
-Practo
-Cult.fit
-Licious
-Sarvam AI
-Krutrim
-Ola Electric
-Ather Energy
-upGrad
-Physics Wallah
-Innovaccer
-Chargebee
-Darwinbox
-Whatfix
-Hasura
-Setu
-Juspay
+Jupiter | domain:jupiter.money
+Rapido | domain:rapido.bike
+Practo | domain:practo.com
+Cult.fit | domain:cult.fit
+Licious | domain:licious.in
+Sarvam AI | domain:sarvam.ai
+Krutrim | domain:olakrutrim.com
+Ola Electric | domain:olaelectric.com
+Ather Energy | domain:atherenergy.com
+upGrad | domain:upgrad.com
+Physics Wallah | domain:pw.live
+Innovaccer | domain:innovaccer.com
+Chargebee | domain:chargebee.com
+Darwinbox | domain:darwinbox.com
+Whatfix | domain:whatfix.com
+Hasura | domain:hasura.io
+Setu | domain:setu.co
+Juspay | domain:juspay.in
 Slice
-Fi Money
-Uber
-Adobe
-Intuit
-Salesforce
+Fi Money | domain:fi.money
+Uber | domain:uber.com
+Intuit | domain:intuit.com
 # Dubai and Singapore
 Careem
-Talabat
-Noon
-Tabby
+Talabat | domain:talabat.com
+Noon | domain:noon.com
+Tabby | domain:tabby.ai
 Tamara
-Kitopi
-Property Finder
-Bayut
-Grab
-Sea Limited
-Shopee
+Kitopi | domain:kitopi.com
+Property Finder | domain:propertyfinder.ae
+Bayut | domain:bayut.com
+Grab | domain:grab.careers
+Sea Limited | domain:sea.com
+Shopee | domain:shopee.com
 Ninja Van
-Carousell
+Carousell | domain:carousell.com
 Airwallex
 Xendit
 Nium
+
+
+# Big tech and large employers (pinned boards; strict watch for India roles too, Sam asked Dec 15, 2026)
+Adobe | workday:adobe.wd5/external_experienced
+Salesforce | workday:salesforce.wd12/External_Career_Site
+NVIDIA | workday:nvidia.wd5/NVIDIAExternalCareerSite
+PayPal | workday:paypal.wd1/jobs
+Walmart | workday:walmart.wd5/WalmartExternal
+Intel | workday:intel.wd1/External
+Autodesk | workday:autodesk.wd1/Ext
+Mastercard | workday:mastercard.wd1/CorporateCareers
+Dell | workday:dell.wd1/External
+HP | workday:hp.wd5/ExternalCareerSite
+Workday | workday:workday.wd5/Workday
+Zillow | workday:zillow.wd5/Zillow_Group_External
+Target | workday:target.wd5/targetcareers
+Capital One | workday:capitalone.wd12/Capital_One
+Nike | workday:nike.wd1/nke
+Disney | workday:disney.wd5/disneycareer
+T-Mobile | workday:tmobile.wd1/External
+Accenture | workday:accenture.wd103/AccentureCareers
+Thomson Reuters | workday:thomsonreuters.wd5/External_Career_Site
+Philips | workday:philips.wd3/jobs-and-careers
+Samsung | workday:sec.wd3/Samsung_Careers
+Visa | smartrecruiters:Visa
+Bosch | smartrecruiters:BoschGroup
+IKEA | smartrecruiters:IKEA
+Microsoft | eightfold:apply.careers.microsoft.com@microsoft.com
+Netflix | eightfold:explore.jobs.netflix.net@netflix.com
+Amazon | amazon:amazon
+
+# Japan (Sam asked Dec 15, 2026; English-friendly product teams first)
+Mercari | domain:mercari.com
+SmartNews | domain:smartnews.com
+Rakuten | domain:global.rakuten.com
+LY Corporation | domain:lycorp.co.jp
+Money Forward | domain:moneyforward.com
+freee | domain:freee.co.jp
+PayPay | domain:paypay.ne.jp
+Woven by Toyota | domain:woven.toyota
+Preferred Networks | domain:preferred.jp
+Ubie | domain:ubie.life
+Sansan | domain:sansan.com
+Mujin | domain:mujin.co.jp
+Telexistence | domain:tx-inc.com
+Sony | domain:sony.com
+
+# New Zealand (Sam asked Dec 15, 2026)
+Xero | domain:xero.com
+Rocket Lab | domain:rocketlabcorp.com
+Halter | domain:halterhq.com
+Sharesies | domain:sharesies.nz
+Hnry | domain:hnry.co.nz
+Tracksuit | domain:gotracksuit.com
+Partly | domain:partly.com
+Trade Me | domain:trademe.co.nz
+Pushpay | domain:pushpay.com
+Seequent | domain:seequent.com
+Kami | domain:kamiapp.com
+Tradify | domain:tradifyhq.com

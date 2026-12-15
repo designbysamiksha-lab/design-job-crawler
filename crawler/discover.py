@@ -16,7 +16,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
 
 from common import (ROOT, STATE, SESSION, load_config, load_json, save_json, now_utc, iso,
-                    parse_date, normalize_name, slug_candidates, board_exists)
+                    parse_date, normalize_name, slug_candidates, board_exists,
+                    board_exists_more, detect_boards)
 
 DOL_BASE = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"
 DOL_FOLDER = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY{yy}Q{q}/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"
@@ -181,25 +182,37 @@ def read_seeds():
         if "|" in line:
             name, board = [x.strip() for x in line.split("|", 1)]
             ats, slug = [x.strip() for x in board.split(":", 1)]
-            seeds.append({"name": name, "ats": ats.lower(), "slug": slug})
+            if ats.lower() == "domain":
+                seeds.append({"name": name, "domain": slug})
+            else:
+                seeds.append({"name": name, "ats": ats.lower(), "slug": slug})
         else:
             seeds.append({"name": line})
     return seeds
 
 
-def probe(name, cfg):
+def check_board(ats, slug, timeout):
+    if ats in ("greenhouse", "lever", "ashby"):
+        return board_exists(ats, slug, timeout)
+    return board_exists_more(ats, slug, timeout)
+
+
+def probe(name, cfg, extended=False):
     """Find a job board for this company.
-    Returns (ats, slug), "miss" if no board was found, or "error" if a site did not answer."""
+    Returns (ats, slug), "miss" if no board was found, or "error" if a site did not answer.
+    extended=True (watchlist names only) also tries SmartRecruiters, Workable, Lever EU and Recruitee."""
     timeout = cfg["request_timeout"]
     norm = normalize_name(name)
     unsure = False
     for i, slug in enumerate(slug_candidates(name)):
         short = i > 0 and "-" not in slug and slug != norm.replace(" ", "")
         order = ["greenhouse"] if short else ["greenhouse", "ashby", "lever"]
+        if extended and not short:
+            order += ["smartrecruiters", "workable", "lever_eu", "recruitee"]
         for ats in order:
             if not cfg.get(f"probe_{ats}", True):
                 continue
-            got = board_exists(ats, slug, timeout)
+            got = check_board(ats, slug, timeout)
             if got is None:
                 unsure = True
                 continue
@@ -212,8 +225,38 @@ def probe(name, cfg):
                 if same or (not board and not short):
                     return "greenhouse", slug
                 continue
+            if ats == "workable" and got:
+                board = normalize_name(got)
+                if board and board.split()[0] != norm.split()[0]:
+                    continue
             return ats, slug
     return "error" if unsure else "miss"
+
+
+CAREER_PATHS = ["https://{d}/careers", "https://{d}/careers/", "https://{d}/jobs", "https://careers.{d}",
+                "https://jobs.{d}", "https://{d}/company/careers", "https://{d}/about/careers", "https://{d}/join-us",
+                "https://{d}/en/careers", "https://www.{d}/careers"]
+
+
+def detect_from_site(name, domain, cfg):
+    """Open the company's careers pages and look for links to a supported job board."""
+    timeout = cfg["request_timeout"]
+    tried_any = False
+    for pattern in CAREER_PATHS:
+        url = pattern.format(d=domain)
+        try:
+            r = SESSION.get(url, timeout=timeout, headers={"Accept": "text/html,*/*"}, allow_redirects=True)
+        except Exception:
+            continue
+        tried_any = True
+        if r.status_code != 200:
+            continue
+        text = r.text[:2_000_000] + " " + r.url
+        for ats, slug in detect_boards(text):
+            got = check_board(ats, slug, timeout)
+            if got is not None and got is not False:
+                return ats, slug
+    return "miss" if tried_any else "error"
 
 
 def main():
@@ -250,7 +293,10 @@ def main():
             companies[key] = {"name": s["name"], "ats": s["ats"], "slug": s["slug"], "source": "seed"}
 
     known_names = {normalize_name(c["name"]) for c in companies.values()}
-    targets = [s["name"] for s in read_seeds() if "ats" not in s]
+    seed_list = [s for s in read_seeds() if "ats" not in s]
+    domains = {normalize_name(s["name"]): s["domain"] for s in seed_list if s.get("domain")}
+    watch = {normalize_name(s["name"]) for s in seed_list}
+    targets = [s["name"] for s in seed_list]
     designers = sorted(counts.values(), key=lambda e: (-e["design"], -e["total"]))
     targets += [e["name"] for e in designers if e["design"] > 0][: int(cfg["max_employers_to_probe"])]
 
@@ -268,7 +314,15 @@ def main():
 
     found, errors = 0, 0
     with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool:
-        futures = {pool.submit(probe, name, cfg): name for name in todo}
+        def run(name):
+            norm = normalize_name(name)
+            hit = probe(name, cfg, extended=norm in watch)
+            if not isinstance(hit, tuple) and norm in domains:
+                site = detect_from_site(name, domains[norm], cfg)
+                if isinstance(site, tuple) or hit != "error":
+                    hit = site if isinstance(site, tuple) or site == "error" else hit
+            return hit
+        futures = {pool.submit(run, name): name for name in todo}
         for fut in as_completed(futures):
             name = futures[fut]
             try:
