@@ -511,7 +511,7 @@ def post_json(url, body, timeout=15, retries=3):
             time.sleep(1.5 * (attempt + 1))
             continue
         if r.status_code == 429 and attempt < retries:
-            time.sleep(15)
+            time.sleep(20)
             continue
         if r.status_code != 200:
             return r.status_code, None
@@ -524,11 +524,11 @@ def post_json(url, body, timeout=15, retries=3):
 
 # Workday's search is loose ("designer" can return 1,900 results), so only the first pages are read
 # and only design-looking titles are opened for details.
-WORKDAY_TERMS = ["designer", "user experience", "ux", "user research"]
-WORKDAY_PAGES = 3
+WORKDAY_TERMS = ["designer", "user experience"]
+WORKDAY_PAGES = 2
 WORKDAY_TITLE_RE = re.compile(r"design|\bux\b|\bui\b|user experience|user research|researcher|creative technolog|prototyp"
                               r"|experience architect|human factors|interaction", re.I)
-WORKDAY_PAUSE = 0.6
+WORKDAY_PAUSE = 2.0
 
 
 def workday_posted(text):
