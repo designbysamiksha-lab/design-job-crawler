@@ -1,0 +1,71 @@
+# Companies to always check, one per line.
+# Write just the name and the weekly discovery job finds the board,
+# or pin a board yourself with:  Name | greenhouse:slug   (or lever:slug, ashby:slug)
+# Workday-only companies (Microsoft, Amazon, Expedia, Zillow) have no simple feed,
+# so the Claude scan keeps checking those through search.
+Verkada
+Stripe
+Medium
+Percepta
+Braintrust
+Figma
+Notion
+Anthropic
+Linear
+Ramp
+Airtable
+Canva
+Duolingo
+Smartsheet
+Remitly
+Walmart Connect
+Thumbtack
+Discord
+Dropbox
+Pinterest
+Reddit
+Airbnb
+Lyft
+Instacart
+DoorDash
+Robinhood
+Coinbase
+Plaid
+Brex
+Mercury
+Rippling
+Gusto
+Asana
+Vercel
+Retool
+Webflow
+Framer
+Loom
+Miro
+Intercom
+Grammarly
+Calendly
+Headway
+Hinge Health
+Oscar Health
+Ro
+Cerebral
+Spring Health
+Lyra Health
+Omada Health
+Zocdoc
+Tebra
+Komodo Health
+Abridge
+Ambience Healthcare
+OpenAI
+Perplexity
+Cursor
+Replit
+Runway
+ElevenLabs
+Harvey
+Glean
+Sierra
+Decagon
+Hebbia

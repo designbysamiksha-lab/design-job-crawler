@@ -1,0 +1,36 @@
+name: Crawl job boards
+
+on:
+  schedule:
+    # About 30 minutes before each Claude US scan (7:37, 11:37, 3:37, 7:37 Pacific).
+    # GitHub cron is UTC; these are set for Pacific Standard Time.
+    - cron: "5 15,19,23,3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawler-state
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python crawler/crawl.py
+      - name: Save results
+        run: |
+          git config user.name "job-crawler-bot"
+          git config user.email "job-crawler-bot@users.noreply.github.com"
+          git add state output
+          git diff --cached --quiet || git commit -m "Crawl $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash
+          git push
