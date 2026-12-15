@@ -286,6 +286,8 @@ def main():
                   f"{stats['no_date']} undated)")
     with open(log_path, "w") as f:
         f.write("\n".join(log[:400]) + "\n")
+    if failures:
+        print("Boards that did not answer: " + ", ".join(sorted(failures)[:60]))
     print(f"Checked {checked} boards, {len(failures)} failed, {new_count} new roles "
           f"({len(us_rows)} US / {len(intl_rows)} international in window)")
 

@@ -193,6 +193,19 @@ try:
     sj = fetch_smartrecruiters("Visa")
     check(len(sj) == 1 and sj[0]["url"] == "https://jobs.smartrecruiters.com/Visa/744" and is_india(sj[0]), f"smartrecruiters {sj}")
     check(board_exists_more("smartrecruiters", "nobody") is False, "smartrecruiters miss")
+    def wk_get(url, timeout=15, retries=2):
+        if url.endswith("/accounts/ghost"):
+            return 200, {"name": None, "jobs": []}
+        if url.endswith("/accounts/kitopi"):
+            return 200, {"name": "Kitopi", "jobs": [{"title": "x"}]}
+        if "companies/visa/postings" in url.lower():
+            return 200, {"totalFound": 3, "content": [{"company": {"name": "Visa"}}]}
+        return 404, None
+    common.get_json = wk_get
+    check(board_exists_more("workable", "ghost") is False, "workable ghost account is not a board")
+    check(board_exists_more("workable", "kitopi") == "Kitopi", "workable real account")
+    check(discover.probe("Atlassian", cfg, extended=True) == "miss", "no false workable match")
+    check(discover.probe("Visa Inc.", cfg, extended=True) == ("smartrecruiters", "visa"), "smartrecruiters probe with name check")
 
     def ef_get(url, timeout=15, retries=2):
         if "/api/pcsx/search" in url and "query=designer" in url and "start=0" in url:

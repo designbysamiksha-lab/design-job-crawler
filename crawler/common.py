@@ -654,11 +654,16 @@ def board_exists_more(ats, slug, timeout=15):
     if ats == "smartrecruiters":
         status, data = get_json(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1", timeout, retries=2)
         if status == 200 and isinstance(data, dict):
-            return "" if data.get("totalFound", 0) > 0 else False
+            content = data.get("content") or []
+            if not data.get("totalFound") or not content:
+                return False
+            # Return the employer's own name so probe() can confirm it is the same company.
+            return ((content[0].get("company") or {}).get("name") or "") or False
     elif ats == "workable":
         status, data = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}", timeout, retries=2)
         if status == 200 and isinstance(data, dict):
-            return data.get("name") or ""
+            # Workable answers for unknown accounts too; only a named account with jobs counts.
+            return (data.get("name") or "") if (data.get("name") and data.get("jobs")) else False
     elif ats == "lever_eu":
         status, data = get_json(f"https://api.eu.lever.co/v0/postings/{slug}?mode=json&limit=1", timeout, retries=2)
         if status == 200 and isinstance(data, list):

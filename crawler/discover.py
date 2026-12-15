@@ -225,9 +225,9 @@ def probe(name, cfg, extended=False):
                 if same or (not board and not short):
                     return "greenhouse", slug
                 continue
-            if ats == "workable" and got:
-                board = normalize_name(got)
-                if board and board.split()[0] != norm.split()[0]:
+            if ats in ("workable", "smartrecruiters"):
+                board = normalize_name(got or "")
+                if not board or board.split()[0] != norm.split()[0]:
                     continue
             return ats, slug
     return "error" if unsure else "miss"
