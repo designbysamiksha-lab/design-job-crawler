@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
 
 from common import (STATE, OUTPUT, FETCHERS, load_config, load_json, save_json, now_utc, iso,
-                    parse_date, normalize_name, is_us_location, make_classifier, intl_countries)
+                    parse_date, normalize_name, is_us_location, make_classifier, intl_countries, is_india)
 
 
 def name_lookup(employers):
@@ -122,12 +122,13 @@ def main():
                     us = False
                 if countries and j["posted"] and j["posted"] < intl_cutoff:
                     countries = []
-                if not us and not countries:
+                india = is_india(j) and not (j["posted"] and j["posted"] < intl_cutoff)
+                if not us and not countries and not india:
                     continue
-                matched.append((c, j, kind, reason, us, countries))
+                matched.append((c, j, kind, reason, us, countries, india))
 
     new_count = 0
-    for c, j, kind, reason, us, countries in matched:
+    for c, j, kind, reason, us, countries, india in matched:
         if kind == "adjacent":
             t = re.sub(r"\s+", " ", re.sub(r"[\(\[].*?[\)\]]|,.*$| - .*$", "", j["title"])).strip().lower()
             st = titles.setdefault(t, {"count": 0, "first_seen": iso(now), "example": j["url"],
@@ -149,6 +150,7 @@ def main():
             "match": "core" if kind == "core" else f"adjacent: {reason}",
             "us": us,
             "countries": countries,
+            "india": india,
             "h1b_filings": sp["total"] if sp else 0,
             "h1b_design_filings": sp["design"] if sp else 0,
         }
@@ -165,12 +167,14 @@ def main():
     recent = [dict(url=u, **v) for u, v in seen.items() if parse_date(v["first_seen"]) >= window]
     recent.sort(key=lambda r: (r.get("match", "core") == "core", r["posted"] or r["first_seen"]), reverse=True)
 
-    us_rows, intl_rows = [], []
+    us_rows, intl_rows, india_rows = [], [], []
     for r in recent:
         r.setdefault("match", "core")
-        if r.get("us", True):
+        if r.get("us", True) and not (r.get("india") and not r.get("us")):
             us_rows.append(dict(r, sponsorship=us_sponsorship(
                 {"total": r["h1b_filings"], "design": r["h1b_design_filings"]})))
+        if r.get("india"):
+            india_rows.append(dict(r, sponsorship="Indian citizen, no visa needed"))
         if r.get("countries"):
             intl_rows.append(dict(r, sponsorship=intl_sponsorship(r["countries"], find_uk, find_nl, r["company"])))
 
@@ -178,6 +182,10 @@ def main():
             "boards_tracked": len(companies), "boards_checked": checked, "boards_failed": len(failures)}
     save_json(os.path.join(OUTPUT, "latest.json"), dict(meta, roles=us_rows))
     save_json(os.path.join(OUTPUT, "latest_intl.json"), dict(meta, roles=intl_rows))
+    save_json(os.path.join(OUTPUT, "latest_india.json"), dict(meta, roles=india_rows))
+    write_table(os.path.join(OUTPUT, "latest_india.md"),
+                f"New India design roles (first seen in the last {cfg['report_window_hours']} hours)",
+                india_rows, checked, len(companies))
     write_table(os.path.join(OUTPUT, "latest.md"),
                 f"New US design roles (first seen in the last {cfg['report_window_hours']} hours)",
                 us_rows, checked, len(companies))
@@ -200,7 +208,7 @@ def main():
     log_path = os.path.join(OUTPUT, "run_log.md")
     log = open(log_path).read().splitlines() if os.path.exists(log_path) else ["# Run log", ""]
     log.insert(2, f"- {iso(now)}: {checked}/{len(companies)} boards ok, {len(failures)} failed, "
-                  f"{new_count} new roles; in window: {len(us_rows)} US, {len(intl_rows)} international "
+                  f"{new_count} new roles; in window: {len(us_rows)} US, {len(intl_rows)} international, {len(india_rows)} India "
                   f"(scanned {stats['jobs']} jobs: {stats['design_any_date']} design and "
                   f"{stats['adjacent_any_date']} adjacent titles at any date, {stats['too_old']} older than the lookback, "
                   f"{stats['no_date']} undated)")

@@ -17,6 +17,7 @@ Both run on GitHub Actions, so no Claude usage is involved.
 
 - `output/latest.json` lists US roles first seen in the last 30 hours. The US Claude scan reads this one.
 - `output/latest_intl.json` lists roles in Canada, the UK, Europe and Australia, tagged against the UK licensed sponsor register and the Dutch IND register. The international scan reads this one.
+- `output/latest_india.json` lists roles in India (Sam is an Indian citizen, so no visa tags).
 - `output/emerging_titles.md` tracks adjacent and emerging titles (Creative Technologist, Product Engineer, roles whose descriptions mention Figma and prototyping) so new AI-era titles are easy to spot.
 - `output/latest.md` is the same list as a table you can read on GitHub.
 - `output/run_log.md` has one line per run, including how many boards failed.

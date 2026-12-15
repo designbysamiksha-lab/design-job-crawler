@@ -363,13 +363,15 @@ INTL_COUNTRIES = {
     "Czechia": ["czech", "prague"],
     "Estonia": ["estonia", "tallinn"],
     "Australia": ["australia", "sydney", "melbourne", "brisbane", "perth", "adelaide"],
+    "United Arab Emirates": ["united arab emirates", "\\buae\\b", "dubai", "abu dhabi", "sharjah"],
+    "Singapore": ["singapore"],
     "Europe (region)": ["europe", "\\bemea\\b", "\\beu\\b"],
 }
 ISO_TO_COUNTRY = {"CA": "Canada", "GB": "United Kingdom", "UK": "United Kingdom", "IE": "Ireland",
                   "NL": "Netherlands", "FI": "Finland", "DE": "Germany", "FR": "France", "ES": "Spain",
                   "PT": "Portugal", "SE": "Sweden", "DK": "Denmark", "NO": "Norway", "CH": "Switzerland",
                   "BE": "Belgium", "AT": "Austria", "IT": "Italy", "PL": "Poland", "CZ": "Czechia",
-                  "EE": "Estonia", "AU": "Australia"}
+                  "EE": "Estonia", "AU": "Australia", "AE": "United Arab Emirates", "SG": "Singapore"}
 _INTL_RE = {c: [re.compile(r"(?<![a-z])" + k + r"(?![a-z])") if "\\" not in k else re.compile(k)
                 for k in keys] for c, keys in INTL_COUNTRIES.items()}
 
@@ -391,3 +393,15 @@ def intl_countries(job):
     if "Canada" not in found and re.search(r",\s*(ON|BC|QC|AB|NS|MB)\b", job.get("location") or ""):
         found.append("Canada")
     return found
+
+
+INDIA_CITIES = ["india", "bangalore", "bengaluru", "pune", "hyderabad", "mumbai", "delhi", "new delhi", "gurgaon",
+                "gurugram", "noida", "chennai", "kolkata", "ahmedabad", "kochi", "jaipur", "chandigarh", "indore"]
+_INDIA_RE = [re.compile(r"(?<![a-z])" + c + r"(?![a-z])") for c in INDIA_CITIES]
+
+
+def is_india(job):
+    if (job.get("country") or "").strip().upper() in ("IN", "IND", "INDIA"):
+        return True
+    loc = (job.get("location") or "").lower()
+    return any(p.search(loc) for p in _INDIA_RE)

@@ -157,3 +157,69 @@ Bear Robotics
 Electric Sheep Robotics
 Hello Robot
 Collaborative Robotics
+# India (Sam asked Dec 15, 2026 for an India tracker; she is an Indian citizen)
+Razorpay
+CRED
+Swiggy
+Zomato
+Zepto
+Meesho
+PhonePe
+Groww
+Zerodha
+Flipkart
+Myntra
+Urban Company
+Dream11
+ShareChat
+Postman
+Freshworks
+BrowserStack
+Atlan
+Sprinklr
+InMobi
+Cars24
+Nykaa
+Lenskart
+Paytm
+Jupiter
+Rapido
+Practo
+Cult.fit
+Licious
+Sarvam AI
+Krutrim
+Ola Electric
+Ather Energy
+upGrad
+Physics Wallah
+Innovaccer
+Chargebee
+Darwinbox
+Whatfix
+Hasura
+Setu
+Juspay
+Slice
+Fi Money
+Uber
+Adobe
+Intuit
+Salesforce
+# Dubai and Singapore
+Careem
+Talabat
+Noon
+Tabby
+Tamara
+Kitopi
+Property Finder
+Bayut
+Grab
+Sea Limited
+Shopee
+Ninja Van
+Carousell
+Airwallex
+Xendit
+Nium

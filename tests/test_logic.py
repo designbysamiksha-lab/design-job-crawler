@@ -84,6 +84,7 @@ try:
                     {"title": "Creative Technologist", "location": "New York, NY", "url": "u6", "posted": fresh, "date_source": "first_published"},
                     {"title": "Growth Lead", "location": "Austin, TX", "url": "u7", "posted": fresh, "date_source": "first_published",
                      "desc": "you will run usability tests, build figma prototypes and wireframes"},
+                    {"title": "Senior Product Designer", "location": "Bengaluru, Karnataka", "url": "u9", "posted": fresh, "date_source": "first_published"},
                     {"title": "Account Executive", "location": "Austin, TX", "url": "u8", "posted": fresh, "date_source": "first_published",
                      "desc": "figma prototype usability wireframe"},
                 ]
@@ -97,6 +98,8 @@ try:
     check(urls == ["u1", "u5", "u6", "u7"], f"crawl roles {urls}")
     intl = json.load(open(os.path.join(out, "latest_intl.json")))
     check([r["url"] for r in intl["roles"]] == ["u3"], f"intl roles {[r['url'] for r in intl['roles']]}")
+    india = json.load(open(os.path.join(out, "latest_india.json")))
+    check([r["url"] for r in india["roles"]] == ["u9"], f"india roles {[r['url'] for r in india['roles']]}")
     check(intl["roles"][0]["countries"] == ["United Kingdom"] and "UK" in intl["roles"][0]["sponsorship"], "intl tag")
     adj = [r for r in res["roles"] if r["url"] == "u7"][0]
     check(adj["match"].startswith("adjacent: description"), f"adjacent match {adj['match']}")
@@ -111,7 +114,7 @@ try:
     res2 = json.load(open(os.path.join(out, "latest.json")))
     check(len(res2["roles"]) == 4, "dedupe keeps window list stable")
     log = open(os.path.join(out, "run_log.md")).read()
-    check("0 new roles" in log and "5 new roles" in log, "run log")
+    check("0 new roles" in log and "6 new roles" in log, "run log")
     check(os.path.exists(os.path.join(out, "latest.md")), "markdown output")
 
     # LCA parsing on a tiny sheet
