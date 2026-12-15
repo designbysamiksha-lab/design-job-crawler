@@ -1,8 +1,20 @@
 {
+ "amazon:amazon": {
+  "ats": "amazon",
+  "name": "Amazon",
+  "slug": "amazon",
+  "source": "seed"
+ },
  "ashby:1password": {
   "ats": "ashby",
   "name": "1Password",
   "slug": "1password",
+  "source": "auto"
+ },
+ "ashby:1x": {
+  "ats": "ashby",
+  "name": "1X Technologies",
+  "slug": "1x",
   "source": "auto"
  },
  "ashby:abridge": {
@@ -173,6 +185,12 @@
   "slug": "getyourguide",
   "source": "auto"
  },
+ "ashby:halter": {
+  "ats": "ashby",
+  "name": "Halter",
+  "slug": "halter",
+  "source": "auto"
+ },
  "ashby:harmonic-ai": {
   "ats": "ashby",
   "name": "Harmonic AI, Inc.",
@@ -189,6 +207,12 @@
   "ats": "ashby",
   "name": "Headway",
   "slug": "headway",
+  "source": "auto"
+ },
+ "ashby:hebbia-ai": {
+  "ats": "ashby",
+  "name": "Hebbia",
+  "slug": "hebbia-ai",
   "source": "auto"
  },
  "ashby:hex": {
@@ -407,6 +431,12 @@
   "slug": "runway",
   "source": "auto"
  },
+ "ashby:sarvam": {
+  "ats": "ashby",
+  "name": "Sarvam AI",
+  "slug": "sarvam",
+  "source": "auto"
+ },
  "ashby:servicetitan": {
   "ats": "ashby",
   "name": "ServiceTitan, Inc.",
@@ -461,6 +491,12 @@
   "slug": "thumbtack",
   "source": "auto"
  },
+ "ashby:tracksuit": {
+  "ats": "ashby",
+  "name": "Tracksuit",
+  "slug": "tracksuit",
+  "source": "auto"
+ },
  "ashby:wayve": {
   "ats": "ashby",
   "name": "Wayve Technologies, Inc",
@@ -484,6 +520,24 @@
   "name": "Whop Inc.",
   "slug": "whop",
   "source": "auto"
+ },
+ "ashby:xero": {
+  "ats": "ashby",
+  "name": "Xero",
+  "slug": "xero",
+  "source": "auto"
+ },
+ "eightfold:apply.careers.microsoft.com@microsoft.com": {
+  "ats": "eightfold",
+  "name": "Microsoft",
+  "slug": "apply.careers.microsoft.com@microsoft.com",
+  "source": "seed"
+ },
+ "eightfold:explore.jobs.netflix.net@netflix.com": {
+  "ats": "eightfold",
+  "name": "Netflix",
+  "slug": "explore.jobs.netflix.net@netflix.com",
+  "source": "seed"
  },
  "greenhouse:6sense": {
   "ats": "greenhouse",
@@ -883,7 +937,7 @@
  },
  "greenhouse:general": {
   "ats": "greenhouse",
-  "name": "General Mills, Inc.",
+  "name": "General Motors Financial Company, Inc.",
   "slug": "general",
   "source": "auto"
  },
@@ -1057,7 +1111,7 @@
  },
  "greenhouse:magic": {
   "ats": "greenhouse",
-  "name": "Magic Leap",
+  "name": "Magic Software Inc.",
   "slug": "magic",
   "source": "auto"
  },
@@ -1077,6 +1131,12 @@
   "ats": "greenhouse",
   "name": "Medium",
   "slug": "medium",
+  "source": "auto"
+ },
+ "greenhouse:mercari": {
+  "ats": "greenhouse",
+  "name": "Mercari",
+  "slug": "mercari",
   "source": "auto"
  },
  "greenhouse:mercury": {
@@ -1123,7 +1183,7 @@
  },
  "greenhouse:national": {
   "ats": "greenhouse",
-  "name": "National Medical Care, Inc. a Fresenius Medical Care N.A. company",
+  "name": "National Railroad Passenger Corporation",
   "slug": "national",
   "source": "auto"
  },
@@ -1187,6 +1247,12 @@
   "slug": "oura",
   "source": "auto"
  },
+ "greenhouse:paypay": {
+  "ats": "greenhouse",
+  "name": "PayPay",
+  "slug": "paypay",
+  "source": "auto"
+ },
  "greenhouse:peloton": {
   "ats": "greenhouse",
   "name": "Peloton",
@@ -1241,6 +1307,12 @@
   "slug": "pubmatic",
   "source": "auto"
  },
+ "greenhouse:pushpay": {
+  "ats": "greenhouse",
+  "name": "Pushpay",
+  "slug": "pushpay",
+  "source": "auto"
+ },
  "greenhouse:quanata": {
   "ats": "greenhouse",
   "name": "Quanata, LLC",
@@ -1251,6 +1323,12 @@
   "ats": "greenhouse",
   "name": "Ramp",
   "slug": "ramp",
+  "source": "auto"
+ },
+ "greenhouse:razorpaysoftwareprivatelimited": {
+  "ats": "greenhouse",
+  "name": "Razorpay",
+  "slug": "razorpaysoftwareprivatelimited",
   "source": "auto"
  },
  "greenhouse:reddit": {
@@ -1285,7 +1363,7 @@
  },
  "greenhouse:robinhood": {
   "ats": "greenhouse",
-  "name": "Robinhood Markets, Inc.",
+  "name": "Robinhood",
   "slug": "robinhood",
   "source": "auto"
  },
@@ -1299,6 +1377,12 @@
   "ats": "greenhouse",
   "name": "RoboForce Inc",
   "slug": "roboforce",
+  "source": "auto"
+ },
+ "greenhouse:rocketlab": {
+  "ats": "greenhouse",
+  "name": "Rocket Lab",
+  "slug": "rocketlab",
   "source": "auto"
  },
  "greenhouse:rocketlawyer": {
@@ -1405,13 +1489,13 @@
  },
  "greenhouse:sunrise": {
   "ats": "greenhouse",
-  "name": "SUNRISE INFOTEK CORP.",
+  "name": "SUNRISE TECHNOLOGIES LLC",
   "slug": "sunrise",
   "source": "auto"
  },
  "greenhouse:symphony": {
   "ats": "greenhouse",
-  "name": "Symphony AI NetReveal US Inc.",
+  "name": "Symphony Solutions Inc",
   "slug": "symphony",
   "source": "auto"
  },
@@ -1525,7 +1609,7 @@
  },
  "greenhouse:universal": {
   "ats": "greenhouse",
-  "name": "Universal Cable Holdings, Inc.",
+  "name": "Universal System Technologies, Inc.",
   "slug": "universal",
   "source": "auto"
  },
@@ -1745,10 +1829,370 @@
   "slug": "workinprogress",
   "source": "auto"
  },
+ "lever:woven-by-toyota": {
+  "ats": "lever",
+  "name": "Woven by Toyota",
+  "slug": "woven-by-toyota",
+  "source": "auto"
+ },
  "lever:zoox": {
   "ats": "lever",
   "name": "Zoox",
   "slug": "zoox",
   "source": "auto"
+ },
+ "recruitee:bunq": {
+  "ats": "recruitee",
+  "name": "bunq",
+  "slug": "bunq",
+  "source": "auto"
+ },
+ "smartrecruiters:BoschGroup": {
+  "ats": "smartrecruiters",
+  "name": "Bosch",
+  "slug": "BoschGroup",
+  "source": "seed"
+ },
+ "smartrecruiters:IKEA": {
+  "ats": "smartrecruiters",
+  "name": "IKEA",
+  "slug": "IKEA",
+  "source": "seed"
+ },
+ "smartrecruiters:Visa": {
+  "ats": "smartrecruiters",
+  "name": "Visa",
+  "slug": "Visa",
+  "source": "seed"
+ },
+ "smartrecruiters:canva": {
+  "ats": "smartrecruiters",
+  "name": "Canva",
+  "slug": "canva",
+  "source": "auto"
+ },
+ "smartrecruiters:cars24": {
+  "ats": "smartrecruiters",
+  "name": "Cars24",
+  "slug": "cars24",
+  "source": "auto"
+ },
+ "smartrecruiters:deliveryhero": {
+  "ats": "smartrecruiters",
+  "name": "Delivery Hero",
+  "slug": "deliveryhero",
+  "source": "auto"
+ },
+ "smartrecruiters:freshworks": {
+  "ats": "smartrecruiters",
+  "name": "Freshworks",
+  "slug": "freshworks",
+  "source": "auto"
+ },
+ "smartrecruiters:grab": {
+  "ats": "smartrecruiters",
+  "name": "Grab",
+  "slug": "grab",
+  "source": "auto"
+ },
+ "smartrecruiters:partly": {
+  "ats": "smartrecruiters",
+  "name": "Partly",
+  "slug": "partly",
+  "source": "auto"
+ },
+ "smartrecruiters:picnic": {
+  "ats": "smartrecruiters",
+  "name": "Picnic",
+  "slug": "picnic",
+  "source": "auto"
+ },
+ "smartrecruiters:swiggy": {
+  "ats": "smartrecruiters",
+  "name": "Swiggy",
+  "slug": "swiggy",
+  "source": "auto"
+ },
+ "smartrecruiters:whatfix": {
+  "ats": "smartrecruiters",
+  "name": "Whatfix",
+  "slug": "whatfix",
+  "source": "auto"
+ },
+ "workable:ada": {
+  "ats": "workable",
+  "name": "Ada",
+  "slug": "ada",
+  "source": "auto"
+ },
+ "workable:atlassian": {
+  "ats": "workable",
+  "name": "Atlassian",
+  "slug": "atlassian",
+  "source": "auto"
+ },
+ "workable:backbase": {
+  "ats": "workable",
+  "name": "Backbase",
+  "slug": "backbase",
+  "source": "auto"
+ },
+ "workable:cerebral": {
+  "ats": "workable",
+  "name": "Cerebral",
+  "slug": "cerebral",
+  "source": "auto"
+ },
+ "workable:employment-hero": {
+  "ats": "workable",
+  "name": "Employment Hero",
+  "slug": "employment-hero",
+  "source": "auto"
+ },
+ "workable:glovo": {
+  "ats": "workable",
+  "name": "Glovo",
+  "slug": "glovo",
+  "source": "auto"
+ },
+ "workable:grammarly": {
+  "ats": "workable",
+  "name": "Grammarly",
+  "slug": "grammarly",
+  "source": "auto"
+ },
+ "workable:intercom": {
+  "ats": "workable",
+  "name": "Intercom",
+  "slug": "intercom",
+  "source": "auto"
+ },
+ "workable:klarna": {
+  "ats": "workable",
+  "name": "Klarna",
+  "slug": "klarna",
+  "source": "auto"
+ },
+ "workable:linktree": {
+  "ats": "workable",
+  "name": "Linktree",
+  "slug": "linktree",
+  "source": "auto"
+ },
+ "workable:personio": {
+  "ats": "workable",
+  "name": "Personio",
+  "slug": "personio",
+  "source": "auto"
+ },
+ "workable:pitch": {
+  "ats": "workable",
+  "name": "Pitch",
+  "slug": "pitch",
+  "source": "auto"
+ },
+ "workable:remitly": {
+  "ats": "workable",
+  "name": "Remitly",
+  "slug": "remitly",
+  "source": "auto"
+ },
+ "workable:revolut": {
+  "ats": "workable",
+  "name": "Revolut",
+  "slug": "revolut",
+  "source": "auto"
+ },
+ "workable:rippling": {
+  "ats": "workable",
+  "name": "Rippling",
+  "slug": "rippling",
+  "source": "auto"
+ },
+ "workable:rokt": {
+  "ats": "workable",
+  "name": "Rokt",
+  "slug": "rokt",
+  "source": "auto"
+ },
+ "workable:safetyculture": {
+  "ats": "workable",
+  "name": "SafetyCulture",
+  "slug": "safetyculture",
+  "source": "auto"
+ },
+ "workable:shopify": {
+  "ats": "workable",
+  "name": "Shopify",
+  "slug": "shopify",
+  "source": "auto"
+ },
+ "workable:wetransfer": {
+  "ats": "workable",
+  "name": "WeTransfer",
+  "slug": "wetransfer",
+  "source": "auto"
+ },
+ "workable:zalando": {
+  "ats": "workable",
+  "name": "Zalando",
+  "slug": "zalando",
+  "source": "auto"
+ },
+ "workable:zipline": {
+  "ats": "workable",
+  "name": "Zipline",
+  "slug": "zipline",
+  "source": "auto"
+ },
+ "workday:accenture.wd103/AccentureCareers": {
+  "ats": "workday",
+  "name": "Accenture",
+  "slug": "accenture.wd103/AccentureCareers",
+  "source": "seed"
+ },
+ "workday:adobe.wd5/external_experienced": {
+  "ats": "workday",
+  "name": "Adobe",
+  "slug": "adobe.wd5/external_experienced",
+  "source": "seed"
+ },
+ "workday:autodesk.wd1/Ext": {
+  "ats": "workday",
+  "name": "Autodesk",
+  "slug": "autodesk.wd1/Ext",
+  "source": "seed"
+ },
+ "workday:bentleysystems.wd5/seequent": {
+  "ats": "workday",
+  "name": "Seequent",
+  "slug": "bentleysystems.wd5/seequent",
+  "source": "auto"
+ },
+ "workday:bostondynamics.wd1/Boston_Dynamics": {
+  "ats": "workday",
+  "name": "Boston Dynamics",
+  "slug": "bostondynamics.wd1/Boston_Dynamics",
+  "source": "auto"
+ },
+ "workday:browserstack.wd3/External": {
+  "ats": "workday",
+  "name": "BrowserStack",
+  "slug": "browserstack.wd3/External",
+  "source": "auto"
+ },
+ "workday:capitalone.wd12/Capital_One": {
+  "ats": "workday",
+  "name": "Capital One",
+  "slug": "capitalone.wd12/Capital_One",
+  "source": "seed"
+ },
+ "workday:dell.wd1/External": {
+  "ats": "workday",
+  "name": "Dell",
+  "slug": "dell.wd1/External",
+  "source": "seed"
+ },
+ "workday:disney.wd5/disneycareer": {
+  "ats": "workday",
+  "name": "Disney",
+  "slug": "disney.wd5/disneycareer",
+  "source": "seed"
+ },
+ "workday:hp.wd5/ExternalCareerSite": {
+  "ats": "workday",
+  "name": "HP",
+  "slug": "hp.wd5/ExternalCareerSite",
+  "source": "seed"
+ },
+ "workday:intel.wd1/External": {
+  "ats": "workday",
+  "name": "Intel",
+  "slug": "intel.wd1/External",
+  "source": "seed"
+ },
+ "workday:mastercard.wd1/CorporateCareers": {
+  "ats": "workday",
+  "name": "Mastercard",
+  "slug": "mastercard.wd1/CorporateCareers",
+  "source": "seed"
+ },
+ "workday:nike.wd1/nke": {
+  "ats": "workday",
+  "name": "Nike",
+  "slug": "nike.wd1/nke",
+  "source": "seed"
+ },
+ "workday:nvidia.wd5/NVIDIAExternalCareerSite": {
+  "ats": "workday",
+  "name": "NVIDIA",
+  "slug": "nvidia.wd5/NVIDIAExternalCareerSite",
+  "source": "seed"
+ },
+ "workday:paypal.wd1/jobs": {
+  "ats": "workday",
+  "name": "PayPal",
+  "slug": "paypal.wd1/jobs",
+  "source": "seed"
+ },
+ "workday:philips.wd3/jobs-and-careers": {
+  "ats": "workday",
+  "name": "Philips",
+  "slug": "philips.wd3/jobs-and-careers",
+  "source": "seed"
+ },
+ "workday:salesforce.wd12/External_Career_Site": {
+  "ats": "workday",
+  "name": "Salesforce",
+  "slug": "salesforce.wd12/External_Career_Site",
+  "source": "seed"
+ },
+ "workday:sec.wd3/Samsung_Careers": {
+  "ats": "workday",
+  "name": "Samsung",
+  "slug": "sec.wd3/Samsung_Careers",
+  "source": "seed"
+ },
+ "workday:sonos.wd1/Sonos": {
+  "ats": "workday",
+  "name": "Sonos",
+  "slug": "sonos.wd1/Sonos",
+  "source": "auto"
+ },
+ "workday:target.wd5/targetcareers": {
+  "ats": "workday",
+  "name": "Target",
+  "slug": "target.wd5/targetcareers",
+  "source": "seed"
+ },
+ "workday:thomsonreuters.wd5/External_Career_Site": {
+  "ats": "workday",
+  "name": "Thomson Reuters",
+  "slug": "thomsonreuters.wd5/External_Career_Site",
+  "source": "seed"
+ },
+ "workday:tmobile.wd1/External": {
+  "ats": "workday",
+  "name": "T-Mobile",
+  "slug": "tmobile.wd1/External",
+  "source": "seed"
+ },
+ "workday:walmart.wd5/WalmartExternal": {
+  "ats": "workday",
+  "name": "Walmart",
+  "slug": "walmart.wd5/WalmartExternal",
+  "source": "seed"
+ },
+ "workday:workday.wd5/Workday": {
+  "ats": "workday",
+  "name": "Workday",
+  "slug": "workday.wd5/Workday",
+  "source": "seed"
+ },
+ "workday:zillow.wd5/Zillow_Group_External": {
+  "ats": "workday",
+  "name": "Zillow",
+  "slug": "zillow.wd5/Zillow_Group_External",
+  "source": "seed"
  }
 }
