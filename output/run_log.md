@@ -1,5 +1,6 @@
 # Run log
 
+- 2026-12-15T08:10:23Z: 264/264 boards ok, 0 failed, 23 new roles; in window: 23 US, 8 international (scanned 19505 jobs: 264 design and 53 adjacent titles at any date, 287 older than the lookback, 0 undated)
 - 2026-12-15T08:09:19Z: 264/264 boards ok, 0 failed, 0 new roles; in window: 3 US, 1 international (scanned 19505 jobs: 264 design and 53 adjacent titles at any date, 314 older than the lookback, 0 undated)
 - 2026-12-15T08:08:07Z: 264/264 boards ok, 0 failed, 1 new roles; in window: 3 US, 1 international
 - 2026-12-15T07:54:50Z: 238/238 boards ok, 0 failed, 0 new roles, 3 in window
