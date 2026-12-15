@@ -27,7 +27,7 @@ Reddit
 Airbnb
 Lyft
 Instacart
-DoorDash
+DoorDash | greenhouse:doordashusa
 Robinhood
 Coinbase
 Plaid
@@ -48,7 +48,7 @@ Calendly
 Headway
 Hinge Health
 Oscar Health
-Ro
+Ro | lever:ro
 Cerebral
 Spring Health
 Lyra Health
@@ -65,7 +65,7 @@ Replit
 Runway
 ElevenLabs
 Harvey
-Glean
+Glean | greenhouse:gleanwork
 Sierra
 Decagon
 Hebbia
