@@ -1,5 +1,5 @@
 # New US design roles (first seen in the last 30 hours)
-Updated 2026-12-15T07:42:21Z. 228 of 228 boards checked. 3 roles.
+Updated 2026-12-15T07:53:56Z. 235 of 235 boards checked. 3 roles.
 
 | Company | Title | Location | Posted | Sponsorship | Link |
 |---|---|---|---|---|---|
