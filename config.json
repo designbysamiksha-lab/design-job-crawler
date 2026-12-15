@@ -200,5 +200,6 @@
   "probe_workable": true,
   "probe_lever_eu": true,
   "probe_recruitee": true,
-  "workday_workers": 2
+  "workday_workers": 2,
+  "workday_budget_seconds": 480
 }

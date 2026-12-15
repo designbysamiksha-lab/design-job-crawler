@@ -141,15 +141,26 @@ def main():
     now = now_utc()
     us_cutoff = now - timedelta(days=cfg["lookback_days"])
     intl_cutoff = now - timedelta(days=cfg.get("intl_lookback_days", cfg["lookback_days"]))
-    failures, checked, matched = [], 0, []
+    failures, skipped, checked, matched = [], [], 0, []
     stats = {"jobs": 0, "design_any_date": 0, "adjacent_any_date": 0, "too_old": 0, "no_date": 0}
+
+    import time as _time
+    started = _time.monotonic()
+    budget = cfg.get("workday_budget_seconds", 480)
+    last_ok = load_json(os.path.join(STATE, "slow_boards.json"), {})
 
     def work(item):
         key, c = item
-        return key, c, FETCHERS[c["ats"]](c["slug"], cfg["request_timeout"])
+        if c["ats"] == "workday" and _time.monotonic() - started > budget:
+            return key, c, "skipped"
+        jobs = FETCHERS[c["ats"]](c["slug"], cfg["request_timeout"])
+        if c["ats"] == "workday" and jobs is not None:
+            last_ok[key] = iso(now_utc())
+        return key, c, jobs
 
     # Workday boards share rate limits per data centre, so they run in a slow lane of their own.
-    slow = [it for it in companies.items() if it[1]["ats"] == "workday"]
+    slow = sorted([it for it in companies.items() if it[1]["ats"] == "workday"],
+                  key=lambda it: last_ok.get(it[0], ""))  # least recently checked first
     fast = [it for it in companies.items() if it[1]["ats"] != "workday"]
     with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool, \
             ThreadPoolExecutor(max_workers=cfg.get("workday_workers", 2)) as slow_pool:
@@ -158,6 +169,9 @@ def main():
             try:
                 key, c, jobs = fut.result()
             except Exception:
+                continue
+            if jobs == "skipped":
+                skipped.append(key)
                 continue
             if jobs is None:
                 failures.append(key)
@@ -223,6 +237,7 @@ def main():
     keep_after = now - timedelta(days=cfg["seen_retention_days"])
     seen = {u: v for u, v in seen.items() if (parse_date(v.get("first_seen")) or now) >= keep_after}
     save_json(os.path.join(STATE, "seen.json"), seen)
+    save_json(os.path.join(STATE, "slow_boards.json"), last_ok)
     title_cut = now - timedelta(days=90)
     titles = {t: v for t, v in titles.items() if (parse_date(v.get("last_seen")) or now) >= title_cut}
     save_json(os.path.join(STATE, "title_stats.json"), titles)
@@ -284,7 +299,7 @@ def main():
     log_path = os.path.join(OUTPUT, "run_log.md")
     log = open(log_path).read().splitlines() if os.path.exists(log_path) else ["# Run log", ""]
     log.insert(2, f"- {iso(now)}: {checked}/{len(companies)} boards ok, {len(failures)} failed, "
-                  f"{new_count} new roles; in window: {len(us_rows)} US, {len(intl_rows)} international, {len(india_rows)} India "
+                  f"{new_count} new roles, {len(skipped)} Workday boards left for the next run; in window: {len(us_rows)} US, {len(intl_rows)} international, {len(india_rows)} India "
                   f"(scanned {stats['jobs']} jobs: {stats['design_any_date']} design and "
                   f"{stats['adjacent_any_date']} adjacent titles at any date, {stats['too_old']} older than the lookback, "
                   f"{stats['no_date']} undated)")

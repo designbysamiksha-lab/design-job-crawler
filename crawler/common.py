@@ -511,7 +511,7 @@ def post_json(url, body, timeout=15, retries=3):
             time.sleep(1.5 * (attempt + 1))
             continue
         if r.status_code == 429 and attempt < retries:
-            time.sleep(10 * (attempt + 1))
+            time.sleep(15)
             continue
         if r.status_code != 200:
             return r.status_code, None
@@ -550,12 +550,17 @@ def fetch_workday(spec, timeout=15, max_age_days=10):
     tenant = host_part.split(".")[0]
     base = f"https://{host_part}.myworkdayjobs.com"
     api = f"{base}/wday/cxs/{tenant}/{site}"
-    found, ok = {}, False
+    found, ok, throttled = {}, False, False
     for term in WORKDAY_TERMS:
+        if throttled:
+            break
         for offset in range(0, 20 * WORKDAY_PAGES, 20):
             time.sleep(WORKDAY_PAUSE)
             status, data = post_json(f"{api}/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset,
-                                                     "searchText": term}, timeout)
+                                                     "searchText": term}, timeout, retries=1)
+            if status == 429:  # this data centre wants us to slow down: stop here, try again next run
+                throttled = True
+                break
             if not isinstance(data, dict) or "jobPostings" not in data:
                 break
             ok = True
@@ -575,7 +580,7 @@ def fetch_workday(spec, timeout=15, max_age_days=10):
         job = {"title": p.get("title", ""), "location": loc, "url": f"{base}/en-US/{site}{path}",
                "posted": posted, "date_source": "postedOn (relative)", "desc": ""}
         # Only open details for recent postings: gives exact date, all locations and the description.
-        if posted is None or posted >= _ago(max_age_days):
+        if not throttled and (posted is None or posted >= _ago(max_age_days)):
             time.sleep(WORKDAY_PAUSE / 2)
             status, d = get_json(f"{api}{path}", timeout)
             info = (d or {}).get("jobPostingInfo") or {}
