@@ -311,6 +311,12 @@
   "slug": "miro",
   "source": "auto"
  },
+ "ashby:mitti": {
+  "ats": "ashby",
+  "name": "SafetyCulture",
+  "slug": "mitti",
+  "source": "auto"
+ },
  "ashby:moego": {
   "ats": "ashby",
   "name": "Moego Inc.",
@@ -937,7 +943,7 @@
  },
  "greenhouse:general": {
   "ats": "greenhouse",
-  "name": "General Motors Financial Company, Inc.",
+  "name": "General Mills, Inc.",
   "slug": "general",
   "source": "auto"
  },
@@ -1111,7 +1117,7 @@
  },
  "greenhouse:magic": {
   "ats": "greenhouse",
-  "name": "Magic Software Inc.",
+  "name": "Magic Leap",
   "slug": "magic",
   "source": "auto"
  },
@@ -1183,7 +1189,7 @@
  },
  "greenhouse:national": {
   "ats": "greenhouse",
-  "name": "National Railroad Passenger Corporation",
+  "name": "National Medical Care, Inc. a Fresenius Medical Care N.A. company",
   "slug": "national",
   "source": "auto"
  },
@@ -1363,7 +1369,7 @@
  },
  "greenhouse:robinhood": {
   "ats": "greenhouse",
-  "name": "Robinhood",
+  "name": "Robinhood Markets, Inc.",
   "slug": "robinhood",
   "source": "auto"
  },
@@ -1489,13 +1495,13 @@
  },
  "greenhouse:sunrise": {
   "ats": "greenhouse",
-  "name": "SUNRISE TECHNOLOGIES LLC",
+  "name": "SUNRISE INFOTEK CORP.",
   "slug": "sunrise",
   "source": "auto"
  },
  "greenhouse:symphony": {
   "ats": "greenhouse",
-  "name": "Symphony Solutions Inc",
+  "name": "Symphony AI NetReveal US Inc.",
   "slug": "symphony",
   "source": "auto"
  },
@@ -1609,7 +1615,7 @@
  },
  "greenhouse:universal": {
   "ats": "greenhouse",
-  "name": "Universal System Technologies, Inc.",
+  "name": "Universal Technology Systems and Associates LLC",
   "slug": "universal",
   "source": "auto"
  },
@@ -1841,6 +1847,18 @@
   "slug": "zoox",
   "source": "auto"
  },
+ "recruitee:bunq": {
+  "ats": "recruitee",
+  "name": "bunq",
+  "slug": "bunq",
+  "source": "auto"
+ },
+ "recruitee:personio": {
+  "ats": "recruitee",
+  "name": "Personio",
+  "slug": "personio",
+  "source": "auto"
+ },
  "smartrecruiters:BoschGroup": {
   "ats": "smartrecruiters",
   "name": "Bosch",
@@ -1858,6 +1876,66 @@
   "name": "Visa",
   "slug": "Visa",
   "source": "seed"
+ },
+ "smartrecruiters:canva": {
+  "ats": "smartrecruiters",
+  "name": "Canva",
+  "slug": "canva",
+  "source": "auto"
+ },
+ "smartrecruiters:cars24": {
+  "ats": "smartrecruiters",
+  "name": "Cars24",
+  "slug": "cars24",
+  "source": "auto"
+ },
+ "smartrecruiters:deliveryhero": {
+  "ats": "smartrecruiters",
+  "name": "Delivery Hero",
+  "slug": "deliveryhero",
+  "source": "auto"
+ },
+ "smartrecruiters:freshworks": {
+  "ats": "smartrecruiters",
+  "name": "Freshworks",
+  "slug": "freshworks",
+  "source": "auto"
+ },
+ "smartrecruiters:grab": {
+  "ats": "smartrecruiters",
+  "name": "Grab",
+  "slug": "grab",
+  "source": "auto"
+ },
+ "smartrecruiters:partly": {
+  "ats": "smartrecruiters",
+  "name": "Partly",
+  "slug": "partly",
+  "source": "auto"
+ },
+ "smartrecruiters:picnic": {
+  "ats": "smartrecruiters",
+  "name": "Picnic",
+  "slug": "picnic",
+  "source": "auto"
+ },
+ "smartrecruiters:swiggy": {
+  "ats": "smartrecruiters",
+  "name": "Swiggy",
+  "slug": "swiggy",
+  "source": "auto"
+ },
+ "smartrecruiters:whatfix": {
+  "ats": "smartrecruiters",
+  "name": "Whatfix",
+  "slug": "whatfix",
+  "source": "auto"
+ },
+ "workable:rokt": {
+  "ats": "workable",
+  "name": "Rokt",
+  "slug": "rokt",
+  "source": "auto"
  },
  "workday:accenture.wd103/AccentureCareers": {
   "ats": "workday",
