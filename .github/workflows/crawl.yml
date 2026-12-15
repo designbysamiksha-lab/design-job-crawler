@@ -2,9 +2,9 @@ name: Crawl job boards
 
 on:
   schedule:
-    # Every 2 hours (free for public repos). Lands about 30 minutes before every Claude scan
+    # Every 2 hours at :13 (GitHub often drops runs set near the top of the hour). Lands before every Claude scan
     # (US 7:37/11:37/3:37/7:37, India 9:43/9:43, international 7:07/2:07/9:07 Pacific).
-    - cron: "5 */2 * * *"
+    - cron: "13 */2 * * *"
   workflow_dispatch: {}
 
 permissions:
