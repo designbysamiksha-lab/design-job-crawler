@@ -156,14 +156,19 @@ def main():
     budget = cfg.get("workday_budget_seconds", 480)
     last_ok = load_json(os.path.join(STATE, "slow_boards.json"), {})
 
+    # Workday limits GitHub's servers to a handful of requests, so each run checks only the few
+    # Workday boards it tried least recently (about twice a day each at 12 runs a day).
+    per_run = cfg.get("workday_per_run", 5)
+    workday_keys = sorted([k for k, c in companies.items() if c["ats"] == "workday"], key=lambda k: last_ok.get(k, ""))
+    this_run = set(workday_keys[:per_run])
+
     def work(item):
         key, c = item
-        if c["ats"] == "workday" and _time.monotonic() - started > budget:
+        if c["ats"] == "workday" and (key not in this_run or _time.monotonic() - started > budget):
             return key, c, "skipped"
-        jobs = FETCHERS[c["ats"]](c["slug"], cfg["request_timeout"])
-        if c["ats"] == "workday" and jobs is not None:
-            last_ok[key] = iso(now_utc())
-        return key, c, jobs
+        if c["ats"] == "workday":
+            last_ok[key] = iso(now_utc())  # last tried, success or not, so the rotation moves on
+        return key, c, FETCHERS[c["ats"]](c["slug"], cfg["request_timeout"])
 
     # Workday boards share rate limits per data centre, so they run in a slow lane of their own.
     slow = sorted([it for it in companies.items() if it[1]["ats"] == "workday"],

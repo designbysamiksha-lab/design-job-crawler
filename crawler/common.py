@@ -525,10 +525,11 @@ def post_json(url, body, timeout=15, retries=3):
 # Workday's search is loose ("designer" can return 1,900 results), so only the first pages are read
 # and only design-looking titles are opened for details.
 WORKDAY_TERMS = ["designer", "user experience"]
-WORKDAY_PAGES = 2
+WORKDAY_PAGES = 1
+WORKDAY_MAX_DETAILS = 6
 WORKDAY_TITLE_RE = re.compile(r"design|\bux\b|\bui\b|user experience|user research|researcher|creative technolog|prototyp"
                               r"|experience architect|human factors|interaction", re.I)
-WORKDAY_PAUSE = 2.0
+WORKDAY_PAUSE = 4.0
 WORKDAY_STATUS = {}  # spec -> last HTTP status when a board fails, for the run log
 
 
@@ -576,14 +577,15 @@ def fetch_workday(spec, timeout=15, max_age_days=10):
                 break
     if not ok:
         return None
-    jobs = []
+    jobs, details = [], 0
     for path, p in found.items():
         posted = workday_posted(p.get("postedOn"))
         loc = p.get("locationsText", "") or ""
         job = {"title": p.get("title", ""), "location": loc, "url": f"{base}/en-US/{site}{path}",
                "posted": posted, "date_source": "postedOn (relative)", "desc": ""}
         # Only open details for recent postings: gives exact date, all locations and the description.
-        if not throttled and (posted is None or posted >= _ago(max_age_days)):
+        if not throttled and details < WORKDAY_MAX_DETAILS and (posted is None or posted >= _ago(max_age_days)):
+            details += 1
             time.sleep(WORKDAY_PAUSE / 2)
             status, d = get_json(f"{api}{path}", timeout)
             info = (d or {}).get("jobPostingInfo") or {}
