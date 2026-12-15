@@ -148,8 +148,12 @@ def main():
         key, c = item
         return key, c, FETCHERS[c["ats"]](c["slug"], cfg["request_timeout"])
 
-    with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool:
-        futures = [pool.submit(work, item) for item in companies.items()]
+    # Workday boards share rate limits per data centre, so they run in a slow lane of their own.
+    slow = [it for it in companies.items() if it[1]["ats"] == "workday"]
+    fast = [it for it in companies.items() if it[1]["ats"] != "workday"]
+    with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool, \
+            ThreadPoolExecutor(max_workers=cfg.get("workday_workers", 2)) as slow_pool:
+        futures = [pool.submit(work, item) for item in fast] + [slow_pool.submit(work, item) for item in slow]
         for fut in as_completed(futures):
             try:
                 key, c, jobs = fut.result()

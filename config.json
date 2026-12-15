@@ -79,7 +79,23 @@
     "hardware (design )?engineer",
     "hardware designer",
     "asic",
-    "board design"
+    "board design",
+    "electronics",
+    "\\bemc\\b",
+    "vehicle design",
+    "circuit",
+    "security engineer",
+    "firmware",
+    "process design",
+    "tool design",
+    "mou?ld design",
+    "piping",
+    "hvac",
+    "layout design engineer",
+    "\\bdft\\b",
+    "antenna",
+    "rexroth",
+    "packaging design engineer"
   ],
   "engineer_title_must_include": [
     "design engineer",
@@ -183,5 +199,6 @@
   "probe_smartrecruiters": true,
   "probe_workable": true,
   "probe_lever_eu": true,
-  "probe_recruitee": true
+  "probe_recruitee": true,
+  "workday_workers": 2
 }

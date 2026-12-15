@@ -501,7 +501,7 @@ def fetch_recruitee(slug, timeout=15):
     return out
 
 
-def post_json(url, body, timeout=15, retries=2):
+def post_json(url, body, timeout=15, retries=3):
     for attempt in range(retries + 1):
         try:
             r = SESSION.post(url, json=body, timeout=timeout, headers={"Content-Type": "application/json"})
@@ -511,7 +511,7 @@ def post_json(url, body, timeout=15, retries=2):
             time.sleep(1.5 * (attempt + 1))
             continue
         if r.status_code == 429 and attempt < retries:
-            time.sleep(5 * (attempt + 1))
+            time.sleep(10 * (attempt + 1))
             continue
         if r.status_code != 200:
             return r.status_code, None
@@ -520,6 +520,15 @@ def post_json(url, body, timeout=15, retries=2):
         except ValueError:
             return 200, None
     return None, None
+
+
+# Workday's search is loose ("designer" can return 1,900 results), so only the first pages are read
+# and only design-looking titles are opened for details.
+WORKDAY_TERMS = ["designer", "user experience", "ux", "user research"]
+WORKDAY_PAGES = 3
+WORKDAY_TITLE_RE = re.compile(r"design|\bux\b|\bui\b|user experience|user research|researcher|creative technolog|prototyp"
+                              r"|experience architect|human factors|interaction", re.I)
+WORKDAY_PAUSE = 0.6
 
 
 def workday_posted(text):
@@ -542,8 +551,9 @@ def fetch_workday(spec, timeout=15, max_age_days=10):
     base = f"https://{host_part}.myworkdayjobs.com"
     api = f"{base}/wday/cxs/{tenant}/{site}"
     found, ok = {}, False
-    for term in SEARCH_TERMS:
-        for offset in range(0, 200, 20):
+    for term in WORKDAY_TERMS:
+        for offset in range(0, 20 * WORKDAY_PAGES, 20):
+            time.sleep(WORKDAY_PAUSE)
             status, data = post_json(f"{api}/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset,
                                                      "searchText": term}, timeout)
             if not isinstance(data, dict) or "jobPostings" not in data:
@@ -552,7 +562,7 @@ def fetch_workday(spec, timeout=15, max_age_days=10):
             posts = data["jobPostings"]
             for p in posts:
                 path = p.get("externalPath")
-                if path and path not in found:
+                if path and path not in found and WORKDAY_TITLE_RE.search(p.get("title", "")):
                     found[path] = p
             if len(posts) < 20:
                 break
@@ -566,6 +576,7 @@ def fetch_workday(spec, timeout=15, max_age_days=10):
                "posted": posted, "date_source": "postedOn (relative)", "desc": ""}
         # Only open details for recent postings: gives exact date, all locations and the description.
         if posted is None or posted >= _ago(max_age_days):
+            time.sleep(WORKDAY_PAUSE / 2)
             status, d = get_json(f"{api}{path}", timeout)
             info = (d or {}).get("jobPostingInfo") or {}
             if info:
