@@ -1,5 +1,5 @@
 {
-  "lookback_days": 3,
+  "lookback_days": 7,
   "report_window_hours": 30,
   "seen_retention_days": 60,
   "max_workers": 8,
@@ -160,5 +160,5 @@
     "ios engineer",
     "android engineer"
   ],
-  "intl_lookback_days": 3
+  "intl_lookback_days": 7
 }
