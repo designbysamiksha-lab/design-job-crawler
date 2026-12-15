@@ -1,8 +1,8 @@
 {
- "boards_checked": 331,
- "boards_failed": 20,
+ "boards_checked": 326,
+ "boards_failed": 5,
  "boards_tracked": 351,
- "generated_at": "2026-12-15T13:41:44Z",
+ "generated_at": "2026-12-15T13:47:51Z",
  "roles": [
   {
    "ats": "lever",
