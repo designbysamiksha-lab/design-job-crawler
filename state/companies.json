@@ -263,6 +263,12 @@
   "slug": "lyrahealth",
   "source": "auto"
  },
+ "ashby:maticrobots": {
+  "ats": "ashby",
+  "name": "Matic Robots",
+  "slug": "maticrobots",
+  "source": "auto"
+ },
  "ashby:megazone": {
   "ats": "ashby",
   "name": "Megazone Corporation",
@@ -299,6 +305,12 @@
   "slug": "nen-creative",
   "source": "auto"
  },
+ "ashby:niantic": {
+  "ats": "ashby",
+  "name": "Niantic",
+  "slug": "niantic",
+  "source": "auto"
+ },
  "ashby:notion": {
   "ats": "ashby",
   "name": "Notion",
@@ -327,6 +339,12 @@
   "ats": "ashby",
   "name": "Perplexity",
   "slug": "perplexity",
+  "source": "auto"
+ },
+ "ashby:physicalintelligence": {
+  "ats": "ashby",
+  "name": "Physical Intelligence",
+  "slug": "physicalintelligence",
   "source": "auto"
  },
  "ashby:plaid": {
@@ -449,6 +467,12 @@
   "slug": "wealthsimple",
   "source": "auto"
  },
+ "ashby:whoop": {
+  "ats": "ashby",
+  "name": "Whoop",
+  "slug": "whoop",
+  "source": "auto"
+ },
  "ashby:whop": {
   "ats": "ashby",
   "name": "Whop Inc.",
@@ -485,6 +509,12 @@
   "slug": "affirm",
   "source": "auto"
  },
+ "greenhouse:agilityrobotics": {
+  "ats": "greenhouse",
+  "name": "Agility Robotics",
+  "slug": "agilityrobotics",
+  "source": "auto"
+ },
  "greenhouse:airbnb": {
   "ats": "greenhouse",
   "name": "Airbnb",
@@ -519,6 +549,12 @@
   "ats": "greenhouse",
   "name": "AppLovin Corporation",
   "slug": "applovin",
+  "source": "auto"
+ },
+ "greenhouse:apptronik": {
+  "ats": "greenhouse",
+  "name": "Apptronik",
+  "slug": "apptronik",
   "source": "auto"
  },
  "greenhouse:archer": {
@@ -719,6 +755,12 @@
   "slug": "descope",
   "source": "auto"
  },
+ "greenhouse:diligentrobotics": {
+  "ats": "greenhouse",
+  "name": "Diligent Robotics",
+  "slug": "diligentrobotics",
+  "source": "auto"
+ },
  "greenhouse:discord": {
   "ats": "greenhouse",
   "name": "Discord",
@@ -797,6 +839,24 @@
   "slug": "figma",
   "source": "auto"
  },
+ "greenhouse:figureai": {
+  "ats": "greenhouse",
+  "name": "Figure AI",
+  "slug": "figureai",
+  "source": "auto"
+ },
+ "greenhouse:formic": {
+  "ats": "greenhouse",
+  "name": "Formic",
+  "slug": "formic",
+  "source": "auto"
+ },
+ "greenhouse:formlabs": {
+  "ats": "greenhouse",
+  "name": "Formlabs",
+  "slug": "formlabs",
+  "source": "auto"
+ },
  "greenhouse:forvismazars": {
   "ats": "greenhouse",
   "name": "Forvis Mazars LLP",
@@ -811,7 +871,7 @@
  },
  "greenhouse:general": {
   "ats": "greenhouse",
-  "name": "General Mills, Inc.",
+  "name": "General Motors",
   "slug": "general",
   "source": "auto"
  },
@@ -973,7 +1033,7 @@
  },
  "greenhouse:magic": {
   "ats": "greenhouse",
-  "name": "Magic Leap, Inc.",
+  "name": "Magic Software Inc.",
   "slug": "magic",
   "source": "auto"
  },
@@ -1039,8 +1099,14 @@
  },
  "greenhouse:national": {
   "ats": "greenhouse",
-  "name": "National Medical Care, Inc. a Fresenius Medical Care N.A. company",
+  "name": "National Railroad Passenger Corporation",
   "slug": "national",
+  "source": "auto"
+ },
+ "greenhouse:neuralink": {
+  "ats": "greenhouse",
+  "name": "Neuralink",
+  "slug": "neuralink",
   "source": "auto"
  },
  "greenhouse:newrelic": {
@@ -1053,6 +1119,12 @@
   "ats": "greenhouse",
   "name": "Nimbus Consulting LLC",
   "slug": "nimbus",
+  "source": "auto"
+ },
+ "greenhouse:nuro": {
+  "ats": "greenhouse",
+  "name": "Nuro",
+  "slug": "nuro",
   "source": "auto"
  },
  "greenhouse:octaura": {
@@ -1089,6 +1161,12 @@
   "ats": "greenhouse",
   "name": "Oura",
   "slug": "oura",
+  "source": "auto"
+ },
+ "greenhouse:peloton": {
+  "ats": "greenhouse",
+  "name": "Peloton",
+  "slug": "peloton",
   "source": "auto"
  },
  "greenhouse:peopletech": {
@@ -1183,7 +1261,7 @@
  },
  "greenhouse:robinhood": {
   "ats": "greenhouse",
-  "name": "Robinhood Markets, Inc.",
+  "name": "Robinhood",
   "slug": "robinhood",
   "source": "auto"
  },
@@ -1297,13 +1375,13 @@
  },
  "greenhouse:sunrise": {
   "ats": "greenhouse",
-  "name": "SUNRISE INFOTEK CORP.",
+  "name": "SUNRISE TECHNOLOGIES LLC",
   "slug": "sunrise",
   "source": "auto"
  },
  "greenhouse:symphony": {
   "ats": "greenhouse",
-  "name": "Symphony AI NetReveal US Inc.",
+  "name": "Symphony Solutions Inc",
   "slug": "symphony",
   "source": "auto"
  },
@@ -1411,7 +1489,7 @@
  },
  "greenhouse:universal": {
   "ats": "greenhouse",
-  "name": "Universal Cable Holdings, Inc.",
+  "name": "Universal System Technologies, Inc.",
   "slug": "universal",
   "source": "auto"
  },
@@ -1455,6 +1533,12 @@
   "ats": "greenhouse",
   "name": "Waltz Health, Inc.",
   "slug": "waltzhealth",
+  "source": "auto"
+ },
+ "greenhouse:waymo": {
+  "ats": "greenhouse",
+  "name": "Waymo",
+  "slug": "waymo",
   "source": "auto"
  },
  "greenhouse:webflow": {
@@ -1523,6 +1607,12 @@
   "slug": "bellotalabs",
   "source": "auto"
  },
+ "lever:dexterity": {
+  "ats": "lever",
+  "name": "Dexterity",
+  "slug": "dexterity",
+  "source": "auto"
+ },
  "lever:extremenetworks": {
   "ats": "lever",
   "name": "Extreme Networks Inc",
@@ -1581,6 +1671,12 @@
   "ats": "lever",
   "name": "WorkInProgress, LLC",
   "slug": "workinprogress",
+  "source": "auto"
+ },
+ "lever:zoox": {
+  "ats": "lever",
+  "name": "Zoox",
+  "slug": "zoox",
   "source": "auto"
  }
 }
