@@ -853,8 +853,10 @@ def screen(job, company):
     s["big_tech"] = any(cname == b or cname.startswith(b + " ") for b in BIG_TECH)
 
     score = 50 + min(len(hits), 10) * 3
-    if any(w in title for w in ["senior", "sr.", "sr ", "lead", "founding", " iii", " ii"]):
+    if any(w in title for w in ["senior", "sr.", "sr ", "founding", " iii", " ii"]):
         score += 8
+    elif re.search(r"\blead\b", title):
+        score += 0  # lead roles often ask 7+ years; no bonus, the scan checks the level
     if any(w in title for w in ["junior", "jr", "associate", "entry"]):
         score -= 10
     if s.get("years_min") is not None:

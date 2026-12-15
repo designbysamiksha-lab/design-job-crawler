@@ -87,6 +87,13 @@ def write_alert(cfg, new_roles, find_uk, find_nl):
         india_pick = r.get("india") and (r.get("big_tech") or (r.get("fit") or 0) >= floor - 5)
         if (strong or india_pick) and not (low_pay_india and not r.get("us") and not r.get("countries")):
             picks.append(r)
+    uniq, keys = [], set()
+    for r in picks:  # the same job posted twice (for example two requisitions) shows once
+        k = (normalize_name(r.get("company", "")), (r.get("title") or "").lower(), (r.get("location") or "").lower())
+        if k not in keys:
+            keys.add(k)
+            uniq.append(r)
+    picks = uniq
     if not picks:
         return
     groups = [("US", [r for r in picks if r.get("us")]),
