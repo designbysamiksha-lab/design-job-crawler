@@ -1,10 +1,11 @@
 # New international design roles (first seen in the last 30 hours)
-Updated 2026-12-15T09:38:08Z. 331 of 348 boards checked. 12 roles.
+Updated 2026-12-15T09:42:47Z. 328 of 348 boards checked. 13 roles.
 
 | Fit | Company | Title | Match | Countries | Location | Posted | Sponsorship | Link |
 |---|---|---|---|---|---|---|---|---|
 | 77 | Woven by Toyota | UX/UI Designer, Mobility City Development | core | Japan | Tokyo | 2026-12-14 | no public sponsor list for this country; check the posting for visa or relocation support | https://jobs.lever.co/woven-by-toyota/15f963cc-01ef-4d41-921d-588050456599 |
 | 53 | Grab | Senior Product Designer, Business & Transaction Platform | core | Singapore | Singapore, sg | 2026-12-15 | no public sponsor list for this country; check the posting for visa or relocation support | https://jobs.smartrecruiters.com/grab/744000167081369 |
+| 45 | Seequent | Product Designer | core | New Zealand | Christchurch, New Zealand | 2026-12-08 | no public sponsor list for this country; check the posting for visa or relocation support | https://bentleysystems.wd5.myworkdayjobs.com/en-US/seequent/job/Christchurch-New-Zealand/Product-Designer_R32 |
 | 45 | Microsoft | Product Designer, AI Experience | core | Japan | Japan, Tokyo-to, Tokyo | 2026-12-14 | no public sponsor list for this country; check the posting for visa or relocation support | https://apply.careers.microsoft.com/careers/job/1970393557138161 |
 | 26 | Rocket Lab | Vehicle Design Engineer | core | New Zealand | Auckland, NZ | 2026-12-08 | no public sponsor list for this country; check the posting for visa or relocation support | https://job-boards.greenhouse.io/rocketlab/jobs/8201811003 |
 |  | Doctolib | Senior Visual Product Designer (x/f/m) | core | France | Paris | 2026-12-08 | no public sponsor list for this country; check the posting for visa or relocation support | https://jobs.ashbyhq.com/doctolib/6ccde7c5-1d9d-4752-b118-03c9230e15c0 |

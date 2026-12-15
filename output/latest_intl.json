@@ -1,8 +1,8 @@
 {
- "boards_checked": 331,
- "boards_failed": 17,
+ "boards_checked": 328,
+ "boards_failed": 20,
  "boards_tracked": 348,
- "generated_at": "2026-12-15T09:34:35Z",
+ "generated_at": "2026-12-15T09:38:55Z",
  "roles": [
   {
    "ats": "lever",
@@ -56,6 +56,28 @@
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
    "title": "Senior Product Designer, Business & Transaction Platform",
    "url": "https://jobs.smartrecruiters.com/grab/744000167081369",
+   "us": false
+  },
+  {
+   "ats": "workday",
+   "big_tech": false,
+   "company": "Seequent",
+   "countries": [
+    "New Zealand"
+   ],
+   "date_source": "postedOn (relative)",
+   "first_seen": "2026-12-15T09:38:55Z",
+   "fit": 45,
+   "h1b_design_filings": 0,
+   "h1b_filings": 0,
+   "india": false,
+   "keyword_hits": [],
+   "location": "Christchurch, New Zealand",
+   "match": "core",
+   "posted": "2026-12-08T09:39:28Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Product Designer",
+   "url": "https://bentleysystems.wd5.myworkdayjobs.com/en-US/seequent/job/Christchurch-New-Zealand/Product-Designer_R32",
    "us": false
   },
   {
