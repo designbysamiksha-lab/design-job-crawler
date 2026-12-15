@@ -1,1 +1,35 @@
-{}
+{
+ "https://jobs.ashbyhq.com/harvey/93268ee0-0192-45e2-aa68-e2eccd9f8459": {
+  "ats": "ashby",
+  "company": "Harvey",
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-15T07:42:21Z",
+  "h1b_design_filings": 0,
+  "h1b_filings": 7,
+  "location": "New York",
+  "posted": "2026-12-14T23:25:20Z",
+  "title": "Senior Product Designer"
+ },
+ "https://jobs.ashbyhq.com/harvey/c7e0635d-0b26-4f94-a6f7-023d03a3b4b2": {
+  "ats": "ashby",
+  "company": "Harvey",
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-15T07:42:21Z",
+  "h1b_design_filings": 0,
+  "h1b_filings": 7,
+  "location": "San Francisco",
+  "posted": "2026-12-14T23:38:26Z",
+  "title": "Senior Product Designer"
+ },
+ "https://jobs.ashbyhq.com/openai/52b36b1f-1fa9-413c-a4e2-186a71a9116b": {
+  "ats": "ashby",
+  "company": "OpenAI",
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-15T07:42:21Z",
+  "h1b_design_filings": 4,
+  "h1b_filings": 89,
+  "location": "San Francisco",
+  "posted": "2026-12-15T01:24:25Z",
+  "title": "Compensation Design & Analytics Lead"
+ }
+}
