@@ -228,6 +228,8 @@ def main():
             "h1b_design_filings": sp["design"] if sp else 0,
         }
         seen[j["url"]].update(screen(j, c["name"]))
+        if j.get("contract"):
+            seen[j["url"]]["contract"] = True
         if india:
             tier, city = india_city(j["location"])
             seen[j["url"]].update({"india_city": city, "india_tier": tier})
@@ -250,8 +252,12 @@ def main():
     for r in recent:
         r.setdefault("match", "core")
         if r.get("us", True) and not (r.get("india") and not r.get("us")):
-            us_rows.append(dict(r, sponsorship=us_sponsorship(
-                {"total": r["h1b_filings"], "design": r["h1b_design_filings"]})))
+            if r.get("contract"):
+                sp_text = ("Contract role through a staffing supplier (the supplier is the employer): "
+                           "only W-2 and 6+ months; ask the length and whether the supplier uses E-Verify")
+            else:
+                sp_text = us_sponsorship({"total": r["h1b_filings"], "design": r["h1b_design_filings"]})
+            us_rows.append(dict(r, sponsorship=sp_text))
         if r.get("india"):
             row = dict(r, sponsorship="Indian citizen, no visa needed")
             lpa = r.get("salary_lpa")

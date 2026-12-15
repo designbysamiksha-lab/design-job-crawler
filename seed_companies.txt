@@ -281,3 +281,10 @@ Pushpay | domain:pushpay.com
 Seequent | domain:seequent.com
 Kami | domain:kamiapp.com
 Tradify | domain:tradifyhq.com
+
+# Contract (contingent) talent portals, US. Sam asked Dec 15, 2026; only W-2 contracts of 6+ months count.
+# Microsoft, Meta, Airbnb, Amazon, Wells Fargo, Pfizer and Elevance Health use TalentNet portals, which load
+# through JavaScript, so the Claude US scan checks those instead.
+Apple (contract) | willhire:applecontingentworkforce.willhire.co
+Pinterest (contract) | willhire:directsource.magnitglobal.com/us/pinterest
+PayPal (contract) | willhire:paypal.willhire.co

@@ -663,7 +663,45 @@ def fetch_amazon(_slug, timeout=15):
     return jobs
 
 
-FETCHERS.update({"lever_eu": fetch_lever_eu, "smartrecruiters": fetch_smartrecruiters, "workable": fetch_workable,
+def fetch_willhire(spec, timeout=15):
+    """Contract (contingent) talent portals on Willhire, run by Magnit for Apple, Pinterest, PayPal and others.
+    spec = portal host plus optional path, e.g. 'applecontingentworkforce.willhire.co' or
+    'directsource.magnitglobal.com/us/pinterest'. Public listing pages, read a few pages per keyword."""
+    base = "https://" + spec.strip("/")
+    host = "https://" + spec.split("/", 1)[0]
+    found, ok = {}, False
+    for term in ["designer", "ux", "user experience", "researcher"]:
+        for page in range(1, 4):
+            try:
+                r = SESSION.get(f"{base}/jobs", params={"keyword": term, "page": page}, timeout=timeout,
+                                headers={"Accept": "text/html"})
+            except requests.RequestException:
+                break
+            if r.status_code != 200:
+                break
+            ok = True
+            new = 0
+            for card in r.text.split("job-card")[1:]:
+                m = re.search(r'href="([^"]*/jobs/(\d+)-[^"]*)"[^>]*title="([^"]*)"', card)
+                if not m or m.group(2) in found:
+                    continue
+                loc = re.search(r'class="\s*info-text"\s*>\s*([^<]+)<', card)
+                when = re.search(r"(?i)(posted[^<]{0,40}|\b\d+\s+(?:hours?|days?)\s+ago|\btoday\b|\byesterday\b)", card)
+                href = m.group(1)
+                found[m.group(2)] = {
+                    "title": html.unescape(m.group(3)).strip(),
+                    "location": (loc.group(1).strip() if loc else ""),
+                    "url": href if href.startswith("http") else host + href,
+                    "posted": workday_posted("posted " + when.group(1)) if when else None,
+                    "date_source": "portal (relative)" if when else "portal (no date)",
+                    "desc": "", "contract": True}
+                new += 1
+            if new == 0:
+                break
+    return list(found.values()) if ok else None
+
+
+FETCHERS.update({"willhire": fetch_willhire, "lever_eu": fetch_lever_eu, "smartrecruiters": fetch_smartrecruiters, "workable": fetch_workable,
                  "recruitee": fetch_recruitee, "workday": fetch_workday, "eightfold": fetch_eightfold,
                  "amazon": fetch_amazon})
 

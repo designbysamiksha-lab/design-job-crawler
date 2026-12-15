@@ -237,6 +237,24 @@ try:
     check(("workday", "salesforce.wd12/External_Career_Site") in got, f"detect workday {got}")
     check(("smartrecruiters", "BoschGroup") in got and ("workable", "kitopi") in got, f"detect others {got}")
 
+    # Willhire contract portal (fake HTML)
+    from common import fetch_willhire, SESSION
+    class R:
+        def __init__(self, text): self.status_code, self.text = 200, text
+    page1 = ('<div class="kt-portlet p-4 job-card job-card-layout"><a href="/jobs/126957-ux-designer-sunnyvale-california" '
+             'id="mix_title_126957" title="UX Designer" class="mb-3 job-title"> UX Designer </a>'
+             '<span class=" info-text"> Sunnyvale, California (Remote) </span><span>Posted yesterday</span></div>')
+    def fake_get(url, params=None, timeout=15, headers=None):
+        return R(page1 if params and params.get("keyword") == "designer" and params.get("page") == 1 else "<html></html>")
+    real_get = SESSION.get
+    SESSION.get = fake_get
+    try:
+        wh = fetch_willhire("applecontingentworkforce.willhire.co")
+    finally:
+        SESSION.get = real_get
+    check(len(wh) == 1 and wh[0]["url"] == "https://applecontingentworkforce.willhire.co/jobs/126957-ux-designer-sunnyvale-california"
+          and wh[0]["contract"] and wh[0]["posted"] is not None and is_us_location(wh[0]), f"willhire {wh}")
+
     # pre-screening
     good = screen({"title": "Senior Product Designer", "desc": "we need 4+ years of product design experience. "
                    "figma, design systems, healthcare, ai, user research. salary $150,000 - $190,000"}, "Acme")
