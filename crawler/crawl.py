@@ -87,6 +87,7 @@ def main():
     us_cutoff = now - timedelta(days=cfg["lookback_days"])
     intl_cutoff = now - timedelta(days=cfg.get("intl_lookback_days", cfg["lookback_days"]))
     failures, checked, matched = [], 0, []
+    stats = {"jobs": 0, "design_any_date": 0, "adjacent_any_date": 0, "too_old": 0, "no_date": 0}
 
     def work(item):
         key, c = item
@@ -104,11 +105,17 @@ def main():
                 continue
             checked += 1
             for j in jobs:
+                stats["jobs"] += 1
                 if not j["url"]:
                     continue
                 kind, reason = classify(j["title"], j.get("desc", ""))
                 if not kind:
                     continue
+                stats["design_any_date" if kind == "core" else "adjacent_any_date"] += 1
+                if not j["posted"]:
+                    stats["no_date"] += 1
+                elif j["posted"] < min(us_cutoff, intl_cutoff):
+                    stats["too_old"] += 1
                 us = is_us_location(j)
                 countries = intl_countries(j)
                 if us and j["posted"] and j["posted"] < us_cutoff:
@@ -193,7 +200,10 @@ def main():
     log_path = os.path.join(OUTPUT, "run_log.md")
     log = open(log_path).read().splitlines() if os.path.exists(log_path) else ["# Run log", ""]
     log.insert(2, f"- {iso(now)}: {checked}/{len(companies)} boards ok, {len(failures)} failed, "
-                  f"{new_count} new roles; in window: {len(us_rows)} US, {len(intl_rows)} international")
+                  f"{new_count} new roles; in window: {len(us_rows)} US, {len(intl_rows)} international "
+                  f"(scanned {stats['jobs']} jobs: {stats['design_any_date']} design and "
+                  f"{stats['adjacent_any_date']} adjacent titles at any date, {stats['too_old']} older than the lookback, "
+                  f"{stats['no_date']} undated)")
     with open(log_path, "w") as f:
         f.write("\n".join(log[:400]) + "\n")
     print(f"Checked {checked} boards, {len(failures)} failed, {new_count} new roles "
