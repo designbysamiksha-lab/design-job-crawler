@@ -81,6 +81,11 @@ try:
                     {"title": "Staff Product Designer", "location": "Seattle, WA", "url": "u2", "posted": fresh, "date_source": "first_published"},
                     {"title": "UX Designer", "location": "London, UK", "url": "u3", "posted": fresh, "date_source": "first_published"},
                     {"title": "UX Designer", "location": "Remote - US", "url": "u4", "posted": stale, "date_source": "first_published"},
+                    {"title": "Creative Technologist", "location": "New York, NY", "url": "u6", "posted": fresh, "date_source": "first_published"},
+                    {"title": "Growth Lead", "location": "Austin, TX", "url": "u7", "posted": fresh, "date_source": "first_published",
+                     "desc": "you will run usability tests, build figma prototypes and wireframes"},
+                    {"title": "Account Executive", "location": "Austin, TX", "url": "u8", "posted": fresh, "date_source": "first_published",
+                     "desc": "figma prototype usability wireframe"},
                 ]
             return [{"title": "Design Engineer", "location": "San Francisco", "url": "u5", "posted": fresh,
                      "date_source": "createdAt", "country": "US"}]
@@ -89,7 +94,13 @@ try:
     crawl.main()
     res = json.load(open(os.path.join(out, "latest.json")))
     urls = sorted(r["url"] for r in res["roles"])
-    check(urls == ["u1", "u5"], f"crawl roles {urls}")
+    check(urls == ["u1", "u5", "u6", "u7"], f"crawl roles {urls}")
+    intl = json.load(open(os.path.join(out, "latest_intl.json")))
+    check([r["url"] for r in intl["roles"]] == ["u3"], f"intl roles {[r['url'] for r in intl['roles']]}")
+    check(intl["roles"][0]["countries"] == ["United Kingdom"] and "UK" in intl["roles"][0]["sponsorship"], "intl tag")
+    adj = [r for r in res["roles"] if r["url"] == "u7"][0]
+    check(adj["match"].startswith("adjacent: description"), f"adjacent match {adj['match']}")
+    check("creative technologist" in open(os.path.join(out, "emerging_titles.md")).read(), "emerging titles report")
     check(res["boards_failed"] == 1 and res["boards_checked"] == 2, f"counts {res['boards_checked']}/{res['boards_failed']}")
     acme = [r for r in res["roles"] if r["url"] == "u1"][0]
     check(acme["h1b_design_filings"] == 3 and "H-1B sponsor" in acme["sponsorship"], "sponsor tag")
@@ -98,9 +109,9 @@ try:
     # second run: nothing new, roles still in the window
     crawl.main()
     res2 = json.load(open(os.path.join(out, "latest.json")))
-    check(len(res2["roles"]) == 2, "dedupe keeps window list stable")
+    check(len(res2["roles"]) == 4, "dedupe keeps window list stable")
     log = open(os.path.join(out, "run_log.md")).read()
-    check("0 new roles" in log and "2 new roles" in log, "run log")
+    check("0 new roles" in log and "5 new roles" in log, "run log")
     check(os.path.exists(os.path.join(out, "latest.md")), "markdown output")
 
     # LCA parsing on a tiny sheet

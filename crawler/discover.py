@@ -6,6 +6,9 @@
    and probes Greenhouse, Lever and Ashby for a matching job board.
    Found boards are saved to state/companies.json, which crawl.py reads.
 """
+import csv
+import html as htmlmod
+import io
 import os
 import re
 import sys
@@ -107,6 +110,65 @@ def build_sponsors(cfg):
     return counts, used
 
 
+UK_PAGE = "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+NL_PAGE = ("https://ind.nl/en/public-register-recognised-sponsors/"
+           "public-register-regular-labour-and-highly-skilled-migrants")
+
+
+def fetch_text(url, timeout=60):
+    r = SESSION.get(url, timeout=timeout, headers={"Accept": "text/html,text/csv,*/*"})
+    r.raise_for_status()
+    return r.text
+
+
+def build_uk():
+    """UK Home Office register of licensed sponsors (workers), published daily as a CSV."""
+    page = fetch_text(UK_PAGE)
+    links = re.findall(r'href="(https://assets\.publishing\.service\.gov\.uk/[^"]+\.csv)"', page)
+    if not links:
+        raise RuntimeError("no CSV link found on the UK register page")
+    text = fetch_text(links[0], timeout=180)
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
+    out = {}
+    for row in reader:
+        name = (row.get("Organisation Name") or "").strip()
+        route = (row.get("Route") or "")
+        if name and ("Skilled Worker" in route or "Global Business Mobility" in route or not route):
+            out.setdefault(normalize_name(name), {"name": name})
+    return out, links[0]
+
+
+def build_nl():
+    """Netherlands IND public register of recognised sponsors (labour and highly skilled migrants)."""
+    page = fetch_text(NL_PAGE)
+    out = {}
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, flags=re.S | re.I):
+        cell = re.search(r"<t[dh][^>]*>(.*?)</t[dh]>", row, flags=re.S | re.I)
+        if not cell:
+            continue
+        name = htmlmod.unescape(re.sub(r"<[^>]+>", " ", cell.group(1))).strip()
+        name = re.sub(r"\s+", " ", name)
+        if name and name.lower() not in ("organisation", "organization", "name", "naam"):
+            out.setdefault(normalize_name(name), {"name": name})
+    if len(out) < 100:
+        raise RuntimeError(f"only {len(out)} names parsed from the IND page")
+    return out, NL_PAGE
+
+
+def refresh_register(path, builder, label):
+    existing = load_json(path, {})
+    fresh = parse_date(existing.get("generated_at"))
+    if fresh and fresh > now_utc() - timedelta(days=6) and existing.get("employers"):
+        print(f"{label} list is under 6 days old; skipping.")
+        return
+    try:
+        employers, source = builder()
+        save_json(path, {"generated_at": iso(now_utc()), "source": source, "employers": employers})
+        print(f"Saved {len(employers)} {label} sponsors")
+    except Exception as ex:
+        print(f"Could not refresh the {label} list: {ex}")
+
+
 def read_seeds():
     path = os.path.join(ROOT, "seed_companies.txt")
     seeds = []
@@ -174,6 +236,9 @@ def main():
         if not existing.get("employers"):
             print("Could not download DOL data this run and there is no earlier list.")
         counts = existing.get("employers", {})
+
+    refresh_register(os.path.join(STATE, "uk_sponsors.json"), build_uk, "UK")
+    refresh_register(os.path.join(STATE, "nl_sponsors.json"), build_nl, "Netherlands IND")
 
     companies = load_json(companies_path, {})
     misses = load_json(misses_path, {})

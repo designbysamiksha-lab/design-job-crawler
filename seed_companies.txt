@@ -69,3 +69,55 @@ Glean | greenhouse:gleanwork
 Sierra
 Decagon
 Hebbia
+# International watchlist (from the international scan)
+Booking.com
+Adyen
+Mollie
+Picnic
+bunq
+Elastic
+Catawiki
+WeTransfer
+Backbase
+Mews
+Bird
+Supercell
+Wolt
+Reaktor
+Futurice
+Smartly.io
+Oura
+Aiven
+RELEX Solutions
+Wise
+Monzo
+Revolut
+Deliveroo
+Typeform
+Klarna
+Personio
+Contentful
+N26
+Zalando
+Delivery Hero
+GetYourGuide
+Doctolib
+Alan
+Glovo
+Pitch
+Shopify
+Wealthsimple
+Clio
+1Password
+Faire
+Cohere
+Ada
+Lightspeed
+Atlassian
+Culture Amp
+SafetyCulture
+Linktree
+Airwallex
+Employment Hero
+Rokt
+Immutable

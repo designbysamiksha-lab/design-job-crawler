@@ -8,14 +8,16 @@ company's H-1B history, so the Claude scan only has to read one short list.
 
 | Job | When | What it does |
 |---|---|---|
-| Refresh sponsors and boards (`discover.yml`) | Mondays, 1am Pacific | Downloads the US Department of Labor H-1B file, counts each employer's filings (and how many were design roles), then finds the job board for every company that sponsored a designer, plus everything in `seed_companies.txt`. |
+| Refresh sponsors and boards (`discover.yml`) | Mondays, 1am Pacific | Refreshes the UK and Dutch sponsor registers, downloads the US Department of Labor H-1B file, counts each employer's filings (and how many were design roles), then finds the job board for every company that sponsored a designer, plus everything in `seed_companies.txt`. |
 | Crawl job boards (`crawl.yml`) | 7:05am, 11:05am, 3:05pm, 7:05pm Pacific | Checks every known board and keeps design titles in US locations posted in the last 3 days that it hasn't seen before. |
 
 Both run on GitHub Actions, so no Claude usage is involved.
 
 ## Results
 
-- `output/latest.json` lists roles first seen in the last 30 hours. The Claude scan reads this one.
+- `output/latest.json` lists US roles first seen in the last 30 hours. The US Claude scan reads this one.
+- `output/latest_intl.json` lists roles in Canada, the UK, Europe and Australia, tagged against the UK licensed sponsor register and the Dutch IND register. The international scan reads this one.
+- `output/emerging_titles.md` tracks adjacent and emerging titles (Creative Technologist, Product Engineer, roles whose descriptions mention Figma and prototyping) so new AI-era titles are easy to spot.
 - `output/latest.md` is the same list as a table you can read on GitHub.
 - `output/run_log.md` has one line per run, including how many boards failed.
 - `state/companies.json` holds every board being tracked.
@@ -23,7 +25,7 @@ Both run on GitHub Actions, so no Claude usage is involved.
 ## Changing what it looks for
 
 - **Companies:** add names to `seed_companies.txt`. You can pin a board with `Name | greenhouse:slug`.
-- **Titles:** edit `include_title_patterns` and `exclude_title_patterns` in `config.json`.
+- **Titles:** edit `include_title_patterns`, `adjacent_title_patterns` and `exclude_title_patterns` in `config.json`. `jd_signal_patterns` and `jd_signal_min_hits` control matching on job descriptions.
 - **How far back:** `lookback_days` in `config.json`.
 
 ## First-time setup

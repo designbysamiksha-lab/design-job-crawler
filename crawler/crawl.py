@@ -1,32 +1,71 @@
-"""Runs a few times a day: checks every known job board and writes new US design roles.
+"""Runs a few times a day: checks every known job board and writes new design roles.
 
-Outputs (committed to the repo so the Claude scan can read them):
-  output/latest.json  roles first seen in the last report_window_hours, newest first
-  output/latest.md    the same list as a readable table
-  output/run_log.md   one line per run
+Outputs (committed to the repo so the Claude scans can read them):
+  output/latest.json         US roles first seen in the last report_window_hours (US scan reads this)
+  output/latest_intl.json    roles in Canada, the UK, Europe and Australia (international scan reads this)
+  output/latest.md, output/latest_intl.md   the same lists as readable tables
+  output/emerging_titles.md  adjacent titles seen in the last 90 days, newest first
+  output/run_log.md          one line per run
 """
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
 
 from common import (STATE, OUTPUT, FETCHERS, load_config, load_json, save_json, now_utc, iso,
-                    parse_date, normalize_name, is_us_location, make_title_filter)
+                    parse_date, normalize_name, is_us_location, make_classifier, intl_countries)
 
 
-def sponsor_lookup(employers):
+def name_lookup(employers):
+    keys = list(employers.keys())
+
     def find(name):
         key = normalize_name(name)
-        e = employers.get(key)
-        if e:
-            return e
-        # loose match: company name is the start of a registered employer name
+        if not key:
+            return None
+        if key in employers:
+            return employers[key]
         if len(key) >= 4:
-            for k, v in employers.items():
+            for k in keys:
                 if k.startswith(key + " ") or key.startswith(k + " "):
-                    return v
+                    return employers[k]
         return None
     return find
+
+
+def us_sponsorship(sp):
+    if sp and sp["design"] > 0:
+        return f"H-1B sponsor ({sp['total']} filings, {sp['design']} design)"
+    if sp and sp["total"] > 0:
+        return f"H-1B sponsor ({sp['total']} filings, none for design)"
+    return "No H-1B filings found under this name (check, may file under a legal name)"
+
+
+def intl_sponsorship(countries, uk_find, nl_find, name):
+    notes = []
+    if "United Kingdom" in countries:
+        notes.append("UK licensed sponsor" if uk_find(name) else "not found on the UK sponsor register (check)")
+    if "Netherlands" in countries:
+        notes.append("IND recognised sponsor" if nl_find(name) else "not found on the IND register (check)")
+    if not notes:
+        notes.append("no public sponsor list for this country; check the posting for visa or relocation support")
+    return "; ".join(notes)
+
+
+def write_table(path, title, rows, checked, total, extra_col=None):
+    head = ["Company", "Title", "Match", "Location", "Posted", "Sponsorship", "Link"]
+    if extra_col:
+        head.insert(3, extra_col)
+    lines = [f"# {title}", f"Updated {iso(now_utc())}. {checked} of {total} boards checked. {len(rows)} roles.", "",
+             "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for r in rows:
+        cells = [r["company"], r["title"], r["match"], r["location"], (r["posted"] or "")[:10], r["sponsorship"], r["url"]]
+        if extra_col:
+            cells.insert(3, ", ".join(r.get("countries", [])))
+        lines.append("| " + " | ".join(str(x).replace("|", "/") for x in cells) + " |")
+    with open(path, "w") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 def main():
@@ -37,13 +76,16 @@ def main():
         if "ats" in sd:
             companies.setdefault(f"{sd['ats']}:{sd['slug']}",
                                  {"name": sd["name"], "ats": sd["ats"], "slug": sd["slug"], "source": "seed"})
-    employers = load_json(os.path.join(STATE, "sponsors.json"), {}).get("employers", {})
+    find_us = name_lookup(load_json(os.path.join(STATE, "sponsors.json"), {}).get("employers", {}))
+    find_uk = name_lookup(load_json(os.path.join(STATE, "uk_sponsors.json"), {}).get("employers", {}))
+    find_nl = name_lookup(load_json(os.path.join(STATE, "nl_sponsors.json"), {}).get("employers", {}))
     seen = load_json(os.path.join(STATE, "seen.json"), {})
-    find_sponsor = sponsor_lookup(employers)
-    title_ok = make_title_filter(cfg)
+    titles = load_json(os.path.join(STATE, "title_stats.json"), {})
+    classify = make_classifier(cfg)
 
     now = now_utc()
-    cutoff = now - timedelta(days=cfg["lookback_days"])
+    us_cutoff = now - timedelta(days=cfg["lookback_days"])
+    intl_cutoff = now - timedelta(days=cfg.get("intl_lookback_days", cfg["lookback_days"]))
     failures, checked, matched = [], 0, []
 
     def work(item):
@@ -62,17 +104,33 @@ def main():
                 continue
             checked += 1
             for j in jobs:
-                if not j["url"] or not title_ok(j["title"]) or not is_us_location(j):
+                if not j["url"]:
                     continue
-                if j["posted"] and j["posted"] < cutoff:
+                kind, reason = classify(j["title"], j.get("desc", ""))
+                if not kind:
                     continue
-                matched.append((c, j))
+                us = is_us_location(j)
+                countries = intl_countries(j)
+                if us and j["posted"] and j["posted"] < us_cutoff:
+                    us = False
+                if countries and j["posted"] and j["posted"] < intl_cutoff:
+                    countries = []
+                if not us and not countries:
+                    continue
+                matched.append((c, j, kind, reason, us, countries))
 
     new_count = 0
-    for c, j in matched:
+    for c, j, kind, reason, us, countries in matched:
+        if kind == "adjacent":
+            t = re.sub(r"\s+", " ", re.sub(r"[\(\[].*?[\)\]]|,.*$| - .*$", "", j["title"])).strip().lower()
+            st = titles.setdefault(t, {"count": 0, "first_seen": iso(now), "example": j["url"],
+                                       "company": c["name"], "reason": reason})
+            if j["url"] not in seen:
+                st["count"] += 1
+            st["last_seen"] = iso(now)
         if j["url"] in seen:
             continue
-        sp = find_sponsor(c["name"])
+        sp = find_us(c["name"])
         seen[j["url"]] = {
             "first_seen": iso(now),
             "company": c["name"],
@@ -81,53 +139,65 @@ def main():
             "ats": c["ats"],
             "posted": iso(j["posted"]) if j["posted"] else "",
             "date_source": j["date_source"],
+            "match": "core" if kind == "core" else f"adjacent: {reason}",
+            "us": us,
+            "countries": countries,
             "h1b_filings": sp["total"] if sp else 0,
             "h1b_design_filings": sp["design"] if sp else 0,
         }
         new_count += 1
 
-    # prune old entries so the file stays small
     keep_after = now - timedelta(days=cfg["seen_retention_days"])
     seen = {u: v for u, v in seen.items() if (parse_date(v.get("first_seen")) or now) >= keep_after}
     save_json(os.path.join(STATE, "seen.json"), seen)
+    title_cut = now - timedelta(days=90)
+    titles = {t: v for t, v in titles.items() if (parse_date(v.get("last_seen")) or now) >= title_cut}
+    save_json(os.path.join(STATE, "title_stats.json"), titles)
 
     window = now - timedelta(hours=cfg["report_window_hours"])
     recent = [dict(url=u, **v) for u, v in seen.items() if parse_date(v["first_seen"]) >= window]
-    recent.sort(key=lambda r: (r["posted"] or r["first_seen"]), reverse=True)
-    for r in recent:
-        if r["h1b_design_filings"] > 0:
-            r["sponsorship"] = f"H-1B sponsor ({r['h1b_filings']} filings, {r['h1b_design_filings']} design)"
-        elif r["h1b_filings"] > 0:
-            r["sponsorship"] = f"H-1B sponsor ({r['h1b_filings']} filings, none for design)"
-        else:
-            r["sponsorship"] = "No H-1B filings found under this name (check, may be listed under a legal name)"
+    recent.sort(key=lambda r: (r.get("match", "core") == "core", r["posted"] or r["first_seen"]), reverse=True)
 
-    save_json(os.path.join(OUTPUT, "latest.json"), {
-        "generated_at": iso(now),
-        "window_hours": cfg["report_window_hours"],
-        "boards_tracked": len(companies),
-        "boards_checked": checked,
-        "boards_failed": len(failures),
-        "roles": recent,
-    })
-
-    lines = [f"# New US design roles (first seen in the last {cfg['report_window_hours']} hours)",
-             f"Updated {iso(now)}. {checked} of {len(companies)} boards checked. {len(recent)} roles.", "",
-             "| Company | Title | Location | Posted | Sponsorship | Link |",
-             "|---|---|---|---|---|---|"]
+    us_rows, intl_rows = [], []
     for r in recent:
-        cells = [r["company"], r["title"], r["location"], (r["posted"] or "")[:10], r["sponsorship"], r["url"]]
-        lines.append("| " + " | ".join(str(x).replace("|", "/") for x in cells) + " |")
-    with open(os.path.join(OUTPUT, "latest.md"), "w") as f:
+        r.setdefault("match", "core")
+        if r.get("us", True):
+            us_rows.append(dict(r, sponsorship=us_sponsorship(
+                {"total": r["h1b_filings"], "design": r["h1b_design_filings"]})))
+        if r.get("countries"):
+            intl_rows.append(dict(r, sponsorship=intl_sponsorship(r["countries"], find_uk, find_nl, r["company"])))
+
+    meta = {"generated_at": iso(now), "window_hours": cfg["report_window_hours"],
+            "boards_tracked": len(companies), "boards_checked": checked, "boards_failed": len(failures)}
+    save_json(os.path.join(OUTPUT, "latest.json"), dict(meta, roles=us_rows))
+    save_json(os.path.join(OUTPUT, "latest_intl.json"), dict(meta, roles=intl_rows))
+    write_table(os.path.join(OUTPUT, "latest.md"),
+                f"New US design roles (first seen in the last {cfg['report_window_hours']} hours)",
+                us_rows, checked, len(companies))
+    write_table(os.path.join(OUTPUT, "latest_intl.md"),
+                f"New international design roles (first seen in the last {cfg['report_window_hours']} hours)",
+                intl_rows, checked, len(companies), extra_col="Countries")
+
+    recent_cut = now - timedelta(days=14)
+    trows = sorted(titles.items(), key=lambda kv: (parse_date(kv[1]["first_seen"]) < recent_cut, -kv[1]["count"]))
+    lines = ["# Emerging and adjacent titles (last 90 days)",
+             "Titles that are not classic design titles but matched on the title or the job description.",
+             "New = first seen in the last 14 days.", "",
+             "| Title | Times seen | New? | Example company | Why it matched | Example |", "|---|---|---|---|---|---|"]
+    for t, v in trows[:150]:
+        new = "new" if parse_date(v["first_seen"]) >= recent_cut else ""
+        lines.append(f"| {t} | {v['count']} | {new} | {v['company']} | {v['reason']} | {v['example']} |")
+    with open(os.path.join(OUTPUT, "emerging_titles.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
 
     log_path = os.path.join(OUTPUT, "run_log.md")
     log = open(log_path).read().splitlines() if os.path.exists(log_path) else ["# Run log", ""]
     log.insert(2, f"- {iso(now)}: {checked}/{len(companies)} boards ok, {len(failures)} failed, "
-                  f"{new_count} new roles, {len(recent)} in window")
+                  f"{new_count} new roles; in window: {len(us_rows)} US, {len(intl_rows)} international")
     with open(log_path, "w") as f:
         f.write("\n".join(log[:400]) + "\n")
-    print(f"Checked {checked} boards, {len(failures)} failed, {new_count} new roles")
+    print(f"Checked {checked} boards, {len(failures)} failed, {new_count} new roles "
+          f"({len(us_rows)} US / {len(intl_rows)} international in window)")
 
 
 if __name__ == "__main__":

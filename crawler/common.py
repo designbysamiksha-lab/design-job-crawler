@@ -1,4 +1,5 @@
 """Shared helpers: config, name normalizing, ATS fetchers, and job filters."""
+import html
 import json
 import os
 import re
@@ -67,7 +68,7 @@ def parse_date(value):
 SUFFIXES = {
     "inc", "incorporated", "llc", "l", "c", "ltd", "limited", "corp", "corporation",
     "co", "company", "plc", "lp", "llp", "pllc", "pc", "na", "usa", "us", "group",
-    "holdings", "technologies", "technology", "the", "dba", "pbc", "spc", "gmbh",
+    "holdings", "technologies", "technology", "the", "dba", "pbc", "spc", "gmbh", "bv", "nv", "b", "v", "n", "ab", "oy", "oyj", "sa", "sas", "ag", "pty", "sl", "srl", "spa", "aps", "asa", "uk",
 }
 
 
@@ -101,6 +102,14 @@ def slug_candidates(name):
     return out
 
 
+def plain_text(raw, limit=30000):
+    """Job descriptions arrive as (sometimes escaped) HTML; keep lowercase plain text."""
+    t = html.unescape(html.unescape(raw or ""))
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"\s+", " ", t)
+    return t[:limit].lower()
+
+
 # ---------------------------------------------------------------- HTTP
 def get_json(url, timeout=15, retries=2):
     """Returns (status_code, json_or_None)."""
@@ -126,7 +135,7 @@ def get_json(url, timeout=15, retries=2):
 
 # ---------------------------------------------------------------- ATS fetchers
 def fetch_greenhouse(slug, timeout=15):
-    status, data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs", timeout)
+    status, data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true", timeout * 2)
     if data is None or "jobs" not in data:
         return None
     jobs = []
@@ -139,6 +148,7 @@ def fetch_greenhouse(slug, timeout=15):
             "url": j.get("absolute_url", ""),
             "posted": first or updated,
             "date_source": "first_published" if first else "updated_at (may be a repost)",
+            "desc": plain_text(j.get("content", "")),
         })
     return jobs
 
@@ -159,6 +169,9 @@ def fetch_lever(slug, timeout=15):
             "date_source": "createdAt",
             "workplace": j.get("workplaceType", ""),
             "country": j.get("country", ""),
+            "desc": plain_text(" ".join([j.get("descriptionPlain") or j.get("description") or ""]
+                                        + [l.get("content", "") for l in (j.get("lists") or []) if isinstance(l, dict)]
+                                        + [j.get("additionalPlain") or ""])),
         })
     return jobs
 
@@ -181,6 +194,7 @@ def fetch_ashby(slug, timeout=15):
             "date_source": "publishedAt",
             "remote": bool(j.get("isRemote")),
             "country": country,
+            "desc": plain_text(j.get("descriptionPlain") or j.get("descriptionHtml") or ""),
         })
     return jobs
 
@@ -296,3 +310,84 @@ def make_title_filter(cfg):
             return False
         return True
     return ok
+
+
+def make_classifier(cfg):
+    """Returns classify(title, desc) -> ("core" | "adjacent", reason) or (None, "")."""
+    core_ok = make_title_filter(cfg)
+    exc = [re.compile(p, re.I) for p in cfg["exclude_title_patterns"]]
+    adj = [re.compile(p, re.I) for p in cfg.get("adjacent_title_patterns", [])]
+    sig = [re.compile(p, re.I) for p in cfg.get("jd_signal_patterns", [])]
+    block = [b.lower() for b in cfg.get("jd_signal_title_block", [])]
+    need = int(cfg.get("jd_signal_min_hits", 3))
+
+    def classify(title, desc=""):
+        t = title or ""
+        if core_ok(t):
+            return "core", "design title"
+        if any(p.search(t) for p in exc):
+            return None, ""
+        if re.search(r"\barchitect", t, re.I) and not re.search(r"experience|information|\bux\b|design", t, re.I):
+            return None, ""
+        for p in adj:
+            if p.search(t):
+                return "adjacent", f"adjacent title ({p.pattern})"
+        tl = t.lower()
+        if desc and not any(b in tl for b in block):
+            hits = sorted({p.pattern for p in sig if p.search(desc)})
+            if len(hits) >= need:
+                return "adjacent", "description mentions " + ", ".join(h.replace("\\b", "") for h in hits)
+        return None, ""
+    return classify
+
+
+# ---------------------------------------------------------------- international
+INTL_COUNTRIES = {
+    "Canada": ["canada", "toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary", "waterloo", "edmonton"],
+    "United Kingdom": ["united kingdom", "\\buk\\b", "england", "scotland", "london", "manchester", "edinburgh", "bristol", "glasgow"],
+    "Ireland": ["ireland", "dublin", "cork"],
+    "Netherlands": ["netherlands", "amsterdam", "rotterdam", "utrecht", "the hague", "eindhoven"],
+    "Finland": ["finland", "helsinki", "espoo", "tampere", "oulu"],
+    "Germany": ["germany", "berlin", "munich", "münchen", "hamburg", "frankfurt", "cologne", "köln"],
+    "France": ["france", "paris", "lyon"],
+    "Spain": ["spain", "madrid", "barcelona", "valencia"],
+    "Portugal": ["portugal", "lisbon", "lisboa", "porto"],
+    "Sweden": ["sweden", "stockholm", "gothenburg", "malmö"],
+    "Denmark": ["denmark", "copenhagen"],
+    "Norway": ["norway", "oslo"],
+    "Switzerland": ["switzerland", "zurich", "zürich", "geneva", "lausanne", "basel"],
+    "Belgium": ["belgium", "brussels", "leuven", "antwerp", "ghent"],
+    "Austria": ["austria", "vienna"],
+    "Italy": ["italy", "milan", "rome"],
+    "Poland": ["poland", "warsaw", "krakow", "kraków", "wroclaw"],
+    "Czechia": ["czech", "prague"],
+    "Estonia": ["estonia", "tallinn"],
+    "Australia": ["australia", "sydney", "melbourne", "brisbane", "perth", "adelaide"],
+    "Europe (region)": ["europe", "\\bemea\\b", "\\beu\\b"],
+}
+ISO_TO_COUNTRY = {"CA": "Canada", "GB": "United Kingdom", "UK": "United Kingdom", "IE": "Ireland",
+                  "NL": "Netherlands", "FI": "Finland", "DE": "Germany", "FR": "France", "ES": "Spain",
+                  "PT": "Portugal", "SE": "Sweden", "DK": "Denmark", "NO": "Norway", "CH": "Switzerland",
+                  "BE": "Belgium", "AT": "Austria", "IT": "Italy", "PL": "Poland", "CZ": "Czechia",
+                  "EE": "Estonia", "AU": "Australia"}
+_INTL_RE = {c: [re.compile(r"(?<![a-z])" + k + r"(?![a-z])") if "\\" not in k else re.compile(k)
+                for k in keys] for c, keys in INTL_COUNTRIES.items()}
+
+
+def intl_countries(job):
+    """Target non-US countries this job is located in (may be several)."""
+    found = []
+    code = (job.get("country") or "").strip()
+    name = ISO_TO_COUNTRY.get(code.upper()) or next((c for c in INTL_COUNTRIES if c.lower() == code.lower()), None)
+    if name:
+        found.append(name)
+    loc = (job.get("location") or "").lower()
+    for country, pats in _INTL_RE.items():
+        if country not in found and any(p.search(loc) for p in pats):
+            if country == "Europe (region)" and found:
+                continue
+            found.append(country)
+    # ', ON' / ', BC' style Canadian provinces
+    if "Canada" not in found and re.search(r",\s*(ON|BC|QC|AB|NS|MB)\b", job.get("location") or ""):
+        found.append("Canada")
+    return found
