@@ -1,4 +1,20 @@
 {
+ "https://job-boards.greenhouse.io/mercury/jobs/6273729004": {
+  "ats": "greenhouse",
+  "company": "Mercury",
+  "countries": [
+   "Canada"
+  ],
+  "date_source": "first_published",
+  "first_seen": "2026-12-15T08:08:07Z",
+  "h1b_design_filings": 1,
+  "h1b_filings": 8,
+  "location": "San Francisco, CA, New York, NY, Portland, OR, or Remote within Canada or United States",
+  "match": "core",
+  "posted": "2026-12-11T16:21:52Z",
+  "title": "Senior Product Designer - Personal Banking",
+  "us": false
+ },
  "https://jobs.ashbyhq.com/harvey/93268ee0-0192-45e2-aa68-e2eccd9f8459": {
   "ats": "ashby",
   "company": "Harvey",

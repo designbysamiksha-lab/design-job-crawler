@@ -1,8 +1,8 @@
 {
- "boards_checked": 238,
+ "boards_checked": 264,
  "boards_failed": 0,
- "boards_tracked": 238,
- "generated_at": "2026-12-15T07:54:50Z",
+ "boards_tracked": 264,
+ "generated_at": "2026-12-15T08:08:07Z",
  "roles": [
   {
    "ats": "ashby",
@@ -12,6 +12,7 @@
    "h1b_design_filings": 4,
    "h1b_filings": 89,
    "location": "San Francisco",
+   "match": "core",
    "posted": "2026-12-15T01:24:25Z",
    "sponsorship": "H-1B sponsor (89 filings, 4 design)",
    "title": "Compensation Design & Analytics Lead",
@@ -25,6 +26,7 @@
    "h1b_design_filings": 0,
    "h1b_filings": 7,
    "location": "San Francisco",
+   "match": "core",
    "posted": "2026-12-14T23:38:26Z",
    "sponsorship": "H-1B sponsor (7 filings, none for design)",
    "title": "Senior Product Designer",
@@ -38,6 +40,7 @@
    "h1b_design_filings": 0,
    "h1b_filings": 7,
    "location": "New York",
+   "match": "core",
    "posted": "2026-12-14T23:25:20Z",
    "sponsorship": "H-1B sponsor (7 filings, none for design)",
    "title": "Senior Product Designer",
