@@ -1,12 +1,15 @@
 # New international design roles (first seen in the last 30 hours)
-Updated 2026-12-15T13:49:53Z. 326 of 351 boards checked. 13 roles.
+Updated 2026-12-16T07:02:21Z. 327 of 351 boards checked. 16 roles.
 
 | Fit | Company | Title | Match | Countries | Location | Posted | Sponsorship | Link |
 |---|---|---|---|---|---|---|---|---|
 | 77 | Woven by Toyota | UX/UI Designer, Mobility City Development | core | Japan | Tokyo | 2026-12-14 | no public sponsor list for this country; check the posting for visa or relocation support | https://jobs.lever.co/woven-by-toyota/15f963cc-01ef-4d41-921d-588050456599 |
+| 59 | QUANTUM TECHNOLOGIES, INC. | Digital Designer | core | United Kingdom | London | 2026-12-15 | UK licensed sponsor | https://jobs.ashbyhq.com/quantum/6ab9161e-e17e-46b9-9d77-da9629aced95 |
 | 53 | Grab | Senior Product Designer, Business & Transaction Platform | core | Singapore | Singapore, sg | 2026-12-15 | no public sponsor list for this country; check the posting for visa or relocation support | https://jobs.smartrecruiters.com/grab/744000167081369 |
 | 45 | Seequent | Product Designer | core | New Zealand | Christchurch, New Zealand | 2026-12-08 | no public sponsor list for this country; check the posting for visa or relocation support | https://bentleysystems.wd5.myworkdayjobs.com/en-US/seequent/job/Christchurch-New-Zealand/Product-Designer_R32 |
 | 45 | Microsoft | Product Designer, AI Experience | core | Japan | Japan, Tokyo-to, Tokyo | 2026-12-14 | no public sponsor list for this country; check the posting for visa or relocation support | https://apply.careers.microsoft.com/careers/job/1970393557138161 |
+| 45 | Canva | Design Lead Content Creative Education | core | Australia | Sydney, NSW, au (Remote) | 2026-12-16 | no public sponsor list for this country; check the posting for visa or relocation support | https://jobs.smartrecruiters.com/canva/6000000001653938 |
+| 39 | QUANTUM TECHNOLOGIES, INC. | Graduate Digital Designer | core | United Kingdom | London | 2026-12-15 | UK licensed sponsor | https://jobs.ashbyhq.com/quantum/54da54ab-7083-4d99-9aca-07c98d2ad068 |
 | 26 | Rocket Lab | Vehicle Design Engineer | core | New Zealand | Auckland, NZ | 2026-12-08 | no public sponsor list for this country; check the posting for visa or relocation support | https://job-boards.greenhouse.io/rocketlab/jobs/8201811003 |
 |  | Doctolib | Senior Visual Product Designer (x/f/m) | core | France | Paris | 2026-12-08 | no public sponsor list for this country; check the posting for visa or relocation support | https://jobs.ashbyhq.com/doctolib/6ccde7c5-1d9d-4752-b118-03c9230e15c0 |
 |  | Faire | Senior Product Engineer - Growth | adjacent: adjacent title (product engineer) | Canada | Kitchener-Waterloo, ON; Toronto, ON | 2026-12-08 | no public sponsor list for this country; check the posting for visa or relocation support | https://boards.greenhouse.io/faire/jobs/8976175002?gh_jid=8976175002 |

@@ -1,8 +1,8 @@
 {
- "boards_checked": 326,
- "boards_failed": 5,
+ "boards_checked": 327,
+ "boards_failed": 4,
  "boards_tracked": 351,
- "generated_at": "2026-12-15T13:47:51Z",
+ "generated_at": "2026-12-16T06:58:45Z",
  "roles": [
   {
    "ats": "lever",
@@ -34,6 +34,32 @@
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
    "title": "UX/UI Designer, Mobility City Development",
    "url": "https://jobs.lever.co/woven-by-toyota/15f963cc-01ef-4d41-921d-588050456599",
+   "us": false
+  },
+  {
+   "ats": "ashby",
+   "big_tech": false,
+   "company": "QUANTUM TECHNOLOGIES, INC.",
+   "countries": [
+    "United Kingdom"
+   ],
+   "date_source": "publishedAt",
+   "first_seen": "2026-12-16T06:58:45Z",
+   "fit": 59,
+   "h1b_design_filings": 1,
+   "h1b_filings": 16,
+   "india": false,
+   "keyword_hits": [
+    "health",
+    "ai",
+    "figma"
+   ],
+   "location": "London",
+   "match": "core",
+   "posted": "2026-12-15T14:17:03Z",
+   "sponsorship": "UK licensed sponsor",
+   "title": "Digital Designer",
+   "url": "https://jobs.ashbyhq.com/quantum/6ab9161e-e17e-46b9-9d77-da9629aced95",
    "us": false
   },
   {
@@ -101,6 +127,55 @@
    "title": "Product Designer, AI Experience",
    "url": "https://apply.careers.microsoft.com/careers/job/1970393557138161",
    "us": false
+  },
+  {
+   "ats": "smartrecruiters",
+   "big_tech": false,
+   "company": "Canva",
+   "countries": [
+    "Australia"
+   ],
+   "date_source": "releasedDate",
+   "first_seen": "2026-12-16T06:58:45Z",
+   "fit": 45,
+   "h1b_design_filings": 0,
+   "h1b_filings": 7,
+   "india": false,
+   "keyword_hits": [],
+   "location": "Sydney, NSW, au (Remote)",
+   "match": "core",
+   "posted": "2026-12-16T02:30:17Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Design Lead Content Creative Education",
+   "url": "https://jobs.smartrecruiters.com/canva/6000000001653938",
+   "us": false
+  },
+  {
+   "ats": "ashby",
+   "big_tech": false,
+   "company": "QUANTUM TECHNOLOGIES, INC.",
+   "countries": [
+    "United Kingdom"
+   ],
+   "date_source": "publishedAt",
+   "first_seen": "2026-12-16T06:58:45Z",
+   "fit": 39,
+   "h1b_design_filings": 1,
+   "h1b_filings": 16,
+   "india": false,
+   "keyword_hits": [
+    "health",
+    "ai",
+    "figma"
+   ],
+   "location": "London",
+   "match": "core",
+   "posted": "2026-12-15T14:38:08Z",
+   "sponsorship": "UK licensed sponsor",
+   "title": "Graduate Digital Designer",
+   "url": "https://jobs.ashbyhq.com/quantum/54da54ab-7083-4d99-9aca-07c98d2ad068",
+   "us": false,
+   "years_min": 1
   },
   {
    "ats": "greenhouse",

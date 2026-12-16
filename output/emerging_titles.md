@@ -11,3 +11,4 @@ New = first seen in the last 14 days.
 | creative technologist | 1 | new | Whop Inc. | adjacent title (creative technologist) | https://jobs.ashbyhq.com/whop/c1981843-a081-470c-b2c7-d03a8bdd6eee |
 | senior security engineer | 1 | new | Microsoft | adjacent title (ai experience) | https://apply.careers.microsoft.com/careers/job/1970393557045475 |
 | social media content strategist | 1 | new | Replit | adjacent title (content strategist) | https://jobs.ashbyhq.com/replit/28a86e74-7c8e-48e5-971f-2aaac6a2e420 |
+| senior content strategist | 1 | new | Hinge Health | adjacent title (content strategist) | https://jobs.ashbyhq.com/hinge-health/588b9415-6326-43d1-a08c-65eaad2844ef |
