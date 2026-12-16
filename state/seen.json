@@ -163,6 +163,24 @@
   "title": "Service Designer Analyst",
   "us": true
  },
+ "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Toronto-40-King-St-W-Corp/Product-Designer_R00380529-1": {
+  "ats": "workday",
+  "big_tech": false,
+  "company": "Accenture",
+  "countries": [],
+  "date_source": "postedOn (relative)",
+  "first_seen": "2026-12-16T18:57:09Z",
+  "fit": 45,
+  "h1b_design_filings": 2,
+  "h1b_filings": 878,
+  "india": false,
+  "keyword_hits": [],
+  "location": "",
+  "match": "core",
+  "posted": "2026-12-15T18:58:52Z",
+  "title": "Product Designer",
+  "us": true
+ },
  "https://adobe.wd5.myworkdayjobs.com/en-US/external_experienced/job/San-Jose/Executive-Assistant-to-the-SVP--Research--Technology---Design_R173924": {
   "ats": "workday",
   "big_tech": true,
@@ -694,6 +712,26 @@
   "title": "Product Designer, AI Experience",
   "us": false
  },
+ "https://apply.careers.microsoft.com/careers/job/1970393557138952": {
+  "ats": "eightfold",
+  "big_tech": true,
+  "company": "Microsoft",
+  "countries": [],
+  "date_source": "postedTs",
+  "first_seen": "2026-12-16T18:57:09Z",
+  "fit": 45,
+  "h1b_design_filings": 232,
+  "h1b_filings": 3222,
+  "india": true,
+  "india_city": "Hyderabad",
+  "india_tier": 3,
+  "keyword_hits": [],
+  "location": "India, Telangana, Hyderabad",
+  "match": "adjacent: adjacent title (product engineer)",
+  "posted": "2026-12-16T07:40:22Z",
+  "title": "Azure AI Platform- Embedded Product Engineer",
+  "us": false
+ },
  "https://apply.careers.microsoft.com/careers/job/1970393557138986": {
   "ats": "eightfold",
   "big_tech": true,
@@ -1085,6 +1123,37 @@
   "title": "Senior Product Designer",
   "us": false
  },
+ "https://jobs.ashbyhq.com/doctolib/1dee3cce-d2c0-404c-a190-2b98aafd964c": {
+  "ats": "ashby",
+  "big_tech": false,
+  "company": "Doctolib",
+  "countries": [
+   "France"
+  ],
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-16T18:57:09Z",
+  "fit": 88,
+  "h1b_design_filings": 0,
+  "h1b_filings": 0,
+  "india": false,
+  "keyword_hits": [
+   "healthcare",
+   "health",
+   "medical",
+   "patient",
+   "ai",
+   "design system",
+   "prototyp",
+   "fintech",
+   "b2b",
+   "enterprise"
+  ],
+  "location": "Paris",
+  "match": "core",
+  "posted": "2026-12-16T10:53:12Z",
+  "title": "Senior Visual Product Designer (x/f/m)",
+  "us": false
+ },
  "https://jobs.ashbyhq.com/doctolib/6ccde7c5-1d9d-4752-b118-03c9230e15c0": {
   "ats": "ashby",
   "company": "Doctolib",
@@ -1395,6 +1464,26 @@
   "title": "Senior Power electronics design engineer",
   "us": false
  },
+ "https://jobs.smartrecruiters.com/BoschGroup/744000167435188": {
+  "ats": "smartrecruiters",
+  "big_tech": false,
+  "company": "Bosch",
+  "countries": [],
+  "date_source": "releasedDate",
+  "first_seen": "2026-12-16T18:57:09Z",
+  "fit": 45,
+  "h1b_design_filings": 0,
+  "h1b_filings": 1,
+  "india": true,
+  "india_city": "Bangalore",
+  "india_tier": 1,
+  "keyword_hits": [],
+  "location": "bengaluru, in",
+  "match": "core",
+  "posted": "2026-12-16T13:50:42Z",
+  "title": "Mech Design Engineer (Specialist)- Machine Building, Station Design & Industrial Conveyors",
+  "us": false
+ },
  "https://jobs.smartrecruiters.com/canva/6000000001653938": {
   "ats": "smartrecruiters",
   "big_tech": false,
@@ -1413,6 +1502,26 @@
   "match": "core",
   "posted": "2026-12-16T02:30:17Z",
   "title": "Design Lead Content Creative Education",
+  "us": false
+ },
+ "https://jobs.smartrecruiters.com/deliveryhero/744000167419629": {
+  "ats": "smartrecruiters",
+  "big_tech": false,
+  "company": "Delivery Hero",
+  "countries": [
+   "Spain"
+  ],
+  "date_source": "releasedDate",
+  "first_seen": "2026-12-16T18:57:09Z",
+  "fit": 45,
+  "h1b_design_filings": 0,
+  "h1b_filings": 0,
+  "india": false,
+  "keyword_hits": [],
+  "location": "Barcelona, es",
+  "match": "core",
+  "posted": "2026-12-16T12:24:26Z",
+  "title": "Motion Designer",
   "us": false
  },
  "https://jobs.smartrecruiters.com/grab/744000167081369": {

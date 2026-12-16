@@ -1,4 +1,12 @@
 {
+ "azure ai platform- embedded product engineer": {
+  "company": "Microsoft",
+  "count": 1,
+  "example": "https://apply.careers.microsoft.com/careers/job/1970393557138952",
+  "first_seen": "2026-12-16T18:57:09Z",
+  "last_seen": "2026-12-16T18:57:09Z",
+  "reason": "adjacent title (product engineer)"
+ },
  "content strategist": {
   "company": "Figma",
   "count": 1,
@@ -12,7 +20,7 @@
   "count": 1,
   "example": "https://job-boards.greenhouse.io/anthropic/jobs/5503175008",
   "first_seen": "2026-12-15T08:10:23Z",
-  "last_seen": "2026-12-16T06:58:45Z",
+  "last_seen": "2026-12-16T18:57:09Z",
   "reason": "description mentions design system, figma, prototyp, usability, wireframe"
  },
  "creative technologist": {
@@ -28,7 +36,7 @@
   "count": 1,
   "example": "https://jobs.ashbyhq.com/hinge-health/588b9415-6326-43d1-a08c-65eaad2844ef",
   "first_seen": "2026-12-16T06:58:45Z",
-  "last_seen": "2026-12-16T06:58:45Z",
+  "last_seen": "2026-12-16T18:57:09Z",
   "reason": "adjacent title (content strategist)"
  },
  "senior product engineer": {
@@ -52,7 +60,7 @@
   "count": 1,
   "example": "https://jobs.ashbyhq.com/replit/28a86e74-7c8e-48e5-971f-2aaac6a2e420",
   "first_seen": "2026-12-15T08:10:23Z",
-  "last_seen": "2026-12-16T06:58:45Z",
+  "last_seen": "2026-12-16T18:57:09Z",
   "reason": "adjacent title (content strategist)"
  },
  "user experience engineer": {
