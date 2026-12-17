@@ -1336,6 +1336,32 @@
   "posted": "2026-12-15T01:24:25Z",
   "title": "Compensation Design & Analytics Lead"
  },
+ "https://jobs.ashbyhq.com/openai/760746bd-8d4c-4972-9b59-4beefae05c8c": {
+  "ats": "ashby",
+  "big_tech": true,
+  "company": "OpenAI",
+  "countries": [],
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-17T16:34:40Z",
+  "fit": 71,
+  "h1b_design_filings": 4,
+  "h1b_filings": 89,
+  "india": false,
+  "keyword_hits": [
+   "ai",
+   "artificial intelligence",
+   "usability",
+   "prototyp",
+   "accessibility",
+   "hardware",
+   "voice"
+  ],
+  "location": "San Francisco",
+  "match": "core",
+  "posted": "2026-12-16T18:34:51Z",
+  "title": "Product Design Lead",
+  "us": true
+ },
  "https://jobs.ashbyhq.com/quantum/54da54ab-7083-4d99-9aca-07c98d2ad068": {
   "ats": "ashby",
   "big_tech": false,
@@ -1398,6 +1424,33 @@
   "posted": "2026-12-09T19:27:09Z",
   "title": "Social Media Content Strategist - IG (Contract)",
   "us": true
+ },
+ "https://jobs.ashbyhq.com/wealthsimple/d7faccd9-76a6-4b22-85c0-bb5d522fd7f2": {
+  "ats": "ashby",
+  "big_tech": false,
+  "company": "Wealthsimple",
+  "countries": [
+   "Canada"
+  ],
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-17T16:34:40Z",
+  "fit": 68,
+  "h1b_design_filings": 0,
+  "h1b_filings": 0,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "ai",
+   "artificial intelligence",
+   "design system",
+   "figma",
+   "accessibility"
+  ],
+  "location": "Remote (Canada)",
+  "match": "core",
+  "posted": "2026-12-17T14:49:18Z",
+  "title": "Graphic & Motion Designer, Growth",
+  "us": false
  },
  "https://jobs.ashbyhq.com/whop/c1981843-a081-470c-b2c7-d03a8bdd6eee": {
   "ats": "ashby",
@@ -1559,6 +1612,26 @@
   "match": "core",
   "posted": "2026-12-16T13:50:42Z",
   "title": "Mech Design Engineer (Specialist)- Machine Building, Station Design & Industrial Conveyors",
+  "us": false
+ },
+ "https://jobs.smartrecruiters.com/BoschGroup/744000167630889": {
+  "ats": "smartrecruiters",
+  "big_tech": false,
+  "company": "Bosch",
+  "countries": [
+   "Austria"
+  ],
+  "date_source": "releasedDate",
+  "first_seen": "2026-12-17T16:34:40Z",
+  "fit": 45,
+  "h1b_design_filings": 0,
+  "h1b_filings": 1,
+  "india": false,
+  "keyword_hits": [],
+  "location": "Wien, Wien, at",
+  "match": "core",
+  "posted": "2026-12-17T09:55:55Z",
+  "title": "Praktikum UX/UI Design (w/m/div.)",
   "us": false
  },
  "https://jobs.smartrecruiters.com/canva/6000000001653938": {

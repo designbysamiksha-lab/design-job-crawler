@@ -1,8 +1,8 @@
 {
- "boards_checked": 328,
- "boards_failed": 3,
+ "boards_checked": 326,
+ "boards_failed": 5,
  "boards_tracked": 351,
- "generated_at": "2026-12-17T08:27:17Z",
+ "generated_at": "2026-12-17T16:34:40Z",
  "roles": [
   {
    "ats": "ashby",
@@ -70,49 +70,30 @@
   {
    "ats": "ashby",
    "big_tech": false,
-   "company": "QUANTUM TECHNOLOGIES, INC.",
+   "company": "Wealthsimple",
    "countries": [
-    "United Kingdom"
+    "Canada"
    ],
    "date_source": "publishedAt",
-   "first_seen": "2026-12-16T06:58:45Z",
-   "fit": 59,
-   "h1b_design_filings": 1,
-   "h1b_filings": 16,
+   "first_seen": "2026-12-17T16:34:40Z",
+   "fit": 68,
+   "h1b_design_filings": 0,
+   "h1b_filings": 0,
    "india": false,
    "keyword_hits": [
     "health",
     "ai",
-    "figma"
+    "artificial intelligence",
+    "design system",
+    "figma",
+    "accessibility"
    ],
-   "location": "London",
+   "location": "Remote (Canada)",
    "match": "core",
-   "posted": "2026-12-15T14:17:03Z",
-   "sponsorship": "UK licensed sponsor",
-   "title": "Digital Designer",
-   "url": "https://jobs.ashbyhq.com/quantum/6ab9161e-e17e-46b9-9d77-da9629aced95",
-   "us": false
-  },
-  {
-   "ats": "smartrecruiters",
-   "big_tech": false,
-   "company": "Canva",
-   "countries": [
-    "Australia"
-   ],
-   "date_source": "releasedDate",
-   "first_seen": "2026-12-16T06:58:45Z",
-   "fit": 45,
-   "h1b_design_filings": 0,
-   "h1b_filings": 7,
-   "india": false,
-   "keyword_hits": [],
-   "location": "Sydney, NSW, au (Remote)",
-   "match": "core",
-   "posted": "2026-12-16T02:30:17Z",
+   "posted": "2026-12-17T14:49:18Z",
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Design Lead Content Creative Education",
-   "url": "https://jobs.smartrecruiters.com/canva/6000000001653938",
+   "title": "Graphic & Motion Designer, Growth",
+   "url": "https://jobs.ashbyhq.com/wealthsimple/d7faccd9-76a6-4b22-85c0-bb5d522fd7f2",
    "us": false
   },
   {
@@ -138,31 +119,26 @@
    "us": false
   },
   {
-   "ats": "ashby",
+   "ats": "smartrecruiters",
    "big_tech": false,
-   "company": "QUANTUM TECHNOLOGIES, INC.",
+   "company": "Bosch",
    "countries": [
-    "United Kingdom"
+    "Austria"
    ],
-   "date_source": "publishedAt",
-   "first_seen": "2026-12-16T06:58:45Z",
-   "fit": 39,
-   "h1b_design_filings": 1,
-   "h1b_filings": 16,
+   "date_source": "releasedDate",
+   "first_seen": "2026-12-17T16:34:40Z",
+   "fit": 45,
+   "h1b_design_filings": 0,
+   "h1b_filings": 1,
    "india": false,
-   "keyword_hits": [
-    "health",
-    "ai",
-    "figma"
-   ],
-   "location": "London",
+   "keyword_hits": [],
+   "location": "Wien, Wien, at",
    "match": "core",
-   "posted": "2026-12-15T14:38:08Z",
-   "sponsorship": "UK licensed sponsor",
-   "title": "Graduate Digital Designer",
-   "url": "https://jobs.ashbyhq.com/quantum/54da54ab-7083-4d99-9aca-07c98d2ad068",
-   "us": false,
-   "years_min": 1
+   "posted": "2026-12-17T09:55:55Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Praktikum UX/UI Design (w/m/div.)",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167630889",
+   "us": false
   }
  ],
  "window_hours": 30

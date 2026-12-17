@@ -1,20 +1,12 @@
 # New US design roles (first seen in the last 30 hours)
-Updated 2026-12-17T08:29:16Z. 328 of 351 boards checked. 15 roles.
+Updated 2026-12-17T16:36:49Z. 326 of 351 boards checked. 7 roles.
 
 | Fit | Company | Title | Match | Location | Posted | Sponsorship | Link |
 |---|---|---|---|---|---|---|---|
-| 92 | Hinge Health | Senior Content Strategist | adjacent: adjacent title (content strategist) | San Francisco-HQ | 2026-12-15 | H-1B sponsor (13 filings, none for design) | https://jobs.ashbyhq.com/hinge-health/588b9415-6326-43d1-a08c-65eaad2844ef |
 | 90 | Amazon | Product Designer, Alexa Tablet, Alexa Tablet | core | Seattle, Washington, USA | 2026-12-16 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10630297/product-designer-alexa-tablet-alexa-tablet |
-| 88 | Amazon | Sr. Product Designer - AI/ML, AWS Quick  | core | Seattle, Washington, USA | 2026-12-15 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10626352/sr-product-designer-ai-ml-aws-quick |
 | 88 | Salesforce | Senior Marketing Designer | core | California - Remote | 2026-12-15 | H-1B sponsor (769 filings, 18 design) | https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---Remote/Senior-Marketing-Designer_JR370382 |
 | 86 | Hebbia | Senior Brand Designer | core | NYC | 2026-12-16 | H-1B sponsor (2 filings, none for design) | https://jobs.ashbyhq.com/hebbia-ai/ae376a25-f0a6-4d33-9932-a04a612b8cc5 |
-| 85 | Amazon | Sr Product Designer, Talent Solutions  | core | Arlington, Virginia, USA | 2026-12-10 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10624817/sr-product-designer-talent-solutions |
 | 82 | Salesforce | Senior Motion Designer | core | California - San Francisco / California - Remote | 2026-12-16 | H-1B sponsor (769 filings, 18 design) | https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---San-Francisco/Senior-Motion-Designer_JR370384 |
-| 80 | IDEO LLC | Business Design Lead | core | Chicago, IL; San Francisco, CA | 2026-12-15 | H-1B sponsor (5 filings, 5 design) | https://job-boards.greenhouse.io/ideo/jobs/8490050 |
-| 71 | Amazon | UX Researcher, AWS Experience Analytics (EXA) | core | Arlington, Virginia, USA | 2026-12-15 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10622896/ux-researcher-aws-experience-analytics-exa |
-| 53 | Pinterest (contract) | Product Designer III (Contract) | core | San Francisco, California  (Remote) | 2026-12-15 | Contract role through a staffing supplier (the supplier is the employer): only W-2 and 6+ months; ask the length and whether the supplier uses E-Verify | https://directsource.magnitglobal.com/us/pinterest/jobs/126603-product-designer-iii-contract-san-francisco-california |
-| 53 | PayPal | Sr Experience Designer | core | New York City, New York, United States of America | 2026-12-15 | H-1B sponsor (420 filings, 5 design) | https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/New-York-City-New-York-United-States-of-America/Sr-Experience-Designer_R0139264 |
-| 53 | PayPal | Sr Experience Designer | core | San Jose, California, United States of America | 2026-12-15 | H-1B sponsor (420 filings, 5 design) | https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/San-Jose-California-United-States-of-America/Sr-Experience-Designer_R0139675 |
-| 53 | Microsoft | Senior Product Designer | core | United States, Washington, Redmond / United States, California, Mountain View | 2026-12-15 | H-1B sponsor (3222 filings, 232 design) | https://apply.careers.microsoft.com/careers/job/1970393557138986 |
+| 71 | OpenAI | Product Design Lead | core | San Francisco | 2026-12-16 | H-1B sponsor (89 filings, 4 design) | https://jobs.ashbyhq.com/openai/760746bd-8d4c-4972-9b59-4beefae05c8c |
 | 53 | Apple (contract) | Senior Designer, Design (Retail) | core | Sunnyvale, California  (Remote) | 2026-12-16 | Contract role through a staffing supplier (the supplier is the employer): only W-2 and 6+ months; ask the length and whether the supplier uses E-Verify | https://applecontingentworkforce.willhire.co/jobs/127287-senior-designer-design-retail-sunnyvale-california |
 | 45 | Accenture | Product Designer | core |  | 2026-12-15 | H-1B sponsor (878 filings, 2 design) | https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Toronto-40-King-St-W-Corp/Product-Designer_R00380529-1 |
