@@ -655,6 +655,25 @@
   "title": "UX Designer",
   "us": true
  },
+ "https://applecontingentworkforce.willhire.co/jobs/127287-senior-designer-design-retail-sunnyvale-california": {
+  "ats": "willhire",
+  "big_tech": true,
+  "company": "Apple (contract)",
+  "contract": true,
+  "countries": [],
+  "date_source": "portal (relative)",
+  "first_seen": "2026-12-17T01:25:14Z",
+  "fit": 53,
+  "h1b_design_filings": 102,
+  "h1b_filings": 3117,
+  "india": false,
+  "keyword_hits": [],
+  "location": "Sunnyvale, California  (Remote)",
+  "match": "core",
+  "posted": "2026-12-16T01:25:35Z",
+  "title": "Senior Designer, Design (Retail)",
+  "us": true
+ },
  "https://applecontingentworkforce.willhire.co/jobs/95265-production-designer-screens-design-systems-hybrid-on-site-sunnyvale-california": {
   "ats": "willhire",
   "big_tech": true,
@@ -1191,6 +1210,33 @@
   "location": "San Francisco",
   "posted": "2026-12-14T23:38:26Z",
   "title": "Senior Product Designer"
+ },
+ "https://jobs.ashbyhq.com/hebbia-ai/ae376a25-f0a6-4d33-9932-a04a612b8cc5": {
+  "ats": "ashby",
+  "big_tech": false,
+  "company": "Hebbia",
+  "countries": [],
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-17T01:25:14Z",
+  "fit": 86,
+  "h1b_design_filings": 0,
+  "h1b_filings": 2,
+  "india": false,
+  "keyword_hits": [
+   "medical",
+   "ai",
+   "figma",
+   "b2b",
+   "enterprise",
+   "startup"
+  ],
+  "location": "NYC",
+  "match": "core",
+  "posted": "2026-12-16T20:11:30Z",
+  "salary_usd": "140,000-165,000",
+  "title": "Senior Brand Designer",
+  "us": true,
+  "years_min": 5
  },
  "https://jobs.ashbyhq.com/hinge-health/588b9415-6326-43d1-a08c-65eaad2844ef": {
   "ats": "ashby",
@@ -2101,6 +2147,38 @@
   "title": "Product Designer",
   "us": true,
   "years_min": 1
+ },
+ "https://www.amazon.jobs/en/jobs/10630297/product-designer-alexa-tablet-alexa-tablet": {
+  "ats": "amazon",
+  "big_tech": true,
+  "company": "Amazon",
+  "countries": [],
+  "date_source": "posted_date",
+  "first_seen": "2026-12-17T01:25:14Z",
+  "fit": 90,
+  "h1b_design_filings": 0,
+  "h1b_filings": 2,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "medical",
+   "ai",
+   "generative",
+   "conversational",
+   "design system",
+   "prototyp",
+   "payments",
+   "interaction design",
+   "information architecture",
+   "workplace",
+   "hardware"
+  ],
+  "location": "Seattle, Washington, USA",
+  "match": "core",
+  "posted": "2026-12-16T00:00:00Z",
+  "title": "Product Designer, Alexa Tablet, Alexa Tablet",
+  "us": true,
+  "years_min": 3
  },
  "https://www.okta.com/company/careers/job-listing/?gh_jid=8468181": {
   "ats": "greenhouse",
