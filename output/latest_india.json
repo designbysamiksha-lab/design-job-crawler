@@ -1,8 +1,8 @@
 {
- "boards_checked": 326,
- "boards_failed": 5,
+ "boards_checked": 328,
+ "boards_failed": 3,
  "boards_tracked": 351,
- "generated_at": "2026-12-17T01:25:14Z",
+ "generated_at": "2026-12-17T08:27:17Z",
  "roles": [
   {
    "ats": "eightfold",
@@ -123,6 +123,39 @@
    "sponsorship": "Indian citizen, no visa needed",
    "title": "Senior Product Designer",
    "url": "https://jobs.ashbyhq.com/ServiceTitan/5fb6ff81-6623-477d-ade4-427c10483fc7",
+   "us": false
+  },
+  {
+   "ats": "ashby",
+   "big_tech": false,
+   "company": "ServiceTitan, Inc.",
+   "countries": [],
+   "date_source": "publishedAt",
+   "first_seen": "2026-12-17T08:27:17Z",
+   "fit": 80,
+   "h1b_design_filings": 1,
+   "h1b_filings": 22,
+   "india": true,
+   "india_city": "Bangalore",
+   "india_tier": 1,
+   "keyword_hits": [
+    "medical",
+    "ai",
+    "design system",
+    "user research",
+    "prototyp",
+    "b2b",
+    "saas",
+    "enterprise",
+    "accessibility",
+    "mobile"
+   ],
+   "location": "Bangalore (EcoWorld)",
+   "match": "adjacent: description mentions design system, prototyp, user research",
+   "posted": "2026-12-17T06:57:35Z",
+   "sponsorship": "Indian citizen, no visa needed",
+   "title": "Product - IC",
+   "url": "https://jobs.ashbyhq.com/ServiceTitan/a64dba70-5615-4701-947b-99e141de959f",
    "us": false
   },
   {

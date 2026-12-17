@@ -1,8 +1,8 @@
 {
- "boards_checked": 326,
- "boards_failed": 5,
+ "boards_checked": 328,
+ "boards_failed": 3,
  "boards_tracked": 351,
- "generated_at": "2026-12-17T01:25:14Z",
+ "generated_at": "2026-12-17T08:27:17Z",
  "roles": [
   {
    "ats": "ashby",
@@ -35,6 +35,36 @@
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
    "title": "Senior Visual Product Designer (x/f/m)",
    "url": "https://jobs.ashbyhq.com/doctolib/1dee3cce-d2c0-404c-a190-2b98aafd964c",
+   "us": false
+  },
+  {
+   "ats": "workday",
+   "big_tech": true,
+   "company": "Salesforce",
+   "countries": [
+    "United Kingdom"
+   ],
+   "date_source": "startDate",
+   "first_seen": "2026-12-17T08:27:17Z",
+   "fit": 71,
+   "h1b_design_filings": 18,
+   "h1b_filings": 769,
+   "india": false,
+   "keyword_hits": [
+    "ai",
+    "artificial intelligence",
+    "prototyp",
+    "figma",
+    "mobile",
+    "interaction design",
+    "workplace"
+   ],
+   "location": "United Kingdom - London",
+   "match": "core",
+   "posted": "2026-12-16T00:00:00Z",
+   "sponsorship": "UK licensed sponsor",
+   "title": "User Interface/User Experience Lead",
+   "url": "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/United-Kingdom---London/User-Interface-User-Experience-Lead_JR372549",
    "us": false
   },
   {

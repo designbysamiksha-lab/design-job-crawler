@@ -13,3 +13,4 @@ New = first seen in the last 14 days.
 | senior content strategist | 1 | new | Hinge Health | adjacent title (content strategist) | https://jobs.ashbyhq.com/hinge-health/588b9415-6326-43d1-a08c-65eaad2844ef |
 | senior security engineer | 1 | new | Microsoft | adjacent title (ai experience) | https://apply.careers.microsoft.com/careers/job/1970393557045475 |
 | social media content strategist | 1 | new | Replit | adjacent title (content strategist) | https://jobs.ashbyhq.com/replit/28a86e74-7c8e-48e5-971f-2aaac6a2e420 |
+| product | 1 | new | ServiceTitan, Inc. | description mentions design system, prototyp, user research | https://jobs.ashbyhq.com/ServiceTitan/a64dba70-5615-4701-947b-99e141de959f |

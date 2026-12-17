@@ -1142,6 +1142,37 @@
   "title": "Senior Product Designer",
   "us": false
  },
+ "https://jobs.ashbyhq.com/ServiceTitan/a64dba70-5615-4701-947b-99e141de959f": {
+  "ats": "ashby",
+  "big_tech": false,
+  "company": "ServiceTitan, Inc.",
+  "countries": [],
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-17T08:27:17Z",
+  "fit": 80,
+  "h1b_design_filings": 1,
+  "h1b_filings": 22,
+  "india": true,
+  "india_city": "Bangalore",
+  "india_tier": 1,
+  "keyword_hits": [
+   "medical",
+   "ai",
+   "design system",
+   "user research",
+   "prototyp",
+   "b2b",
+   "saas",
+   "enterprise",
+   "accessibility",
+   "mobile"
+  ],
+  "location": "Bangalore (EcoWorld)",
+  "match": "adjacent: description mentions design system, prototyp, user research",
+  "posted": "2026-12-17T06:57:35Z",
+  "title": "Product - IC",
+  "us": false
+ },
  "https://jobs.ashbyhq.com/doctolib/1dee3cce-d2c0-404c-a190-2b98aafd964c": {
   "ats": "ashby",
   "big_tech": false,
@@ -1626,6 +1657,37 @@
   "title": "Sr Experience Designer",
   "us": true
  },
+ "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---Remote/Senior-Marketing-Designer_JR370382": {
+  "ats": "workday",
+  "big_tech": true,
+  "company": "Salesforce",
+  "countries": [],
+  "date_source": "startDate",
+  "first_seen": "2026-12-17T08:27:17Z",
+  "fit": 88,
+  "h1b_design_filings": 18,
+  "h1b_filings": 769,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "medical",
+   "ai",
+   "artificial intelligence",
+   "figma",
+   "b2b",
+   "saas",
+   "enterprise",
+   "data visualization",
+   "workplace"
+  ],
+  "location": "California - Remote",
+  "match": "core",
+  "posted": "2026-12-15T00:00:00Z",
+  "salary_usd": "117,400-177,600",
+  "title": "Senior Marketing Designer",
+  "us": true,
+  "years_min": 7
+ },
  "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---San-Francisco/Experience-Design-Architect--Experience-Strategy---Studio_JR368968": {
   "ats": "workday",
   "big_tech": true,
@@ -1718,6 +1780,34 @@
   "us": true,
   "years_min": 5
  },
+ "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---San-Francisco/Senior-Motion-Designer_JR370384": {
+  "ats": "workday",
+  "big_tech": true,
+  "company": "Salesforce",
+  "countries": [],
+  "date_source": "startDate",
+  "first_seen": "2026-12-17T08:27:17Z",
+  "fit": 82,
+  "h1b_design_filings": 18,
+  "h1b_filings": 769,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "medical",
+   "ai",
+   "artificial intelligence",
+   "figma",
+   "b2b",
+   "saas",
+   "workplace"
+  ],
+  "location": "California - San Francisco / California - Remote",
+  "match": "core",
+  "posted": "2026-12-16T00:00:00Z",
+  "title": "Senior Motion Designer",
+  "us": true,
+  "years_min": 7
+ },
  "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/India---Bangalore/User-Interface-User-Experience-Designer_JR363777": {
   "ats": "workday",
   "big_tech": true,
@@ -1783,6 +1873,34 @@
   "title": "Lead Product Designer",
   "us": true,
   "years_min": 5
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/United-Kingdom---London/User-Interface-User-Experience-Lead_JR372549": {
+  "ats": "workday",
+  "big_tech": true,
+  "company": "Salesforce",
+  "countries": [
+   "United Kingdom"
+  ],
+  "date_source": "startDate",
+  "first_seen": "2026-12-17T08:27:17Z",
+  "fit": 71,
+  "h1b_design_filings": 18,
+  "h1b_filings": 769,
+  "india": false,
+  "keyword_hits": [
+   "ai",
+   "artificial intelligence",
+   "prototyp",
+   "figma",
+   "mobile",
+   "interaction design",
+   "workplace"
+  ],
+  "location": "United Kingdom - London",
+  "match": "core",
+  "posted": "2026-12-16T00:00:00Z",
+  "title": "User Interface/User Experience Lead",
+  "us": false
  },
  "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Washington---Seattle/Lead-UX-Engineer--Design-Systems_JR370537-1": {
   "ats": "workday",
