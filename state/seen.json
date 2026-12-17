@@ -833,6 +833,54 @@
   "title": "Content Strategist",
   "us": true
  },
+ "https://boards.greenhouse.io/robinhood/jobs/8333782?t=gh_src=&gh_jid=8333782": {
+  "ats": "greenhouse",
+  "big_tech": false,
+  "company": "Robinhood Markets, Inc.",
+  "countries": [],
+  "date_source": "first_published",
+  "first_seen": "2026-12-17T22:05:02Z",
+  "fit": 80,
+  "h1b_design_filings": 5,
+  "h1b_filings": 93,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "ai",
+   "artificial intelligence",
+   "figma"
+  ],
+  "location": "Menlo Park, CA; New York, NY",
+  "match": "core",
+  "posted": "2026-12-17T18:20:42Z",
+  "title": "Senior Product Designer, Prediction Markets",
+  "us": true,
+  "years_min": 5
+ },
+ "https://boards.greenhouse.io/robinhood/jobs/8457021?t=gh_src=&gh_jid=8457021": {
+  "ats": "greenhouse",
+  "big_tech": false,
+  "company": "Robinhood Markets, Inc.",
+  "countries": [],
+  "date_source": "first_published",
+  "first_seen": "2026-12-17T22:05:02Z",
+  "fit": 73,
+  "h1b_design_filings": 5,
+  "h1b_filings": 93,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "ai",
+   "artificial intelligence",
+   "prototyp",
+   "zero to one"
+  ],
+  "location": "Menlo Park, CA; New York, NY",
+  "match": "core",
+  "posted": "2026-12-17T17:59:36Z",
+  "title": "Senior Product Designer, Trading",
+  "us": true
+ },
  "https://careers.toasttab.com/jobs?gh_jid=8433882": {
   "ats": "greenhouse",
   "company": "Toast, Inc.",
@@ -2055,6 +2103,32 @@
   "title": "Design Engineer, Design AI",
   "us": true
  },
+ "https://stripe.com/jobs/search?gh_jid=8485545": {
+  "ats": "greenhouse",
+  "big_tech": true,
+  "company": "Stripe",
+  "countries": [],
+  "date_source": "first_published",
+  "first_seen": "2026-12-17T22:05:02Z",
+  "fit": 78,
+  "h1b_design_filings": 1,
+  "h1b_filings": 99,
+  "india": false,
+  "keyword_hits": [
+   "design system",
+   "prototyp",
+   "payments",
+   "enterprise",
+   "dashboard",
+   "startup"
+  ],
+  "location": "United States",
+  "match": "core",
+  "posted": "2026-12-17T19:28:24Z",
+  "title": "Product Designer, Revenue",
+  "us": true,
+  "years_min": 6
+ },
  "https://syndigo.com/open-positions/?gh_jid=6281955004": {
   "ats": "greenhouse",
   "big_tech": false,
@@ -2370,6 +2444,37 @@
   "title": "Product Designer, Alexa Tablet, Alexa Tablet",
   "us": true,
   "years_min": 3
+ },
+ "https://www.amazon.jobs/en/jobs/10632068/product-designer-customer-service-design": {
+  "ats": "amazon",
+  "big_tech": true,
+  "company": "Amazon",
+  "countries": [],
+  "date_source": "posted_date",
+  "first_seen": "2026-12-17T22:05:02Z",
+  "fit": 80,
+  "h1b_design_filings": 0,
+  "h1b_filings": 2,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "medical",
+   "ai",
+   "design system",
+   "user research",
+   "usability",
+   "prototyp",
+   "figma",
+   "payments",
+   "accessibility",
+   "wcag",
+   "mobile"
+  ],
+  "location": "Austin, Texas, USA",
+  "match": "core",
+  "posted": "2026-12-17T00:00:00Z",
+  "title": "Product Designer, Customer Service Design",
+  "us": true
  },
  "https://www.okta.com/company/careers/job-listing/?gh_jid=8468181": {
   "ats": "greenhouse",

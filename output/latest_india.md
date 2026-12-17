@@ -1,5 +1,5 @@
 # New India design roles (first seen in the last 30 hours)
-Updated 2026-12-17T16:36:49Z. 326 of 351 boards checked. 3 roles.
+Updated 2026-12-17T22:07:04Z. 326 of 351 boards checked. 3 roles.
 
 | Fit | Company | Title | Match | Location | Posted | Sponsorship | Link |
 |---|---|---|---|---|---|---|---|
