@@ -1,42 +1,9 @@
 {
- "boards_checked": 326,
- "boards_failed": 5,
+ "boards_checked": 327,
+ "boards_failed": 4,
  "boards_tracked": 351,
- "generated_at": "2026-12-17T22:05:02Z",
+ "generated_at": "2026-12-18T01:29:28Z",
  "roles": [
-  {
-   "ats": "ashby",
-   "big_tech": false,
-   "company": "Doctolib",
-   "countries": [
-    "France"
-   ],
-   "date_source": "publishedAt",
-   "first_seen": "2026-12-16T18:57:09Z",
-   "fit": 88,
-   "h1b_design_filings": 0,
-   "h1b_filings": 0,
-   "india": false,
-   "keyword_hits": [
-    "healthcare",
-    "health",
-    "medical",
-    "patient",
-    "ai",
-    "design system",
-    "prototyp",
-    "fintech",
-    "b2b",
-    "enterprise"
-   ],
-   "location": "Paris",
-   "match": "core",
-   "posted": "2026-12-16T10:53:12Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Senior Visual Product Designer (x/f/m)",
-   "url": "https://jobs.ashbyhq.com/doctolib/1dee3cce-d2c0-404c-a190-2b98aafd964c",
-   "us": false
-  },
   {
    "ats": "workday",
    "big_tech": true,
@@ -94,28 +61,6 @@
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
    "title": "Graphic & Motion Designer, Growth",
    "url": "https://jobs.ashbyhq.com/wealthsimple/d7faccd9-76a6-4b22-85c0-bb5d522fd7f2",
-   "us": false
-  },
-  {
-   "ats": "smartrecruiters",
-   "big_tech": false,
-   "company": "Delivery Hero",
-   "countries": [
-    "Spain"
-   ],
-   "date_source": "releasedDate",
-   "first_seen": "2026-12-16T18:57:09Z",
-   "fit": 45,
-   "h1b_design_filings": 0,
-   "h1b_filings": 0,
-   "india": false,
-   "keyword_hits": [],
-   "location": "Barcelona, es",
-   "match": "core",
-   "posted": "2026-12-16T12:24:26Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Motion Designer",
-   "url": "https://jobs.smartrecruiters.com/deliveryhero/744000167419629",
    "us": false
   },
   {

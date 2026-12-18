@@ -674,6 +674,25 @@
   "title": "Senior Designer, Design (Retail)",
   "us": true
  },
+ "https://applecontingentworkforce.willhire.co/jobs/127510-designer-product-hardware-sunnyvale-california": {
+  "ats": "willhire",
+  "big_tech": true,
+  "company": "Apple (contract)",
+  "contract": true,
+  "countries": [],
+  "date_source": "portal (relative)",
+  "first_seen": "2026-12-18T01:29:28Z",
+  "fit": 45,
+  "h1b_design_filings": 102,
+  "h1b_filings": 3117,
+  "india": false,
+  "keyword_hits": [],
+  "location": "Sunnyvale, California  (Remote)",
+  "match": "core",
+  "posted": "2026-12-17T01:29:45Z",
+  "title": "Designer - Product Hardware",
+  "us": true
+ },
  "https://applecontingentworkforce.willhire.co/jobs/95265-production-designer-screens-design-systems-hybrid-on-site-sunnyvale-california": {
   "ats": "willhire",
   "big_tech": true,
@@ -769,6 +788,24 @@
   "title": "Senior Product Designer",
   "us": true
  },
+ "https://apply.careers.microsoft.com/careers/job/1970393557139944": {
+  "ats": "eightfold",
+  "big_tech": true,
+  "company": "Microsoft",
+  "countries": [],
+  "date_source": "postedTs",
+  "first_seen": "2026-12-18T01:29:28Z",
+  "fit": 53,
+  "h1b_design_filings": 232,
+  "h1b_filings": 3222,
+  "india": false,
+  "keyword_hits": [],
+  "location": "United States, Washington, Seattle / United States, California, Mountain View",
+  "match": "core",
+  "posted": "2026-12-17T22:34:46Z",
+  "title": "Senior Product Designer",
+  "us": true
+ },
  "https://bentleysystems.wd5.myworkdayjobs.com/en-US/seequent/job/Christchurch-New-Zealand/Product-Designer_R32": {
   "ats": "workday",
   "big_tech": false,
@@ -788,6 +825,31 @@
   "posted": "2026-12-08T09:39:28Z",
   "title": "Product Designer",
   "us": false
+ },
+ "https://boards.greenhouse.io/apptronik/jobs/6299611004?gh_jid=6299611004": {
+  "ats": "greenhouse",
+  "big_tech": false,
+  "company": "Apptronik",
+  "countries": [],
+  "date_source": "first_published",
+  "first_seen": "2026-12-18T01:29:28Z",
+  "fit": 83,
+  "h1b_design_filings": 0,
+  "h1b_filings": 7,
+  "india": false,
+  "keyword_hits": [
+   "healthcare",
+   "health",
+   "ai",
+   "physical",
+   "robot"
+  ],
+  "location": "Remote, US",
+  "match": "core",
+  "posted": "2026-12-18T01:23:17Z",
+  "title": "Senior PCBA Design Engineer",
+  "us": true,
+  "years_min": 5
  },
  "https://boards.greenhouse.io/faire/jobs/8976175002?gh_jid=8976175002": {
   "ats": "greenhouse",
@@ -2269,6 +2331,36 @@
   "title": "UX Designer - Search & Recommendations",
   "us": true
  },
+ "https://www.amazon.jobs/en/jobs/10607383/senior-product-designer-aws-field-experience": {
+  "ats": "amazon",
+  "big_tech": true,
+  "company": "Amazon",
+  "countries": [],
+  "date_source": "posted_date",
+  "first_seen": "2026-12-18T01:29:28Z",
+  "fit": 88,
+  "h1b_design_filings": 0,
+  "h1b_filings": 2,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "medical",
+   "ai",
+   "generative",
+   "conversational",
+   "prototyp",
+   "figma",
+   "payments",
+   "interaction design",
+   "workplace"
+  ],
+  "location": "Arlington, Virginia, USA",
+  "match": "core",
+  "posted": "2026-12-17T00:00:00Z",
+  "title": "Senior Product Designer, AWS Field Experience",
+  "us": true,
+  "years_min": 7
+ },
  "https://www.amazon.jobs/en/jobs/10622896/ux-researcher-aws-experience-analytics-exa": {
   "ats": "amazon",
   "big_tech": true,
@@ -2475,6 +2567,37 @@
   "posted": "2026-12-17T00:00:00Z",
   "title": "Product Designer, Customer Service Design",
   "us": true
+ },
+ "https://www.amazon.jobs/en/jobs/10632706/senior-product-designer-amazon-business": {
+  "ats": "amazon",
+  "big_tech": true,
+  "company": "Amazon",
+  "countries": [],
+  "date_source": "posted_date",
+  "first_seen": "2026-12-18T01:29:28Z",
+  "fit": 88,
+  "h1b_design_filings": 0,
+  "h1b_filings": 2,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "medical",
+   "ai",
+   "user research",
+   "usability",
+   "prototyp",
+   "figma",
+   "payments",
+   "b2b",
+   "information architecture",
+   "workplace"
+  ],
+  "location": "Seattle, Washington, USA",
+  "match": "core",
+  "posted": "2026-12-18T00:00:00Z",
+  "title": "Senior Product Designer, Amazon Business",
+  "us": true,
+  "years_min": 7
  },
  "https://www.okta.com/company/careers/job-listing/?gh_jid=8468181": {
   "ats": "greenhouse",
