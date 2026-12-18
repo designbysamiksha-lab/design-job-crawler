@@ -6,6 +6,8 @@ New = first seen in the last 14 days.
 |---|---|---|---|---|---|
 | senior product engineer | 2 | new | FleetWorks Technology, Inc. | adjacent title (product engineer) | https://jobs.ashbyhq.com/FleetWorks/724fea66-7a85-4e60-8313-041d33966ec2 |
 | user experience engineer | 2 | new | Accenture | description mentions figma, prototyp, usability, user research | https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/User-Experience-Engineer_ATCI-5312920-S1976667-1 |
+| senior software engineer | 2 | new | Thumbtack | adjacent title (design system) | https://jobs.ashbyhq.com/thumbtack/60a23d36-7d5e-477a-9db3-2d2872da9f4c |
+| software engineer i | 2 | new | Amazon | adjacent title (product engineer) | https://www.amazon.jobs/en/jobs/10633738/software-engineer-i-product-engineering-discovery-recommendations |
 | azure ai platform- embedded product engineer | 1 | new | Microsoft | adjacent title (product engineer) | https://apply.careers.microsoft.com/careers/job/1970393557138952 |
 | content strategist | 1 | new | Figma | adjacent title (content strategist) | https://boards.greenhouse.io/figma/jobs/6282461004?gh_jid=6282461004 |
 | copywriter | 1 | new | Anthropic, PBC | description mentions design system, figma, prototyp, usability, wireframe | https://job-boards.greenhouse.io/anthropic/jobs/5503175008 |

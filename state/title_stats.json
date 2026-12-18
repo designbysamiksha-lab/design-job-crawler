@@ -36,7 +36,7 @@
   "count": 1,
   "example": "https://jobs.ashbyhq.com/ServiceTitan/a64dba70-5615-4701-947b-99e141de959f",
   "first_seen": "2026-12-17T08:27:17Z",
-  "last_seen": "2026-12-18T16:15:17Z",
+  "last_seen": "2026-12-18T21:59:04Z",
   "reason": "description mentions design system, prototyp, user research"
  },
  "senior content strategist": {
@@ -44,7 +44,7 @@
   "count": 1,
   "example": "https://jobs.ashbyhq.com/hinge-health/588b9415-6326-43d1-a08c-65eaad2844ef",
   "first_seen": "2026-12-16T06:58:45Z",
-  "last_seen": "2026-12-18T16:15:17Z",
+  "last_seen": "2026-12-18T21:59:04Z",
   "reason": "adjacent title (content strategist)"
  },
  "senior product engineer": {
@@ -63,6 +63,14 @@
   "last_seen": "2026-12-15T08:54:15Z",
   "reason": "adjacent title (ai experience)"
  },
+ "senior software engineer": {
+  "company": "Thumbtack",
+  "count": 2,
+  "example": "https://jobs.ashbyhq.com/thumbtack/60a23d36-7d5e-477a-9db3-2d2872da9f4c",
+  "first_seen": "2026-12-18T21:59:04Z",
+  "last_seen": "2026-12-18T21:59:04Z",
+  "reason": "adjacent title (design system)"
+ },
  "social media content strategist": {
   "company": "Replit",
   "count": 1,
@@ -70,6 +78,14 @@
   "first_seen": "2026-12-15T08:10:23Z",
   "last_seen": "2026-12-16T18:57:09Z",
   "reason": "adjacent title (content strategist)"
+ },
+ "software engineer i": {
+  "company": "Amazon",
+  "count": 2,
+  "example": "https://www.amazon.jobs/en/jobs/10633738/software-engineer-i-product-engineering-discovery-recommendations",
+  "first_seen": "2026-12-18T21:59:04Z",
+  "last_seen": "2026-12-18T21:59:04Z",
+  "reason": "adjacent title (product engineer)"
  },
  "user experience engineer": {
   "company": "Accenture",
