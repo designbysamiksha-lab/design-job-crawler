@@ -1535,6 +1535,30 @@
   "title": "Social Media Content Strategist - IG (Contract)",
   "us": true
  },
+ "https://jobs.ashbyhq.com/supercell/e07b6e53-2a79-4d16-99d0-0037940c8f25": {
+  "ats": "ashby",
+  "big_tech": false,
+  "company": "Supercell",
+  "countries": [
+   "Finland"
+  ],
+  "date_source": "publishedAt",
+  "first_seen": "2026-12-18T16:15:17Z",
+  "fit": 59,
+  "h1b_design_filings": 0,
+  "h1b_filings": 0,
+  "india": false,
+  "keyword_hits": [
+   "ai",
+   "generative",
+   "prototyp"
+  ],
+  "location": "Helsinki",
+  "match": "core",
+  "posted": "2026-12-18T12:55:20Z",
+  "title": "Art Lead (UI/UX Focus), Merge Mansion ",
+  "us": false
+ },
  "https://jobs.ashbyhq.com/wealthsimple/d7faccd9-76a6-4b22-85c0-bb5d522fd7f2": {
   "ats": "ashby",
   "big_tech": false,
@@ -1744,6 +1768,26 @@
   "title": "Praktikum UX/UI Design (w/m/div.)",
   "us": false
  },
+ "https://jobs.smartrecruiters.com/BoschGroup/744000167865109": {
+  "ats": "smartrecruiters",
+  "big_tech": false,
+  "company": "Bosch",
+  "countries": [
+   "Germany"
+  ],
+  "date_source": "releasedDate",
+  "first_seen": "2026-12-18T16:15:17Z",
+  "fit": 53,
+  "h1b_design_filings": 0,
+  "h1b_filings": 1,
+  "india": false,
+  "keyword_hits": [],
+  "location": "Schweinfurt, BY, de",
+  "match": "core",
+  "posted": "2026-12-18T11:39:31Z",
+  "title": "Senior Mechatronik Design Engineer \u2013 Halbleiter-Automatisierung (w/m/div.)",
+  "us": false
+ },
  "https://jobs.smartrecruiters.com/canva/6000000001653938": {
   "ats": "smartrecruiters",
   "big_tech": false,
@@ -1782,6 +1826,26 @@
   "match": "core",
   "posted": "2026-12-16T12:24:26Z",
   "title": "Motion Designer",
+  "us": false
+ },
+ "https://jobs.smartrecruiters.com/deliveryhero/744000167853789": {
+  "ats": "smartrecruiters",
+  "big_tech": false,
+  "company": "Delivery Hero",
+  "countries": [
+   "United Arab Emirates"
+  ],
+  "date_source": "releasedDate",
+  "first_seen": "2026-12-18T16:15:17Z",
+  "fit": 45,
+  "h1b_design_filings": 0,
+  "h1b_filings": 0,
+  "india": false,
+  "keyword_hits": [],
+  "location": "Dubai, Dubai, ae",
+  "match": "core",
+  "posted": "2026-12-18T10:41:53Z",
+  "title": "Product Designer ",
   "us": false
  },
  "https://jobs.smartrecruiters.com/grab/744000167081369": {
@@ -2054,6 +2118,35 @@
   "posted": "2026-12-11T00:00:00Z",
   "salary_usd": "172,500-260,100",
   "title": "Lead Product Designer",
+  "us": true,
+  "years_min": 5
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/New-York---New-York/Senior-Product-Designer_JR369058-2": {
+  "ats": "workday",
+  "big_tech": true,
+  "company": "Salesforce",
+  "countries": [],
+  "date_source": "startDate",
+  "first_seen": "2026-12-18T16:15:17Z",
+  "fit": 92,
+  "h1b_design_filings": 18,
+  "h1b_filings": 769,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "medical",
+   "ai",
+   "artificial intelligence",
+   "design system",
+   "usability",
+   "prototyp",
+   "workplace"
+  ],
+  "location": "New York - New York / Georgia - Atlanta / California - San Francisco",
+  "match": "core",
+  "posted": "2026-12-17T00:00:00Z",
+  "salary_usd": "148,500-223,900",
+  "title": "Senior Product Designer",
   "us": true,
   "years_min": 5
  },

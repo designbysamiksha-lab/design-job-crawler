@@ -1,39 +1,9 @@
 {
- "boards_checked": 327,
- "boards_failed": 4,
+ "boards_checked": 328,
+ "boards_failed": 3,
  "boards_tracked": 351,
- "generated_at": "2026-12-18T08:14:37Z",
+ "generated_at": "2026-12-18T16:15:17Z",
  "roles": [
-  {
-   "ats": "workday",
-   "big_tech": true,
-   "company": "Salesforce",
-   "countries": [
-    "United Kingdom"
-   ],
-   "date_source": "startDate",
-   "first_seen": "2026-12-17T08:27:17Z",
-   "fit": 71,
-   "h1b_design_filings": 18,
-   "h1b_filings": 769,
-   "india": false,
-   "keyword_hits": [
-    "ai",
-    "artificial intelligence",
-    "prototyp",
-    "figma",
-    "mobile",
-    "interaction design",
-    "workplace"
-   ],
-   "location": "United Kingdom - London",
-   "match": "core",
-   "posted": "2026-12-16T00:00:00Z",
-   "sponsorship": "UK licensed sponsor",
-   "title": "User Interface/User Experience Lead",
-   "url": "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/United-Kingdom---London/User-Interface-User-Experience-Lead_JR372549",
-   "us": false
-  },
   {
    "ats": "ashby",
    "big_tech": false,
@@ -64,6 +34,54 @@
    "us": false
   },
   {
+   "ats": "ashby",
+   "big_tech": false,
+   "company": "Supercell",
+   "countries": [
+    "Finland"
+   ],
+   "date_source": "publishedAt",
+   "first_seen": "2026-12-18T16:15:17Z",
+   "fit": 59,
+   "h1b_design_filings": 0,
+   "h1b_filings": 0,
+   "india": false,
+   "keyword_hits": [
+    "ai",
+    "generative",
+    "prototyp"
+   ],
+   "location": "Helsinki",
+   "match": "core",
+   "posted": "2026-12-18T12:55:20Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Art Lead (UI/UX Focus), Merge Mansion ",
+   "url": "https://jobs.ashbyhq.com/supercell/e07b6e53-2a79-4d16-99d0-0037940c8f25",
+   "us": false
+  },
+  {
+   "ats": "smartrecruiters",
+   "big_tech": false,
+   "company": "Bosch",
+   "countries": [
+    "Germany"
+   ],
+   "date_source": "releasedDate",
+   "first_seen": "2026-12-18T16:15:17Z",
+   "fit": 53,
+   "h1b_design_filings": 0,
+   "h1b_filings": 1,
+   "india": false,
+   "keyword_hits": [],
+   "location": "Schweinfurt, BY, de",
+   "match": "core",
+   "posted": "2026-12-18T11:39:31Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Senior Mechatronik Design Engineer \u2013 Halbleiter-Automatisierung (w/m/div.)",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167865109",
+   "us": false
+  },
+  {
    "ats": "smartrecruiters",
    "big_tech": false,
    "company": "Bosch",
@@ -83,6 +101,28 @@
    "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
    "title": "Praktikum UX/UI Design (w/m/div.)",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167630889",
+   "us": false
+  },
+  {
+   "ats": "smartrecruiters",
+   "big_tech": false,
+   "company": "Delivery Hero",
+   "countries": [
+    "United Arab Emirates"
+   ],
+   "date_source": "releasedDate",
+   "first_seen": "2026-12-18T16:15:17Z",
+   "fit": 45,
+   "h1b_design_filings": 0,
+   "h1b_filings": 0,
+   "india": false,
+   "keyword_hits": [],
+   "location": "Dubai, Dubai, ae",
+   "match": "core",
+   "posted": "2026-12-18T10:41:53Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Product Designer ",
+   "url": "https://jobs.smartrecruiters.com/deliveryhero/744000167853789",
    "us": false
   }
  ],
