@@ -1,8 +1,8 @@
 {
- "boards_checked": 326,
- "boards_failed": 5,
+ "boards_checked": 329,
+ "boards_failed": 2,
  "boards_tracked": 351,
- "generated_at": "2026-12-19T07:54:38Z",
+ "generated_at": "2026-12-19T14:11:03Z",
  "roles": [
   {
    "ats": "ashby",

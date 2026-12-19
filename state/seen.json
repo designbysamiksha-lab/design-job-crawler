@@ -2646,6 +2646,37 @@
   "title": "UX Designer - Search & Recommendations",
   "us": true
  },
+ "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-OR-Portland/Senior-Product-Designer---C1ai_JR-0112684": {
+  "ats": "workday",
+  "big_tech": true,
+  "company": "Workday",
+  "countries": [],
+  "date_source": "startDate",
+  "first_seen": "2026-12-19T14:11:03Z",
+  "fit": 68,
+  "h1b_design_filings": 0,
+  "h1b_filings": 100,
+  "india": false,
+  "keyword_hits": [
+   "ai",
+   "design system",
+   "prototyp",
+   "figma",
+   "front-end",
+   "html",
+   "css",
+   "b2b",
+   "enterprise",
+   "interaction design",
+   "information architecture"
+  ],
+  "location": "USA, OR, Portland",
+  "match": "core",
+  "posted": "2026-12-18T00:00:00Z",
+  "title": "Senior Product Designer - C1.ai",
+  "us": true,
+  "years_min": 8
+ },
  "https://www.amazon.jobs/en/jobs/10607383/senior-product-designer-aws-field-experience": {
   "ats": "amazon",
   "big_tech": true,
