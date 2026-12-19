@@ -1,22 +1,13 @@
 # New US design roles (first seen in the last 30 hours)
-Updated 2026-12-19T01:19:57Z. 326 of 351 boards checked. 17 roles.
+Updated 2026-12-19T07:56:44Z. 326 of 351 boards checked. 8 roles.
 
 | Fit | Company | Title | Match | Location | Posted | Sponsorship | Link |
 |---|---|---|---|---|---|---|---|
 | 98 | Thumbtack | Senior Software Engineer, Design Systems | adjacent: adjacent title (design system) | Remote, United States | 2026-12-18 | H-1B sponsor (18 filings, none for design) | https://jobs.ashbyhq.com/thumbtack/60a23d36-7d5e-477a-9db3-2d2872da9f4c |
 | 92 | Salesforce | Senior Product Designer | core | New York - New York / Georgia - Atlanta / California - San Francisco | 2026-12-17 | H-1B sponsor (769 filings, 18 design) | https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/New-York---New-York/Senior-Product-Designer_JR369058-2 |
-| 88 | Amazon | Senior Product Designer, AWS Field Experience | core | Arlington, Virginia, USA | 2026-12-17 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10607383/senior-product-designer-aws-field-experience |
-| 88 | Amazon | Senior Product Designer, Amazon Business | core | Seattle, Washington, USA | 2026-12-18 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10632706/senior-product-designer-amazon-business |
-| 83 | Apptronik | Senior PCBA Design Engineer | core | Remote, US | 2026-12-18 | H-1B sponsor (7 filings, none for design) | https://boards.greenhouse.io/apptronik/jobs/6299611004?gh_jid=6299611004 |
 | 82 | Amazon | Sr. Product Designer, Selling Partner User Experience | core | Seattle, Washington, USA | 2026-12-18 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10633417/sr-product-designer-selling-partner-user-experience |
-| 80 | Amazon | Product Designer, Customer Service Design | core | Austin, Texas, USA | 2026-12-17 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10632068/product-designer-customer-service-design |
-| 80 | Robinhood Markets, Inc. | Senior Product Designer, Prediction Markets | core | Menlo Park, CA; New York, NY | 2026-12-17 | H-1B sponsor (93 filings, 5 design) | https://boards.greenhouse.io/robinhood/jobs/8333782?t=gh_src=&gh_jid=8333782 |
-| 78 | Stripe | Product Designer, Revenue | core | United States | 2026-12-17 | H-1B sponsor (99 filings, 1 design) | https://stripe.com/jobs/search?gh_jid=8485545 |
 | 75 | OpenAI | Content Designer | core | San Francisco | 2026-12-18 | H-1B sponsor (89 filings, 4 design) | https://jobs.ashbyhq.com/openai/3942de32-739a-409a-841c-828af04bad83 |
-| 73 | Robinhood Markets, Inc. | Senior Product Designer, Trading | core | Menlo Park, CA; New York, NY | 2026-12-17 | H-1B sponsor (93 filings, 5 design) | https://boards.greenhouse.io/robinhood/jobs/8457021?t=gh_src=&gh_jid=8457021 |
 | 65 | Boston Dynamics | Visual Design & Multimedia Specialist | core | Waltham, MA | 2026-12-16 | H-1B sponsor (2 filings, none for design) | https://bostondynamics.wd1.myworkdayjobs.com/en-US/Boston_Dynamics/job/Waltham-MA/Visual-Design---Multimedia-Specialist_R3500 |
 | 54 | Amazon | Software Engineer I, Product Engineering - Discovery & Recommendations | adjacent: adjacent title (product engineer) | San Francisco, California, USA | 2026-12-18 | H-1B sponsor (2 filings, none for design) | https://www.amazon.jobs/en/jobs/10633738/software-engineer-i-product-engineering-discovery-recommendations |
-| 53 | Microsoft | Senior Product Designer | core | United States, Washington, Seattle / United States, California, Mountain View | 2026-12-17 | H-1B sponsor (3222 filings, 232 design) | https://apply.careers.microsoft.com/careers/job/1970393557139944 |
 | 51 | Twitch Interactive, Inc. | Software Engineer I, Product Engineering - Discovery & Recommendations | adjacent: adjacent title (product engineer) | San Francisco, CA | 2026-12-18 | H-1B sponsor (24 filings, 1 design) | https://job-boards.greenhouse.io/twitch/jobs/8993679002 |
 | 51 | Hinge Health | Lead Motion Designer | core | San Francisco-HQ | 2026-12-18 | H-1B sponsor (13 filings, none for design) | https://jobs.ashbyhq.com/hinge-health/6ef13733-af8f-4696-9a39-7042d9804f7d |
-| 45 | Apple (contract) | Designer - Product Hardware | core | Sunnyvale, California  (Remote) | 2026-12-17 | Contract role through a staffing supplier (the supplier is the employer): only W-2 and 6+ months; ask the length and whether the supplier uses E-Verify | https://applecontingentworkforce.willhire.co/jobs/127510-designer-product-hardware-sunnyvale-california |
