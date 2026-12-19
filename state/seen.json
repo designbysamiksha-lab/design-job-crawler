@@ -2646,6 +2646,39 @@
   "title": "UX Designer - Search & Recommendations",
   "us": true
  },
+ "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Canada-Toronto-Ontario/Senior-UX-Researcher_JREQ206513-1": {
+  "ats": "workday",
+  "big_tech": false,
+  "company": "Thomson Reuters",
+  "countries": [
+   "Canada"
+  ],
+  "date_source": "startDate",
+  "first_seen": "2026-12-19T18:29:21Z",
+  "fit": 98,
+  "h1b_design_filings": 0,
+  "h1b_filings": 9,
+  "india": false,
+  "keyword_hits": [
+   "health",
+   "ai",
+   "artificial intelligence",
+   "llm",
+   "generative",
+   "user research",
+   "b2b",
+   "saas",
+   "enterprise",
+   "workplace",
+   "physical"
+  ],
+  "location": "Canada, Toronto, Ontario",
+  "match": "core",
+  "posted": "2026-12-16T00:00:00Z",
+  "title": "Senior UX Researcher",
+  "us": false,
+  "years_min": 5
+ },
  "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-OR-Portland/Senior-Product-Designer---C1ai_JR-0112684": {
   "ats": "workday",
   "big_tech": true,

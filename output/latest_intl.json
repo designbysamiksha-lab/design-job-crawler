@@ -1,9 +1,44 @@
 {
- "boards_checked": 329,
- "boards_failed": 2,
+ "boards_checked": 330,
+ "boards_failed": 1,
  "boards_tracked": 351,
- "generated_at": "2026-12-19T14:11:03Z",
+ "generated_at": "2026-12-19T18:29:21Z",
  "roles": [
+  {
+   "ats": "workday",
+   "big_tech": false,
+   "company": "Thomson Reuters",
+   "countries": [
+    "Canada"
+   ],
+   "date_source": "startDate",
+   "first_seen": "2026-12-19T18:29:21Z",
+   "fit": 98,
+   "h1b_design_filings": 0,
+   "h1b_filings": 9,
+   "india": false,
+   "keyword_hits": [
+    "health",
+    "ai",
+    "artificial intelligence",
+    "llm",
+    "generative",
+    "user research",
+    "b2b",
+    "saas",
+    "enterprise",
+    "workplace",
+    "physical"
+   ],
+   "location": "Canada, Toronto, Ontario",
+   "match": "core",
+   "posted": "2026-12-16T00:00:00Z",
+   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
+   "title": "Senior UX Researcher",
+   "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Canada-Toronto-Ontario/Senior-UX-Researcher_JREQ206513-1",
+   "us": false,
+   "years_min": 5
+  },
   {
    "ats": "ashby",
    "big_tech": false,
