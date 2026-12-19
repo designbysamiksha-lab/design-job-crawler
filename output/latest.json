@@ -1,8 +1,8 @@
 {
- "boards_checked": 330,
- "boards_failed": 1,
+ "boards_checked": 326,
+ "boards_failed": 5,
  "boards_tracked": 351,
- "generated_at": "2026-12-19T18:29:21Z",
+ "generated_at": "2026-12-19T23:01:41Z",
  "roles": [
   {
    "ats": "ashby",
@@ -35,37 +35,6 @@
    "url": "https://jobs.ashbyhq.com/thumbtack/60a23d36-7d5e-477a-9db3-2d2872da9f4c",
    "us": true,
    "years_min": 6
-  },
-  {
-   "ats": "workday",
-   "big_tech": true,
-   "company": "Salesforce",
-   "countries": [],
-   "date_source": "startDate",
-   "first_seen": "2026-12-18T16:15:17Z",
-   "fit": 92,
-   "h1b_design_filings": 18,
-   "h1b_filings": 769,
-   "india": false,
-   "keyword_hits": [
-    "health",
-    "medical",
-    "ai",
-    "artificial intelligence",
-    "design system",
-    "usability",
-    "prototyp",
-    "workplace"
-   ],
-   "location": "New York - New York / Georgia - Atlanta / California - San Francisco",
-   "match": "core",
-   "posted": "2026-12-17T00:00:00Z",
-   "salary_usd": "148,500-223,900",
-   "sponsorship": "H-1B sponsor (769 filings, 18 design)",
-   "title": "Senior Product Designer",
-   "url": "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/New-York---New-York/Senior-Product-Designer_JR369058-2",
-   "us": true,
-   "years_min": 5
   },
   {
    "ats": "amazon",

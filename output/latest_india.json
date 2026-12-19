@@ -1,8 +1,8 @@
 {
- "boards_checked": 330,
- "boards_failed": 1,
+ "boards_checked": 326,
+ "boards_failed": 5,
  "boards_tracked": 351,
- "generated_at": "2026-12-19T18:29:21Z",
+ "generated_at": "2026-12-19T23:01:41Z",
  "roles": [],
  "window_hours": 30
 }

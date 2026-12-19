@@ -1,8 +1,8 @@
 {
- "boards_checked": 330,
- "boards_failed": 1,
+ "boards_checked": 326,
+ "boards_failed": 5,
  "boards_tracked": 351,
- "generated_at": "2026-12-19T18:29:21Z",
+ "generated_at": "2026-12-19T23:01:41Z",
  "roles": [
   {
    "ats": "workday",
@@ -76,54 +76,6 @@
   {
    "ats": "ashby",
    "big_tech": false,
-   "company": "Supercell",
-   "countries": [
-    "Finland"
-   ],
-   "date_source": "publishedAt",
-   "first_seen": "2026-12-18T16:15:17Z",
-   "fit": 59,
-   "h1b_design_filings": 0,
-   "h1b_filings": 0,
-   "india": false,
-   "keyword_hits": [
-    "ai",
-    "generative",
-    "prototyp"
-   ],
-   "location": "Helsinki",
-   "match": "core",
-   "posted": "2026-12-18T12:55:20Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Art Lead (UI/UX Focus), Merge Mansion ",
-   "url": "https://jobs.ashbyhq.com/supercell/e07b6e53-2a79-4d16-99d0-0037940c8f25",
-   "us": false
-  },
-  {
-   "ats": "smartrecruiters",
-   "big_tech": false,
-   "company": "Bosch",
-   "countries": [
-    "Germany"
-   ],
-   "date_source": "releasedDate",
-   "first_seen": "2026-12-18T16:15:17Z",
-   "fit": 53,
-   "h1b_design_filings": 0,
-   "h1b_filings": 1,
-   "india": false,
-   "keyword_hits": [],
-   "location": "Schweinfurt, BY, de",
-   "match": "core",
-   "posted": "2026-12-18T11:39:31Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Senior Mechatronik Design Engineer \u2013 Halbleiter-Automatisierung (w/m/div.)",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167865109",
-   "us": false
-  },
-  {
-   "ats": "ashby",
-   "big_tech": false,
    "company": "Strava, Inc.",
    "countries": [
     "United Kingdom"
@@ -150,28 +102,6 @@
    "url": "https://jobs.ashbyhq.com/Strava/7c6d2c1f-7bc0-4945-b72f-2c58ced33dc7",
    "us": false,
    "years_min": 1
-  },
-  {
-   "ats": "smartrecruiters",
-   "big_tech": false,
-   "company": "Delivery Hero",
-   "countries": [
-    "United Arab Emirates"
-   ],
-   "date_source": "releasedDate",
-   "first_seen": "2026-12-18T16:15:17Z",
-   "fit": 45,
-   "h1b_design_filings": 0,
-   "h1b_filings": 0,
-   "india": false,
-   "keyword_hits": [],
-   "location": "Dubai, Dubai, ae",
-   "match": "core",
-   "posted": "2026-12-18T10:41:53Z",
-   "sponsorship": "no public sponsor list for this country; check the posting for visa or relocation support",
-   "title": "Product Designer ",
-   "url": "https://jobs.smartrecruiters.com/deliveryhero/744000167853789",
-   "us": false
   },
   {
    "ats": "smartrecruiters",
